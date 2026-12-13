@@ -140,9 +140,9 @@ function formatValue(value: unknown): string {
 function removalPrompt(flag: Pick<StaleFlag, 'key' | 'serving'>): string {
   if (flag.serving) {
     const value = formatValue(flag.serving.value);
-    return `Remove the Toggle flag \`${flag.key}\` from this codebase: it serves \`${value}\` to everyone. Find every usage (grep for '${flag.key}'), keep the \`${value}\` branch, delete the other, remove now-unused imports and tests, then tell me so I can archive it.`;
+    return `Remove the x1991 Flags flag \`${flag.key}\` from this codebase: it serves \`${value}\` to everyone. Find every usage (grep for '${flag.key}'), keep the \`${value}\` branch, delete the other, remove now-unused imports and tests, then tell me so I can archive it.`;
   }
-  return `Find every usage of the Toggle flag \`${flag.key}\` in this codebase (grep for '${flag.key}'). List each place it is read and what each value does, so I can decide which branch to keep before removing it.`;
+  return `Find every usage of the x1991 Flags flag \`${flag.key}\` in this codebase (grep for '${flag.key}'). List each place it is read and what each value does, so I can decide which branch to keep before removing it.`;
 }
 
 function Checkbox({
@@ -619,7 +619,7 @@ export default function WorkspaceFlagsPage() {
   const isAdmin = auth.role === 'admin';
   const canWrite = isAdmin || auth.role === 'member';
   const canToggleHere = canWrite && !(activeEnv?.is_protected && !isAdmin);
-  const appOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://toggle.x1991labs.com';
+  const appOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://flags.x1991.app';
   const dialogOpen = createOpen || confirmToggle !== null || bulkConfirm !== null;
 
   useHotkeys(

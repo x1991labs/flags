@@ -973,7 +973,7 @@ function helpText(): string {
     '  --json              Print machine-readable JSON',
     '  --project <slug>    Project to use (default: "toggle use", else the only project)',
     '  --org <slug>        Organisation (default: the token\'s org)',
-    '  --base-url <url>    Toggle server (default: https://toggle.x1991labs.com, or TOGGLE_BASE_URL)',
+    '  --base-url <url>    Toggle server (default: https://flags.x1991.app, or TOGGLE_BASE_URL)',
     '  --token <token>     API token (prefer TOGGLE_TOKEN or "toggle login")',
     '',
     'Run "toggle <command> --help" for a command\'s options.',

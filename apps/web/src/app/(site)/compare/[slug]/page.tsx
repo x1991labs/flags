@@ -34,7 +34,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           breadcrumbJsonLd([
             { name: SITE.name, path: '/' },
             { name: 'Compare', path: '/compare' },
-            { name: `Toggle vs ${them.name}`, path: `/compare/${them.slug}` },
+            { name: `x1991 Flags vs ${them.name}`, path: `/compare/${them.slug}` },
           ]),
         ])}
       />
@@ -44,7 +44,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           All comparisons
         </Link>
         <h1 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-fg sm:text-4xl">
-          Toggle or {them.name}?
+          x1991 Flags or {them.name}?
         </h1>
         <p className="mt-4 text-md leading-relaxed text-fg-2">
           Both give you feature flags you can flip without a deploy. They are built for different teams, so here is what
@@ -58,7 +58,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           <p className="mt-3 text-base leading-relaxed text-fg-2">{them.suitsThem}</p>
         </div>
         <div>
-          <h2 className={H2}>Who Toggle suits</h2>
+          <h2 className={H2}>Who x1991 Flags suits</h2>
           <p className="mt-3 text-base leading-relaxed text-fg-2">{them.suitsToggle}</p>
         </div>
       </section>
@@ -73,7 +73,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
                   <span className="sr-only">Feature</span>
                 </th>
                 <th scope="col" className="w-[39%]">
-                  Toggle
+                  x1991 Flags
                 </th>
                 <th scope="col">{them.name}</th>
               </tr>
@@ -97,7 +97,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
         <h2 className={H2}>How the pricing works</h2>
         <div className="mt-6 grid gap-8 md:grid-cols-2">
           <div>
-            <h3 className="text-md font-medium text-fg">Toggle</h3>
+            <h3 className="text-md font-medium text-fg">x1991 Flags</h3>
             <ul className="mt-3 space-y-2 text-base leading-relaxed text-fg-2">
               {toggle.pricing.map((line) => (
                 <li key={line}>{line}</li>

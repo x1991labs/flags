@@ -80,7 +80,7 @@ describe('page metadata', () => {
       const m = await metadataForPath(p);
       const title = titleOf(m);
       const description = m.description ?? '';
-      expect(title, p).toContain('Toggle');
+      expect(title, p).toContain('x1991 Flags');
       expect(description.length, `${p} description`).toBeGreaterThan(40);
       expect(description.length, `${p} description: ${description}`).toBeLessThanOrEqual(DESCRIPTION_MAX);
       expect(titles.get(title), `${p} reuses the title of ${titles.get(title)}`).toBeUndefined();
@@ -187,16 +187,13 @@ describe('structured data', () => {
       const app = byType(doc, 'SoftwareApplication');
       expect(app?.applicationCategory).toBe('DeveloperApplication');
       const offers = app?.offers as Node[];
-      expect(offers.map((o) => o.name)).toEqual([plans.free.name, plans.pro.name, plans.team.name]);
+      expect(offers.map((o) => o.name)).toEqual([plans.free.name]);
       for (const offer of offers) {
         const plan = Object.values(plans).find((p) => p.name === offer.name)!;
         expect(Number(offer.price)).toBe(plan.priceMonthlyCents / 100);
         expect(offer.priceCurrency).toBe('USD');
       }
-      const team = offers.find((o) => o.name === plans.team.name)!;
-      const specs = team.priceSpecification as Node[];
-      expect(Number(specs[0]!.price)).toBe(plans.team.priceMonthlyCents / 100);
-      if (plans.team.overage) expect(Number(specs[1]!.price)).toBe(plans.team.overage.centsPerMillion / 100);
+      expect(offers[0]).not.toHaveProperty('priceSpecification');
       expect(byType(doc, 'Organization')?.name).toBe(SITE.company);
     }
   });
@@ -238,11 +235,10 @@ describe('comparison pages', () => {
     }
   });
 
-  it('builds Toggle’s prices from the plan definitions', () => {
-    const plans = getPlanDefinitions();
+  it('describes free access on comparison pages', () => {
     const text = toggleSide().pricing.join(' ');
-    expect(text).toContain(`$${(plans.pro.priceMonthlyCents / 100).toFixed(2)}`);
-    expect(text).toContain(`$${(plans.team.priceMonthlyCents / 100).toFixed(2)}`);
+    expect(text).toContain('Every feature is free');
+    expect(text).not.toMatch(/per seat|per month/);
   });
 
   it('follows the copy rules: no arrows, middle dots or emoji', () => {

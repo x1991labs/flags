@@ -1,6 +1,6 @@
 ---
 title: Local development and self-hosting
-description: Run Toggle locally with zero external accounts, or deploy on Cloudflare Workers + Supabase.
+description: Run x1991 Flags locally with zero external accounts, or deploy on Cloudflare Workers + Supabase.
 order: 8
 ---
 

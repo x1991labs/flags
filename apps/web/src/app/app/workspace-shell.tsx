@@ -667,7 +667,7 @@ export function WorkspaceShell({ children, clerkEnabled = false }: { children: R
         open={archivedOpen}
         onClose={() => setArchivedOpen(false)}
         title="Archived projects"
-        description={isAdmin ? 'Restoring a project counts towards your plan’s project limit.' : 'Only workspace admins can restore projects.'}
+        description={isAdmin ? 'Restored projects return to your active project list.' : 'Only workspace admins can restore projects.'}
         footer={
           <Button variant="ghost" onClick={() => setArchivedOpen(false)}>
             Close

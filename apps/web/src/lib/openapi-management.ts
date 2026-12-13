@@ -137,7 +137,7 @@ const schemas: Json = {
   Environment: obj({
     id: str, org_id: str, project_id: str, key: str, name: str, is_protected: bool, sort_order: int,
     requires_review: { type: 'boolean', description: '"Changes need a review" is switched on (stored setting).' },
-    reviewEnforced: { type: 'boolean', description: 'The setting applies now: it is on and the plan includes change approvals (Team).' },
+    reviewEnforced: { type: 'boolean', description: 'Whether review is required for changes.' },
     ruleset_version: int, signing_public_key: nullable(str), created_at: ms, updated_at: ms,
   }, ['id', 'key', 'name', 'is_protected', 'ruleset_version']),
   SdkKey: obj({ id: str, environment_id: str, kind: { enum: ['server', 'client'] }, label: str, key_prefix: str, last_used_at: nullable(ms), revoked_at: nullable(ms), created_at: ms }),
@@ -248,7 +248,7 @@ const responses: Json = {
 const headers: Json = {
   QuotaWarning: {
     description:
-      'Present when a Free or Pro org is past its monthly evaluation soft limit. Value: `monthly-evaluation-soft-limit-exceeded`. Delivery keeps working. Team bills evaluations above its allowance instead, so it never gets this header.',
+      'Reserved for compatibility with earlier versions. Evaluations are unlimited.',
     schema: { type: 'string', enum: ['monthly-evaluation-soft-limit-exceeded'] },
   },
 };
@@ -351,7 +351,7 @@ const paths: Json = {
     parameters: [P.org, P.project, P.env],
     get: op('Get an environment', 'viewer', { '200': ok('The environment.', obj({ environment: ref('Environment') })) }),
     patch: op('Update an environment', 'admin', { '200': ok('Updated.', obj({ environment: ref('Environment') })) }, {
-      requestBody: jsonBody(obj({ name: str, isProtected: bool, requiresReview: { type: 'boolean', description: 'Changes need a review. Turning it on needs the Team plan.' } }, [])),
+      requestBody: jsonBody(obj({ name: str, isProtected: bool, requiresReview: { type: 'boolean', description: 'Changes need a review. Turning it on needs the' } }, [])),
     }),
     delete: op('Delete an environment, its SDK keys and flag configs', 'admin', {
       '200': ok('Deleted.', obj({ deleted: { type: 'boolean', const: true }, removedKeys: int, removedConfigs: int })),
@@ -579,7 +579,7 @@ const paths: Json = {
   },
   [`${ORG}/members/{userId}`]: {
     parameters: [P.org, P.userId],
-    patch: op('Set or clear a member’s Toggle role override (Team plan)', 'admin', { '200': OK }, {
+    patch: op('Set or clear a member’s x1991 Flags role override', 'admin', { '200': OK }, {
       requestBody: jsonBody(obj({ role: nullable(role) })),
     }),
   },
@@ -637,7 +637,7 @@ const paths: Json = {
     parameters: [P.org],
     get: op('Evaluations this month', 'viewer', {
       '200': ok(
-        'Usage. `billing` is set on plans that bill evaluations above an allowance (Team): this billing period so far, and the estimated cost of the extra evaluations in cents.',
+        'Evaluation counts. Billing and usage limits are null.',
         obj(
           {
             month: str,
@@ -668,17 +668,17 @@ const paths: Json = {
   },
   [`${ORG}/billing/checkout`]: {
     parameters: [P.org],
-    post: op('Change plan (returns a Stripe Checkout URL when Stripe is used)', 'admin', {
+    post: op('Legacy endpoint. Subscription checkout is disabled.', 'admin', {
       '200': ok('Where to go next.', obj({ mode: str, url: str })),
     }, { requestBody: jsonBody(obj({ plan: { enum: ['free', 'pro', 'team'] }, seats: { type: 'integer', minimum: 1, maximum: 500 } }, ['plan'])) }),
   },
   [`${ORG}/billing/portal`]: {
     parameters: [P.org],
-    post: op('Open the Stripe customer portal', 'admin', { '200': ok('Portal URL.', obj({ mode: str, url: str })) }),
+    post: op('Legacy endpoint. Subscription billing is disabled.', 'admin', { '200': ok('Portal URL.', obj({ mode: str, url: str })) }),
   },
 };
 
-// ---- change approvals (Team plan) ----------------------------------------------------
+// ---- change approvals ----------------------------------------------------
 
 const changeRequestStatus = { enum: ['pending', 'approved', 'applied', 'rejected', 'cancelled', 'stale', 'failed'] };
 const reviewChange = obj({
@@ -723,7 +723,7 @@ Object.assign(paths, {
     parameters: [P.org, P.project, P.flag, P.env],
     post: op('Submit a change for review', 'member', { '201': ok('Created, waiting for review.', changeRequestBody) }, {
       description:
-        'Needs role: member. Only in an environment that needs a review (Team plan); elsewhere answers 409 `review_not_required`. At most 20 pending per flag and environment (409 `too_many_pending`).',
+        'Needs role: member. Only in an environment that needs a review; elsewhere answers 409 `review_not_required`. At most 20 pending per flag and environment (409 `too_many_pending`).',
       requestBody: jsonBody(obj({ change: obj({ ...targeting, rotateSalt: bool }, []), title: { type: 'string', maxLength: 120 }, description: { type: 'string', maxLength: 2000 } }, ['change'])),
     }),
   },

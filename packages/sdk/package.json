@@ -19,10 +19,10 @@
     "edge"
   ],
   "license": "MIT",
-  "homepage": "https://toggle.x1991labs.com/docs",
+  "homepage": "https://flags.x1991.app/docs",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/x1991labs/toggle.git",
+    "url": "git+https://github.com/x1991labs/flags.git",
     "directory": "packages/sdk"
   },
   "type": "module",

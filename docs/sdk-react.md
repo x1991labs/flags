@@ -78,7 +78,7 @@ For server components, route handlers and `proxy.ts` as well, see [feature flags
 
 - `getToggleSnapshot(options)` loads a ruleset in a Server Component. It returns only flags available to
   client SDKs (plus the segments they use), is deduplicated per request with React `cache`, and returns
-  `null` instead of throwing if Toggle cannot be reached, so the page still renders.
+  `null` instead of throwing if x1991 Flags cannot be reached, so the page still renders.
 - `ToggleNextProvider` is a client component that creates one browser client and provides it to hooks.
   While rendering on the server it uses the snapshot only and makes no requests.
 

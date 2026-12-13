@@ -19,6 +19,7 @@
     "crons": ["*/5 * * * *"]
   },
   "routes": [
-    { "pattern": "status.x1991labs.com", "custom_domain": true }
+    { "pattern": "status.x1991labs.com", "custom_domain": true },
+    { "pattern": "status.x1991.app", "custom_domain": true }
   ]
 }

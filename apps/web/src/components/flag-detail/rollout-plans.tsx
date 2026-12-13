@@ -460,7 +460,7 @@ export function RolloutPlanDialog({
       onClose={onClose}
       width={560}
       title={`Plan a gradual rollout in ${envName}`}
-      description="Toggle moves everyone else through these steps on schedule. You can pause or cancel at any point."
+      description="x1991 Flags moves everyone else through these steps on schedule. You can pause or cancel at any point."
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>

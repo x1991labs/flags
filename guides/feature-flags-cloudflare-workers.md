@@ -6,7 +6,7 @@ order: 1
 
 # Feature flags in Cloudflare Workers
 
-Create the Toggle client on the first request, keep it in a module-level variable, and every later request in that isolate checks flags in memory with no network call. The client downloads your environment's rules once, refreshes them inside `ctx.waitUntil` at most every 30 seconds, and returns the default you pass if Toggle can't be reached. You don't need KV, Durable Objects or a cache of your own.
+Create the x1991 Flags client on the first request, keep it in a module-level variable, and every later request in that isolate checks flags in memory with no network call. The client downloads your environment's rules once, refreshes them inside `ctx.waitUntil` at most every 30 seconds, and returns the default you pass if x1991 Flags can't be reached. You don't need KV, Durable Objects or a cache of your own.
 
 ## How it works
 
@@ -79,9 +79,9 @@ Replace the `x-user-id` header with however your Worker knows who the user is: a
 
 ## What happens on a cold start
 
-When a new isolate starts, `toggle.ready(1000)` makes one request to Toggle for the ruleset and waits for it. Once it is loaded, the isolate never waits again.
+When a new isolate starts, `toggle.ready(1000)` makes one request to x1991 Flags for the ruleset and waits for it. Once it is loaded, the isolate never waits again.
 
-If Toggle is slow or unreachable, `ready()` resolves after the timeout you passed instead of throwing, and every flag returns its default until the rules arrive. Without an argument the timeout is 5 seconds; the example uses 1 second so a cold isolate never holds a request for long. Pick the default for each flag so that this case is safe: usually the current behaviour.
+If x1991 Flags is slow or unreachable, `ready()` resolves after the timeout you passed instead of throwing, and every flag returns its default until the rules arrive. Without an argument the timeout is 5 seconds; the example uses 1 second so a cold isolate never holds a request for long. Pick the default for each flag so that this case is safe: usually the current behaviour.
 
 Every isolate loads its own copy. Cloudflare runs many isolates across its locations, so a busy Worker makes one ruleset request per new isolate plus one conditional request per active isolate every 30 seconds. An unchanged ruleset costs a `304` with no body.
 
@@ -95,7 +95,7 @@ Lower the `30_000` if you need faster changes, at the cost of more requests. Lea
 
 No. The ruleset lives in the isolate's memory, which is fast enough and costs nothing. KV would add a read to every request to save one fetch per cold start.
 
-There is one case where KV helps: you want a cold isolate to have rules even when Toggle is unreachable. The client accepts a `storage` adapter, saves each new ruleset there and reads it back on start. With a KV binding named `FLAGS_KV` (add `FLAGS_KV: KVNamespace` to `Env`):
+There is one case where KV helps: you want a cold isolate to have rules even when x1991 Flags is unreachable. The client accepts a `storage` adapter, saves each new ruleset there and reads it back on start. With a KV binding named `FLAGS_KV` (add `FLAGS_KV: KVNamespace` to `Env`):
 
 ```ts
 const kvStorage = (kv: KVNamespace) => ({
@@ -124,13 +124,13 @@ The client counts how often each flag served each variation and sends only those
 - **Background timers.** Keep `refreshIntervalMs: 0` and `telemetryFlushIntervalMs: 0`, and do the periodic work in `waitUntil` as shown.
 - **A context key that changes between requests**, such as a request id. Users would land in a different rollout bucket each time.
 
-## When Toggle is the wrong tool
+## When x1991 Flags is the wrong tool
 
-If you need experiment statistics (conversion rates, significance), Toggle doesn't compute them: it serves flags and rollouts, and you analyse results in your own analytics. If your rules must never leave your own infrastructure, you can run Toggle yourself on Workers and Postgres; see [running it yourself](/docs/self-hosting).
+If you need experiment statistics (conversion rates, significance), x1991 Flags doesn't compute them: it serves flags and rollouts, and you analyse results in your own analytics. If your rules must never leave your own infrastructure, you can run x1991 Flags yourself on Workers and Postgres; see [running it yourself](/docs/self-hosting).
 
 ## Related
 
 - [JavaScript SDK](/docs/sdk-javascript): every client option and method.
 - [Percentage rollouts](/guides/percentage-rollout): how bucketing works when you ramp up.
 - [Kill switches](/guides/kill-switch): turning a risky path off fast.
-- [Toggle compared with LaunchDarkly](/compare/launchdarkly), including where flags are evaluated.
+- [x1991 Flags compared with LaunchDarkly](/compare/launchdarkly), including where flags are evaluated.

@@ -95,6 +95,14 @@ export default {
     const url = new URL(request.url);
     const { pathname } = url;
 
+    // Move legacy browser sessions to the Clerk production domain.
+    // Keep existing API keys, SDK calls and webhook endpoints on both hosts.
+    if ((url.hostname === 'toggle.x1991labs.com' || url.hostname === 'toggle.x1991.app') && /^\/(sign-in|sign-up|app|cli)(?:\/|$)/.test(pathname)
+        && (request.method === 'GET' || request.method === 'HEAD')) {
+      url.hostname = 'flags.x1991.app';
+      return Response.redirect(url.href, 307);
+    }
+
     if (env.TOGGLE_LOCAL_PREVIEW === '1' && !isLoopbackHost(url.hostname)) {
       return new Response('TOGGLE_LOCAL_PREVIEW is set: this Worker only serves localhost.\n', {
         status: 503,

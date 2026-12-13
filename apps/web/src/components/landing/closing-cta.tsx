@@ -18,7 +18,7 @@ export function ClosingCta() {
         Try it on one change
       </h2>
       <p className="mx-auto mt-4 max-w-[48ch] text-md leading-relaxed text-fg-2">
-        Pick something you’ve been putting off shipping and put it behind a flag. If Toggle doesn’t earn its place,
+        Pick something you’ve been putting off shipping and put it behind a flag. If x1991 Flags doesn’t earn its place,
         taking it out again is a few lines of code.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

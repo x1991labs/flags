@@ -6,7 +6,7 @@ order: 2
 
 # Feature flags in the Next.js App Router
 
-Read flags on the server with a server key from a `server-only` module: in Server Components, route handlers, server actions and `proxy.ts`, at request time. For client components, load a snapshot of the rules in the root layout with `getToggleSnapshot` and pass it to `ToggleNextProvider`, so `useFlag` has the right value on the first render and nothing flickers. Both sides evaluate in memory, and every check falls back to the default you pass if Toggle can't be reached.
+Read flags on the server with a server key from a `server-only` module: in Server Components, route handlers, server actions and `proxy.ts`, at request time. For client components, load a snapshot of the rules in the root layout with `getToggleSnapshot` and pass it to `ToggleNextProvider`, so `useFlag` has the right value on the first render and nothing flickers. Both sides evaluate in memory, and every check falls back to the default you pass if x1991 Flags can't be reached.
 
 ## Keys and install
 
@@ -58,7 +58,7 @@ export default async function CheckoutPage() {
 
 Reading `cookies()` or `headers()` also makes a page dynamic. If you turned on `cacheComponents`, wrap the component that reads the flag in `<Suspense>`.
 
-`ready()` resolves once the rules are loaded, or after 5 seconds if Toggle is unreachable, and never throws. After the first request it returns at once. Route handlers and server actions work the same way:
+`ready()` resolves once the rules are loaded, or after 5 seconds if x1991 Flags is unreachable, and never throws. After the first request it returns at once. Route handlers and server actions work the same way:
 
 ```ts
 // app/api/checkout/route.ts
@@ -149,7 +149,7 @@ export function BuyButton() {
 
 What each piece does:
 
-- `getToggleSnapshot` fetches the client ruleset on the server, keeps only flags sent to client-side keys, is deduplicated per request, and returns `null` instead of throwing if Toggle is down. `revalidate: 30` lets Next.js reuse it for 30 seconds.
+- `getToggleSnapshot` fetches the client ruleset on the server, keeps only flags sent to client-side keys, is deduplicated per request, and returns `null` instead of throwing if x1991 Flags is down. `revalidate: 30` lets Next.js reuse it for 30 seconds.
 - `ToggleNextProvider` creates one browser client. While rendering on the server it uses the snapshot only and makes no requests, so the server HTML and the first browser render agree.
 - `context` is the user the hooks evaluate for. Use the same `key` as your server code, so a user in a 10% rollout is in it on both sides.
 - `streaming: true` makes flips reach open tabs within seconds instead of the 30-second poll.
@@ -165,9 +165,9 @@ The other way to avoid a flicker is to read the flag in a Server Component and p
 - **Reading flags during static rendering.** The value is fixed when the page is built. Use `connection()`, `cookies()` or `headers()` in the component that reads the flag.
 - **Different keys on server and client**, for example a user id on the server and a device id in the browser. The two sides then disagree for anyone in a percentage rollout.
 
-## When Toggle is the wrong tool
+## When x1991 Flags is the wrong tool
 
-If a setting only changes with a deploy and never per user, an environment variable is simpler. If you want A/B test statistics computed for you, Toggle doesn't do that: it serves the variations, and you measure results in your analytics tool.
+If a setting only changes with a deploy and never per user, an environment variable is simpler. If you want A/B test statistics computed for you, x1991 Flags doesn't do that: it serves the variations, and you measure results in your analytics tool.
 
 ## Related
 

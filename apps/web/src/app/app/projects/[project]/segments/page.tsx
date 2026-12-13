@@ -274,7 +274,7 @@ export default function SegmentsPage() {
               onChange={(e) => setExcluded(e.target.value)}
             />
           </Field>
-          <Field label="Optional email domain rule (e.g. @x1991labs.com)" htmlFor="seg-email">
+          <Field label="Optional email domain rule (e.g. @x1991.app)" htmlFor="seg-email">
             <Input
               id="seg-email"
               className="font-mono"

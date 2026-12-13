@@ -67,7 +67,7 @@ export async function flushDueEmails(limit = 20): Promise<{ sent: number; failed
         body: JSON.stringify({
           from: config.emailFrom,
           to: [row.to_email],
-          subject: `[Toggle] ${String(row.payload.subject ?? row.template)}`,
+          subject: `[x1991 Flags] ${String(row.payload.subject ?? row.template)}`,
           text: String(row.payload.text ?? JSON.stringify(row.payload)),
         }),
       });

@@ -24,7 +24,7 @@ export function getGuide(slug: string): GuidePage | null {
 }
 
 export function guideTitle(guide: Pick<GuidePage, 'title'>): string {
-  return `${guide.title} — Toggle guide`;
+  return `${guide.title} — x1991 Flags guide`;
 }
 
 const NUMBERED = /^(\d+)\.\s+(.+)$/;

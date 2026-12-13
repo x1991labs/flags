@@ -7,11 +7,11 @@ howto: true
 
 # How to do a percentage rollout
 
-Put the change behind a flag, give every user a stable key, and serve the new version to a small percentage before raising it in steps. Toggle hashes the flag key, a salt and the user's key into one of 100,000 buckets, so each user keeps the same answer on every request and on every server, and raising the percentage only adds people: nobody who already had the new version loses it. If something breaks, turning the flag off sends everyone back to the old version on the SDK's next update (about 30 seconds by default), with no deploy.
+Put the change behind a flag, give every user a stable key, and serve the new version to a small percentage before raising it in steps. x1991 Flags hashes the flag key, a salt and the user's key into one of 100,000 buckets, so each user keeps the same answer on every request and on every server, and raising the percentage only adds people: nobody who already had the new version loses it. If something breaks, turning the flag off sends everyone back to the old version on the SDK's next update (about 30 seconds by default), with no deploy.
 
 ## How the bucketing works
 
-For each user, Toggle computes:
+For each user, x1991 Flags computes:
 
 ```text
 bucket = murmur3_32("${flagKey}:${salt}:${userKey}", 0) % 100000
@@ -78,7 +78,7 @@ Raise the percentage by hand when you are happy with what you see:
 npx -y @x1991/toggle-cli flags rollout new-checkout --env production --percent 10 --yes
 ```
 
-Or plan the whole ramp once and let Toggle take each step on time:
+Or plan the whole ramp once and let x1991 Flags take each step on time:
 
 ```bash
 npx -y @x1991/toggle-cli flags ramp new-checkout --env production \
@@ -89,7 +89,7 @@ A plan has up to 10 steps, at least 15 minutes apart, and percentages can only s
 
 ## 4. Watch the right numbers while you ramp
 
-Toggle tells you how often each variation was served, not whether it works. Compare the two groups in the tools you already have. The easiest way is to record the variation next to your errors and metrics:
+x1991 Flags tells you how often each variation was served, not whether it works. Compare the two groups in the tools you already have. The easiest way is to record the variation next to your errors and metrics:
 
 ```ts
 const detail = toggle.evaluate('new-checkout', false, { key: user.id });
@@ -130,7 +130,7 @@ and set the rollout's `bucketBy` through the [REST API](/docs/rest-api) (`PUT ..
 }
 ```
 
-Weights are out of 100,000, so 10,000 is 10%. A context without `orgId` is outside the rollout and gets the flag's off variation; Toggle never falls back to the user key, because that would split a company across both versions.
+Weights are out of 100,000, so 10,000 is 10%. A context without `orgId` is outside the rollout and gets the flag's off variation; x1991 Flags never falls back to the user key, because that would split a company across both versions.
 
 ## Reshuffling who is in
 
@@ -143,13 +143,13 @@ Each flag has a salt per environment. Changing it moves everyone to a new bucket
 - **Turning the flag on before setting the percentage**, which serves the new version to everyone.
 - **Lowering the percentage to "pause".** It takes the new version away from the people at the top of the range. Pause the plan, or turn the flag off.
 
-## When Toggle is the wrong tool
+## When x1991 Flags is the wrong tool
 
-If you want the tool to tell you which variation won, with statistical significance, Toggle doesn't do experiment analysis. It splits traffic and reports counts per variation; you compare outcomes in your analytics or data warehouse.
+If you want the tool to tell you which variation won, with statistical significance, x1991 Flags doesn't do experiment analysis. It splits traffic and reports counts per variation; you compare outcomes in your analytics or data warehouse.
 
 ## Related
 
 - [Gradual rollouts](/docs/gradual-rollouts): plans, presets, pausing and permissions.
 - [Concepts](/docs/concepts): the full evaluation order, from kill switch to rollout.
 - [Kill switches](/guides/kill-switch): turning a risky path off fast.
-- [Toggle compared with LaunchDarkly](/compare/launchdarkly) on rollouts and experiments.
+- [x1991 Flags compared with LaunchDarkly](/compare/launchdarkly) on rollouts and experiments.

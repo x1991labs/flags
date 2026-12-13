@@ -35,7 +35,6 @@ export default function ReviewsPage() {
   const { auth, refreshReviewCount } = useWorkspace();
   const toast = useToast();
   const org = auth.org?.slug ?? '';
-  const onTeam = auth.org?.plan.id === 'team';
   const isAdmin = auth.role === 'admin';
 
   const [linked, setLinked] = useState<string | null>(null);
@@ -204,7 +203,7 @@ export default function ReviewsPage() {
           <Skeleton className="h-36 w-full" />
         </div>
       ) : requests.length === 0 ? (
-        <Empty view={view} onTeam={onTeam} isAdmin={isAdmin} />
+        <Empty view={view} isAdmin={isAdmin} />
       ) : (
         <ul className="space-y-3">
           {requests.map((r) => (
@@ -305,26 +304,9 @@ export default function ReviewsPage() {
   );
 }
 
-function Empty({ view, onTeam, isAdmin }: { view: View; onTeam: boolean; isAdmin: boolean }) {
+function Empty({ view, isAdmin }: { view: View; isAdmin: boolean }) {
   const { activeProject } = useWorkspace();
   const envHref = `/app/projects/${activeProject?.slug ?? 'default'}/environments`;
-  if (!onTeam) {
-    return (
-      <EmptyState
-        title="Change approvals are part of the Team plan"
-        action={
-          isAdmin ? (
-            <Link href="/app/settings" className="text-sm text-fg underline underline-offset-2">
-              See plans
-            </Link>
-          ) : null
-        }
-      >
-        With Team, an admin can mark an environment such as Production as needing a review. Changes there are then
-        submitted as requests and go live only when a teammate approves them. Turning a flag off always works right away.
-      </EmptyState>
-    );
-  }
   if (view === 'waiting') {
     return (
       <EmptyState

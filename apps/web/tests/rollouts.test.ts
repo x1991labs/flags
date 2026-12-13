@@ -1,5 +1,4 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { POST as checkout } from '../src/app/api/orgs/[org]/billing/checkout/route.ts';
 import { POST as createSession } from '../src/app/api/dev/session/route.ts';
 import { GET as getAudit } from '../src/app/api/orgs/[org]/audit/route.ts';
 import { POST as createFlag } from '../src/app/api/orgs/[org]/projects/[project]/flags/route.ts';
@@ -551,12 +550,6 @@ describe('gradual rollouts', () => {
     expect((await action('pause', flag, byAdmin.id, admin())).status).toBe(200);
 
     await exec(`UPDATE toggle.environments SET requires_review = true WHERE key = 'development'`);
-    // Review is only enforced on plans that include change approvals.
-    const upgraded = await checkout(
-      authedRequest('http://localhost/api/orgs/acme/billing/checkout', admin(), { method: 'POST', body: JSON.stringify({ plan: 'team' }) }),
-      ctx({ org: 'acme' }),
-    );
-    expect(upgraded.status).toBe(200);
     const reviewMember = await createPlan(flag, { ...payload, environment: 'development' }, member());
     expect(reviewMember.status).toBe(403);
     expect(await errorMessage(reviewMember)).toMatch(/need review, so only admins can plan rollouts/);

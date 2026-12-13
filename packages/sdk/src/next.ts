@@ -4,7 +4,7 @@ import { ToggleError } from './client.ts';
 
 export { ToggleNextProvider, type ToggleNextProviderProps } from './next-provider.tsx';
 
-const DEFAULT_BASE_URL = 'https://toggle.x1991labs.com';
+const DEFAULT_BASE_URL = 'https://flags.x1991.app';
 
 export interface ToggleSnapshotOptions {
   /**

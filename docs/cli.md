@@ -47,7 +47,7 @@ Starts a browser sign-in. The CLI prints a code and a link, opens the link, and 
 
 ```text
 $ toggle login
-Open https://toggle.x1991labs.com/cli/authorize?code=BCDF-GHJK and confirm the code BCDF-GHJK.
+Open https://flags.x1991.app/cli/authorize?code=BCDF-GHJK and confirm the code BCDF-GHJK.
 Opened your browser. Waiting for approval...
 Signed in to acme (Acme) as admin. Token saved to /Users/you/.config/toggle/config.json.
 ```
@@ -77,7 +77,7 @@ Org     acme (Acme)
 Role    admin
 Token   personal "ada-macbook"
 User    ada@acme.com
-Server  https://toggle.x1991labs.com
+Server  https://flags.x1991.app
 ```
 
 ## Choosing a project and server
@@ -92,7 +92,7 @@ toggle envs list            # environment keys, and which are protected
 
 Each setting can come from a flag, an environment variable, or a default:
 
-- **Server:** `--base-url` or `TOGGLE_BASE_URL`. Default: `https://toggle.x1991labs.com`.
+- **Server:** `--base-url` or `TOGGLE_BASE_URL`. Default: `https://flags.x1991.app`.
 - **API token:** `--token` or `TOGGLE_TOKEN`. Default: the token saved by `toggle login`.
 - **Workspace:** `--org` or `TOGGLE_ORG`. Default: the token's workspace.
 - **Project:** `--project` or `TOGGLE_PROJECT`. Default: `toggle use`, else the only project.
@@ -148,7 +148,7 @@ Up to three decimal places are allowed (`0.001` is the smallest step). The rollo
 
 ### `toggle flags ramp <key> --env <env>`
 
-Plans a gradual rollout: Toggle raises the percentage at the times you give, so you don't have to come back and do it by hand.
+Plans a gradual rollout: x1991 Flags raises the percentage at the times you give, so you don't have to come back and do it by hand.
 
 ```bash
 toggle flags ramp new-checkout --env production --steps "1%:now,10%:tomorrow 09:00,50%:fri 09:00,100%:mon 09:00" --yes
@@ -278,7 +278,7 @@ src/toggle-flags.d.ts
 
 #### Removing a flag
 
-`--removal-plan --env <env>` adds a checklist based on what the flag serves in that environment (usually `production`). This step reads the flag from Toggle, so it needs you signed in:
+`--removal-plan --env <env>` adds a checklist based on what the flag serves in that environment (usually `production`). This step reads the flag from x1991 Flags, so it needs you signed in:
 
 ```text
 $ toggle flags refs new-checkout --removal-plan --env production
@@ -314,7 +314,7 @@ Wrote TOGGLE_SDK_KEY to .env.local.
 - `--kind server` (default) writes `TOGGLE_SDK_KEY`. `--kind client` writes `VITE_TOGGLE_CLIENT_KEY` when the `package.json` in the current directory lists `vite` in `dependencies` or `devDependencies`, and `NEXT_PUBLIC_TOGGLE_CLIENT_KEY` otherwise. `--name <VAR>` always wins.
 - If the variable is already in the file, its value is replaced in place. Other lines are left alone. A new file is created with `0600` permissions.
 - If git does not ignore the file, you get a warning (`git check-ignore`) so the key is not committed.
-- `--label <text>` names the key in the dashboard (default "Created by the Toggle CLI").
+- `--label <text>` names the key in the dashboard (default "Created by the x1991 Flags CLI").
 
 Creating keys needs the admin role. Without `--write`, the CLI prints the secret once, for you to store yourself.
 

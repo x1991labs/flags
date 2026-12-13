@@ -6,14 +6,14 @@ order: 1
 
 # Quickstart
 
-Toggle keeps flag editing (the dashboard, CLI and API) separate from flag evaluation. Your app downloads a compact `toggle.ruleset/v1` document and evaluates every flag in memory, so a flag check costs no network call and falls back to the default you pass if Toggle can't be reached.
+x1991 Flags keeps flag editing (the dashboard, CLI and API) separate from flag evaluation. Your app downloads a compact `toggle.ruleset/v1` document and evaluates every flag in memory, so a flag check costs no network call and falls back to the default you pass if x1991 Flags can't be reached.
 
 ## Using a coding agent?
 
 Paste this into Claude Code, Cursor or Codex and it does every step below for your framework:
 
 ```text
-Fetch and follow the instructions at https://toggle.x1991labs.com/setup.md to set up Toggle feature flags in this project.
+Fetch and follow the instructions at https://flags.x1991.app/setup.md to set up Toggle feature flags in this project.
 ```
 
 See [AI agent setup](/docs/ai-agents) for what it does and how to keep later sessions on the same conventions.
@@ -61,7 +61,7 @@ import { createToggleClient } from '@x1991/toggle-sdk';
 
 const toggle = createToggleClient({
   sdkKey: process.env.TOGGLE_SDK_KEY,
-  baseUrl: 'https://toggle.x1991labs.com',
+  baseUrl: 'https://flags.x1991.app',
 });
 
 await toggle.ready();

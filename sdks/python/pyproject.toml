@@ -30,9 +30,9 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://toggle.x1991labs.com/docs/sdk-python"
-Documentation = "https://toggle.x1991labs.com/docs/sdk-python"
-Repository = "https://github.com/x1991labs/toggle"
+Homepage = "https://flags.x1991.app/docs/sdk-python"
+Documentation = "https://flags.x1991.app/docs/sdk-python"
+Repository = "https://github.com/x1991labs/flags"
 
 [tool.hatch.version]
 path = "toggle_sdk/_version.py"

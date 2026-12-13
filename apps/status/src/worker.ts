@@ -64,18 +64,18 @@ const DAYS_TO_KEEP = 90;
 const SERVICES: ServiceDefinition[] = [
   {
     id: 'toggle-web',
-    product: 'Toggle',
+    product: 'x1991 Flags',
     name: 'Web & Dashboard',
-    description: 'Marketing site, docs, and dashboard shell at toggle.x1991labs.com',
-    url: 'https://toggle.x1991labs.com/',
+    description: 'Marketing site, docs, and dashboard shell at flags.x1991.app',
+    url: 'https://flags.x1991.app/',
     validate: (res) => res.status === 200,
   },
   {
     id: 'toggle-api',
-    product: 'Toggle',
+    product: 'x1991 Flags',
     name: 'Control Plane & Database',
     description: 'Authenticated API, PostgreSQL schema, and readiness probe',
-    url: 'https://toggle.x1991labs.com/api/health/ready',
+    url: 'https://flags.x1991.app/api/health/ready',
     validate: (res, text) => {
       if (res.status !== 200) return false;
       try {
@@ -88,10 +88,10 @@ const SERVICES: ServiceDefinition[] = [
   },
   {
     id: 'toggle-edge',
-    product: 'Toggle',
+    product: 'x1991 Flags',
     name: 'Edge SDK Delivery',
     description: 'Global ruleset evaluation and SDK metadata endpoints',
-    url: 'https://toggle.x1991labs.com/api/v1/openapi.json',
+    url: 'https://flags.x1991.app/api/v1/openapi.json',
     validate: (res, text) => {
       if (res.status !== 200) return false;
       try {
@@ -104,10 +104,10 @@ const SERVICES: ServiceDefinition[] = [
   },
   {
     id: 'toggle-auth',
-    product: 'Toggle',
+    product: 'x1991 Flags',
     name: 'Authentication',
     description: 'Clerk sign-in and session verification',
-    url: 'https://toggle.x1991labs.com/sign-in',
+    url: 'https://flags.x1991.app/sign-in',
     validate: (res) => res.status === 200,
   },
 ];
@@ -136,7 +136,7 @@ async function probeService(def: ServiceDefinition, nowMs: number): Promise<{
     const res = await fetch(def.url, {
       method: 'GET',
       headers: {
-        'User-Agent': 'x1991-status/1.0 (+https://status.x1991labs.com)',
+        'User-Agent': 'x1991-status/1.0 (+https://status.x1991.app)',
         Accept: 'application/json,text/html,*/*',
       },
       signal: AbortSignal.timeout(8_000),
@@ -432,7 +432,7 @@ function renderStatusHtml(state: StoredState, incidents: IncidentEntry[]): strin
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="refresh" content="60" />
-  <title>x1991 Labs Status</title>
+  <title>x1991 Status</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -606,17 +606,17 @@ function renderStatusHtml(state: StoredState, incidents: IncidentEntry[]): strin
 <body>
   <header>
     <div class="wrap head-row">
-      <a href="https://status.x1991labs.com" class="brand">
+      <a href="https://status.x1991.app" class="brand">
         <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <rect width="32" height="32" rx="7" fill="currentColor" />
           <rect x="6" y="10" width="20" height="12" rx="6" stroke="#eeefe9" stroke-width="2.4" />
           <circle cx="20" cy="16" r="3.4" fill="#F7A501" />
         </svg>
-        <span>x1991 Labs Status</span>
+        <span>x1991 Status</span>
       </a>
       <div class="head-actions">
         <button id="theme-toggle" type="button" class="btn">Theme</button>
-        <a href="https://toggle.x1991labs.com" class="btn">Open Toggle</a>
+        <a href="https://flags.x1991.app" class="btn">Open x1991 Flags</a>
       </div>
     </div>
   </header>
@@ -633,8 +633,8 @@ function renderStatusHtml(state: StoredState, incidents: IncidentEntry[]): strin
 
       <section class="sheet">
         <div class="sheet-head">
-          <h2>Toggle</h2>
-          <span>toggle.x1991labs.com</span>
+          <h2>x1991 Flags</h2>
+          <span>flags.x1991.app</span>
         </div>
         ${cardsHtml}
       </section>
@@ -654,8 +654,8 @@ function renderStatusHtml(state: StoredState, incidents: IncidentEntry[]): strin
       <span>Live checks run every 5 minutes on Cloudflare Workers.</span>
       <div class="foot-links">
         <a href="/api/status">JSON API</a>
-        <a href="https://toggle.x1991labs.com">Toggle</a>
-        <a href="https://x1991labs.com">x1991labs.com</a>
+        <a href="https://flags.x1991.app">x1991 Flags</a>
+        <a href="https://x1991.app">x1991.app</a>
       </div>
     </div>
   </footer>

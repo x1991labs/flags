@@ -1,4 +1,3 @@
-import { config } from './env.ts';
 import { HttpError } from './errors.ts';
 
 export type PlanId = 'free' | 'pro' | 'team';
@@ -34,65 +33,22 @@ export interface PlanDefinition {
 }
 
 export function getPlanDefinitions(): Record<PlanId, PlanDefinition> {
-  return {
-    free: {
-      id: 'free',
-      name: 'Free',
-      priceMonthlyCents: 0,
-      perSeat: false,
-      limits: { ...config.quotas.free },
-      overage: null,
-      capabilities: {
-        segments: true,
-        protected_environments: false,
-        team_members: false,
-        custom_roles: false,
-        prod_notifications: false,
-        change_approvals: false,
-      },
+  // Old IDs may still be stored in a workspace or supplied by an older client.
+  const unrestricted = (): PlanDefinition => ({
+    id: 'free', name: 'Free', priceMonthlyCents: 0, perSeat: false, overage: null,
+    limits: {
+      projects: null, environmentsPerProject: null, activeFlags: null,
+      monthlyEvaluations: null, auditRetentionDays: null,
     },
-    pro: {
-      id: 'pro',
-      name: 'Pro',
-      priceMonthlyCents: 999,
-      perSeat: false,
-      limits: { ...config.quotas.pro },
-      overage: null,
-      capabilities: {
-        segments: true,
-        protected_environments: true,
-        team_members: false,
-        custom_roles: false,
-        prod_notifications: true,
-        change_approvals: false,
-      },
+    capabilities: {
+      segments: true, protected_environments: true, team_members: true,
+      custom_roles: true, prod_notifications: true, change_approvals: true,
     },
-    team: {
-      id: 'team',
-      name: 'Team',
-      priceMonthlyCents: 1999,
-      perSeat: true,
-      limits: { ...config.quotas.team },
-      overage:
-        config.quotas.team.monthlyEvaluations === null
-          ? null
-          : { includedEvaluations: config.quotas.team.monthlyEvaluations, centsPerMillion: config.quotas.teamOverageCentsPerMillion },
-      capabilities: {
-        segments: true,
-        protected_environments: true,
-        team_members: true,
-        custom_roles: true,
-        prod_notifications: true,
-        change_approvals: true,
-      },
-    },
-  };
+  });
+  return { free: unrestricted(), pro: unrestricted(), team: unrestricted() };
 }
 
-const TEAM_ONLY: ReadonlySet<Capability> = new Set(['team_members', 'custom_roles', 'change_approvals']);
-
-export function normalizePlan(raw: string | null | undefined): PlanId {
-  if (raw === 'pro' || raw === 'team') return raw;
+export function normalizePlan(_raw: string | null | undefined): PlanId {
   return 'free';
 }
 
@@ -108,9 +64,9 @@ export function requireCapability(plan: string | null | undefined, capability: C
   if (!hasCapability(plan, capability)) {
     throw new HttpError(
       403,
-      'plan_upgrade_required',
-      message ?? `This capability (${capability}) requires an upgraded Toggle plan`,
-      { capability, requiredPlan: TEAM_ONLY.has(capability) ? 'team' : 'pro' },
+      'feature_unavailable',
+      message ?? `This capability (${capability}) is unavailable`,
+      { capability },
     );
   }
 }

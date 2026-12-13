@@ -22,7 +22,7 @@ export function BrandMark() {
   return (
     <span className="inline-flex items-center gap-2 font-[family-name:var(--font-display)] text-md font-semibold tracking-tight text-fg">
       <LogoDial size={20} />
-      <span>Toggle</span>
+      <span>x1991 Flags</span>
     </span>
   );
 }
@@ -35,7 +35,7 @@ export function SiteHeader() {
   const nav = [
     { href: '/demo', label: 'Sandbox' },
     { href: '/docs', label: 'Docs' },
-    { href: '/pricing', label: 'Pricing' },
+    { href: '/pricing', label: 'Support' },
   ];
 
   const ThemeIcon = choice === 'light' ? Sun : choice === 'dark' ? Moon : Monitor;
@@ -163,7 +163,7 @@ const FOOTER_COLUMNS = [
     title: 'Product',
     links: [
       { href: '/demo', label: 'Sandbox' },
-      { href: '/pricing', label: 'Pricing' },
+      { href: '/pricing', label: 'Support' },
       { href: '/sign-up', label: 'Start free' },
       { href: '/sign-in', label: 'Sign in' },
     ],
@@ -176,7 +176,7 @@ const FOOTER_COLUMNS = [
       { href: '/docs/sdk-react', label: 'React' },
       { href: '/docs/openfeature', label: 'OpenFeature' },
       { href: '/docs/rest-api', label: 'REST API' },
-      { href: 'https://github.com/x1991labs/toggle', label: 'Source on GitHub', external: true },
+      { href: 'https://github.com/x1991labs/flags', label: 'Source on GitHub', external: true },
     ],
   },
   {
@@ -214,7 +214,7 @@ const FOOTER_COLUMNS = [
     links: [
       { href: '/docs/security', label: 'Security and data' },
       { href: '/docs/self-hosting', label: 'Running it yourself' },
-      { href: 'https://status.x1991labs.com', label: 'Status', external: true },
+      { href: 'https://status.x1991.app', label: 'Status', external: true },
     ],
   },
 ] as const;
@@ -227,8 +227,8 @@ export function SiteFooter() {
           <BrandMark />
           <p className="text-sm leading-relaxed text-fg-2">
             Feature flags for small teams. Made by{' '}
-            <a href="https://x1991labs.com" target="_blank" rel="noreferrer" className="x-link text-fg">
-              x1991 Labs
+            <a href="https://x1991.app" target="_blank" rel="noreferrer" className="x-link text-fg">
+              x1991
             </a>
             .
           </p>

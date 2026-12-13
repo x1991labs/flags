@@ -37,36 +37,13 @@ export interface PlanFacts {
   auditRetention: string;
 }
 
-function evaluations(plan: PlanDefinition): string {
-  const n = plan.limits.monthlyEvaluations;
-  return n === null ? 'unlimited evaluations' : `${formatCount(n)} evaluations a month`;
-}
-
 export function planFacts(): PlanFacts {
   const plans = getPlanDefinitions();
-  const { free, pro, team } = plans;
-  const teamExtra = team.overage
-    ? `, with ${formatCount(team.overage.includedEvaluations)} evaluations included, then ${formatUsd(team.overage.centsPerMillion)} per extra million`
-    : '';
-  const freeAndPro =
-    `${free.name} is ${formatUsd(free.priceMonthlyCents)} for ${evaluations(free)}. ` +
-    `${pro.name} is ${formatUsd(pro.priceMonthlyCents)} a month. `;
-  const priceSentence = `${freeAndPro}${team.name} is ${formatUsd(team.priceMonthlyCents)} per seat a month${teamExtra}.`;
-  const shortPriceSentence =
-    `Feature flags: ${freeAndPro}${team.name} is ${formatUsd(team.priceMonthlyCents)} per seat a month` +
-    (team.overage ? ` with ${formatCount(team.overage.includedEvaluations)} evaluations included.` : '.');
-
-  const l = free.limits;
-  const parts = [
-    l.projects === null ? 'unlimited projects' : `${l.projects} project${l.projects === 1 ? '' : 's'}`,
-    l.environmentsPerProject === null ? null : `${l.environmentsPerProject} environments`,
-    l.activeFlags === null ? 'unlimited flags' : `up to ${l.activeFlags} flags`,
-    evaluations(free),
-  ].filter(Boolean);
-  const freePlanLimits = parts.join(', ');
-
-  const days = (p: PlanDefinition) => (p.limits.auditRetentionDays === null ? 'no limit' : `${p.limits.auditRetentionDays} days`);
-  const auditRetention = `${days(free)} on ${free.name}, ${days(pro)} on ${pro.name}, ${days(team)} on ${team.name}`;
-
-  return { plans, free, pro, team, priceSentence, shortPriceSentence, freePlanLimits, auditRetention };
+  return {
+    plans, ...plans,
+    priceSentence: 'Every feature is free. Optional tips help cover hosting.',
+    shortPriceSentence: 'Use x1991 Flags for free with unlimited projects, flags, teammates and evaluations. Support hosting with an optional one-time tip.',
+    freePlanLimits: 'unlimited projects, environments, flags, teammates and evaluations',
+    auditRetention: 'No plan-based expiry',
+  };
 }

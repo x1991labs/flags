@@ -1,6 +1,6 @@
-# Toggle on Cloudflare Workers
+# x1991 Flags on Cloudflare Workers
 
-Toggle runs as a single OpenNext-built Next.js 16 application on Cloudflare Workers (`toggle.x1991labs.com`), using:
+x1991 Flags runs as a single OpenNext-built Next.js 16 application on Cloudflare Workers (`flags.x1991.app`), using:
 
 - **Hyperdrive + Supabase PostgreSQL**: Control-plane state and compiled `toggle.ruleset_snapshots` (plus the shared `x1991` schema).
 - **Workers KV (`TOGGLE_RULESETS`)**: Low-latency edge cache for compiled server and client rulesets, keyed by `env:<id>:server` and `env:<id>:client`.

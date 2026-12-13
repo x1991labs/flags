@@ -6,7 +6,7 @@ order: 3
 
 # Feature flags in React
 
-Create one Toggle client with a client key (`tgl_cli_...`), wrap your app in `ToggleProvider` with the current user as the context, and read flags with `useFlag('flag-key', defaultValue)`. The browser downloads only the flags you marked for client-side use and evaluates them locally, and components re-render when a flag changes. Everything in that download is readable by anyone using your app, so keep secrets and personal data out of client-side flags.
+Create one x1991 Flags client with a client key (`tgl_cli_...`), wrap your app in `ToggleProvider` with the current user as the context, and read flags with `useFlag('flag-key', defaultValue)`. The browser downloads only the flags you marked for client-side use and evaluates them locally, and components re-render when a flag changes. Everything in that download is readable by anyone using your app, so keep secrets and personal data out of client-side flags.
 
 ## Setup
 
@@ -85,7 +85,7 @@ This is the part to get right. A client key receives:
 - only flags marked **Send to client-side keys**, plus the segments their rules use;
 - for each of those flags, its whole configuration: variations, targeting rules with the values they compare against, lists of targeted user keys, and segment members.
 
-Server-only flags are removed on Toggle's side before the ruleset is sent, so they are never in the browser. But everything in a client-side flag is public, the same as your JavaScript. Anyone can open the network tab and read it. So:
+Server-only flags are removed on x1991 Flags's side before the ruleset is sent, so they are never in the browser. But everything in a client-side flag is public, the same as your JavaScript. Anyone can open the network tab and read it. So:
 
 - Don't target client-side flags at email addresses or other personal data. Target an id, or a `plan` attribute, or make the flag server-only and pass the result down from your API.
 - Don't name flags after things you haven't announced.
@@ -149,13 +149,13 @@ Test both values of every flag you add: the new path and the default.
 - **A flag that works on the server and not in the browser.** It isn't marked for client-side keys, so the client ruleset doesn't have it and `useFlagDetail` reports `FLAG_NOT_FOUND`.
 - **A context key that changes on every render**, such as a random id generated inside a component.
 
-## When Toggle is the wrong tool
+## When x1991 Flags is the wrong tool
 
-There are no native iOS or Android SDKs. If you need flags in a native mobile app, pick a tool that has them. Toggle also doesn't compute experiment results: it serves variations, and you measure them in your own analytics.
+There are no native iOS or Android SDKs. If you need flags in a native mobile app, pick a tool that has them. x1991 Flags also doesn't compute experiment results: it serves variations, and you measure them in your own analytics.
 
 ## Related
 
 - [React hooks](/docs/sdk-react): every prop and hook, and the Next.js helpers.
 - [Concepts](/docs/concepts): projects, environments, keys and how evaluation works.
-- [Feature flags without sending user data](/guides/feature-flags-without-sending-user-data): what the browser sends to Toggle.
-- [Toggle compared with PostHog](/compare/posthog), if you also want analytics in the same tool.
+- [Feature flags without sending user data](/guides/feature-flags-without-sending-user-data): what the browser sends to x1991 Flags.
+- [x1991 Flags compared with PostHog](/compare/posthog), if you also want analytics in the same tool.

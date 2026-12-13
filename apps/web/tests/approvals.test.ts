@@ -1,7 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { POST as createSession } from '../src/app/api/dev/session/route.ts';
 import { GET as getAudit } from '../src/app/api/orgs/[org]/audit/route.ts';
-import { POST as checkout } from '../src/app/api/orgs/[org]/billing/checkout/route.ts';
 import { GET as listRequests } from '../src/app/api/orgs/[org]/change-requests/route.ts';
 import { GET as getRequest } from '../src/app/api/orgs/[org]/change-requests/[id]/route.ts';
 import { POST as approveRoute } from '../src/app/api/orgs/[org]/change-requests/[id]/approve/route.ts';
@@ -65,15 +64,6 @@ async function seedViewer(): Promise<void> {
   expect(res.status).toBe(200);
 }
 
-async function setPlan(plan: 'free' | 'pro' | 'team') {
-  const res = await checkout(
-    authedRequest(`${orgBase}/billing/checkout`, admin(), { method: 'POST', body: JSON.stringify({ plan }) }),
-    ctx({ org: 'acme' }),
-  );
-  expect(res.status).toBe(200);
-}
-
-/** Pro allows one user and Acme has several, so a downgrade is written directly. */
 async function forcePlan(plan: 'free' | 'pro') {
   await exec(`UPDATE x1991.subscriptions SET plan = $1 WHERE org_id = 'org_dev_acme' AND product = 'toggle'`, [plan]);
 }
@@ -171,8 +161,7 @@ async function list(cookie: string, query = '') {
   return body<{ requests: RequestDto[]; nextBefore: number | null; counts: { waiting: number; mine: number; pending: number } }>(res);
 }
 
-async function teamWithReviews(): Promise<string> {
-  await setPlan('team');
+async function workspaceWithReviews(): Promise<string> {
   await requireReviews();
   return newFlag();
 }
@@ -186,15 +175,7 @@ describe('change approvals: the setting', () => {
   beforeEach(freshDatabase);
   afterAll(closeDb);
 
-  it('needs Team and admin to turn on, and is listed with whether it is enforced', async () => {
-    const free = await patchEnvironment('production', { requiresReview: true });
-    expect(free.status).toBe(403);
-    expect((await body<{ error: { code: string; requiredPlan: string } }>(free)).error).toMatchObject({
-      code: 'plan_upgrade_required',
-      requiredPlan: 'team',
-    });
-
-    await setPlan('team');
+  it('allows admins to require reviews without checkout and denies members', async () => {
     expect((await patchEnvironment('production', { requiresReview: true }, member())).status).toBe(403);
     const ok = await patchEnvironment('production', { requiresReview: true });
     expect(ok.status).toBe(200);
@@ -216,26 +197,18 @@ describe('change approvals: the setting', () => {
     expect(audit.some((e) => e.summary === 'Required reviews for changes in "Production" (production)')).toBe(true);
   });
 
-  it('keeps the setting after a downgrade but stops enforcing it', async () => {
-    const flag = await teamWithReviews();
+  it('keeps reviews enforced across legacy plan changes', async () => {
+    const flag = await workspaceWithReviews();
     expect((await putEnv(flag, 'production', { enabled: true })).status).toBe(409);
 
     await forcePlan('pro');
-    // Pro can't turn it back on.
-    expect((await patchEnvironment('development', { requiresReview: true })).status).toBe(403);
+    expect((await patchEnvironment('development', { requiresReview: true })).status).toBe(200);
     const envs = await body<{ environments: Array<{ key: string; requires_review: boolean; reviewEnforced: boolean }> }>(
       await listEnvs(authedRequest(`${base}/environments`, admin()), ctx({ org: 'acme', project: 'default' })),
     );
-    expect(envs.environments.find((e) => e.key === 'production')).toMatchObject({ requires_review: true, reviewEnforced: false });
-    expect(await config(flag, 'production')).toMatchObject({ requires_review: true, review_enforced: false });
-
-    expect((await putEnv(flag, 'production', { enabled: true }, member())).status).toBe(200);
-    // No review is needed now, so there is nothing to submit.
-    const res = await submit(flag, { rules: [proRule] });
-    expect(res.status).toBe(409);
-    expect((await body<{ error: { code: string } }>(res)).error.code).toBe('review_not_required');
-
-    // Turning it off is allowed on any plan, so the stored setting can be cleared.
+    expect(envs.environments.find((e) => e.key === 'production')).toMatchObject({ requires_review: true, reviewEnforced: true });
+    expect(await config(flag, 'production')).toMatchObject({ requires_review: true, review_enforced: true });
+    expect((await putEnv(flag, 'production', { enabled: true }, member())).status).toBe(409);
     expect((await patchEnvironment('production', { requiresReview: false })).status).toBe(200);
   });
 });
@@ -245,7 +218,7 @@ describe('change approvals: the gate', () => {
   afterAll(closeDb);
 
   it('blocks direct changes through PUT for members and admins, and leaves other environments alone', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     for (const cookie of [member(), admin()]) {
       const res = await putEnv(flag, 'production', { enabled: true, rules: [proRule] }, cookie);
       expect(res.status).toBe(409);
@@ -257,7 +230,7 @@ describe('change approvals: the gate', () => {
   });
 
   it('blocks copying into the environment', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     expect((await putEnv(flag, 'development', { enabled: true, rules: [proRule] })).status).toBe(200);
 
     const preview = await body<{ reviewRequired: boolean; blockedReason: string }>(
@@ -278,7 +251,7 @@ describe('change approvals: the gate', () => {
   });
 
   it('returns review_required per key for bulk on and applies nothing', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     const res = await bulkRoute(
       authedRequest(`${base}/flags/bulk`, admin(), {
         method: 'POST',
@@ -297,7 +270,7 @@ describe('change approvals: the gate', () => {
   });
 
   it('refuses the scheduler and rollout runner unless they pass reviewed', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     const loaded = await one<{ flag: FlagRow; environment: EnvironmentRow; project: ProjectRow }>(
       `SELECT to_jsonb(f) AS flag, to_jsonb(e) AS environment, to_jsonb(p) AS project
          FROM toggle.flags f JOIN toggle.projects p ON p.id = f.project_id
@@ -347,7 +320,7 @@ describe('change approvals: scheduled changes', () => {
     );
 
   it('lets only admins schedule changes that skip review, and runs them', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     const refused = await scheduleIn(flag, { kind: 'turn_on' }, member());
     expect(refused.status).toBe(403);
     expect(((await body<{ error: { message: string } }>(refused)).error.message)).toContain('need review');
@@ -370,8 +343,7 @@ describe('change approvals: the kill switch', () => {
 
   it('lets a member turn a flag off without review, and only off', async () => {
     const flag = await newFlag();
-    await setPlan('team');
-    expect((await putEnv(flag, 'production', { enabled: true })).status).toBe(200);
+      expect((await putEnv(flag, 'production', { enabled: true })).status).toBe(200);
     await requireReviews();
 
     // Off plus anything else still needs a review.
@@ -393,8 +365,7 @@ describe('change approvals: the kill switch', () => {
 
   it('lets bulk off through as the kill switch', async () => {
     const flag = await newFlag();
-    await setPlan('team');
-    expect((await putEnv(flag, 'production', { enabled: true })).status).toBe(200);
+      expect((await putEnv(flag, 'production', { enabled: true })).status).toBe(200);
     await requireReviews();
 
     const res = await bulkRoute(
@@ -418,7 +389,7 @@ describe('change approvals: requests', () => {
   afterAll(closeDb);
 
   it('creates a request with a plain-English diff and lists it for the right people', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     const request = await submitOk(flag, { enabled: true, rules: [proRule] }, member(), { description: 'Launching to Pro first' });
     expect(request).toMatchObject({
       status: 'pending',
@@ -453,7 +424,7 @@ describe('change approvals: requests', () => {
   });
 
   it('refuses viewers, empty changes and changes that would not validate', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     expect((await submit(flag, { enabled: true }, viewer())).status).toBe(403);
     expect((await submit(flag, {})).status).toBe(400);
     expect((await submit(flag, { enabled: false })).status).toBe(400);
@@ -461,7 +432,7 @@ describe('change approvals: requests', () => {
   });
 
   it('does not let the author approve or reject their own request', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     const request = await submitOk(flag, { enabled: true }, member());
     expect((await act('approve', request.id, member())).status).toBe(403);
     expect((await act('reject', request.id, member(), { comment: 'no' })).status).toBe(403);
@@ -475,7 +446,7 @@ describe('change approvals: requests', () => {
   });
 
   it('lets members approve in an unprotected environment, and only admins in a protected one', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     const byAdmin = await submitOk(flag, { enabled: true }, admin());
     expect((await act('approve', byAdmin.id, viewer())).status).toBe(403);
     expect((await act('approve', byAdmin.id, member())).status).toBe(200);
@@ -497,7 +468,7 @@ describe('change approvals: requests', () => {
   });
 
   it('applies the change on approval, once, with one audit entry', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     const request = await submitOk(flag, { enabled: true, rules: [proRule] });
     const res = await act('approve', request.id, admin(), { comment: 'Looks good' });
     expect(res.status).toBe(200);
@@ -531,8 +502,7 @@ describe('change approvals: requests', () => {
 
   it('marks a request stale and applies nothing when the environment changed after it was made', async () => {
     const flag = await newFlag();
-    await setPlan('team');
-    expect((await putEnv(flag, 'production', { enabled: true })).status).toBe(200);
+      expect((await putEnv(flag, 'production', { enabled: true })).status).toBe(200);
     await requireReviews();
 
     const request = await submitOk(flag, { rules: [proRule] });
@@ -554,7 +524,7 @@ describe('change approvals: requests', () => {
   });
 
   it('marks a request failed when the change no longer validates', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     const request = await submitOk(flag, { enabled: true });
     // The flag's variations change under the request without touching production's version.
     await exec(`UPDATE toggle.flag_configs SET off_variation = 'gone' WHERE environment_id = (SELECT id FROM toggle.environments WHERE key = 'production')`);
@@ -568,7 +538,7 @@ describe('change approvals: requests', () => {
   });
 
   it('needs a comment to reject', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     const request = await submitOk(flag, { enabled: true });
     expect((await act('reject', request.id, admin(), { comment: '   ' })).status).toBe(400);
     expect((await act('reject', request.id, admin(), {})).status).toBe(400);
@@ -582,7 +552,7 @@ describe('change approvals: requests', () => {
   });
 
   it('lets only the author cancel, while it is pending', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     const request = await submitOk(flag, { enabled: true });
     expect((await act('cancel', request.id, admin())).status).toBe(403);
     const res = await act('cancel', request.id, member());
@@ -593,7 +563,7 @@ describe('change approvals: requests', () => {
   });
 
   it('allows at most 20 pending requests per flag and environment', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     for (let i = 0; i < 20; i++) await submitOk(flag, { enabled: true }, member(), { title: `Try ${i}` });
     const res = await submit(flag, { enabled: true });
     expect(res.status).toBe(409);
@@ -610,7 +580,7 @@ describe('change approvals: requests', () => {
   });
 
   it('records every step in the audit log', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     const a = await submitOk(flag, { enabled: true });
     const b = await submitOk(flag, { rules: [proRule] });
     const c = await submitOk(flag, { offVariation: 'on' });
@@ -634,7 +604,7 @@ describe('change approvals: requests', () => {
   });
 
   it('answers 404 across orgs', async () => {
-    const flag = await teamWithReviews();
+    const flag = await workspaceWithReviews();
     const request = await submitOk(flag, { enabled: true });
     const other = await getRequest(
       authedRequest(`http://localhost/api/orgs/acme/change-requests/${request.id}`, outsider()),

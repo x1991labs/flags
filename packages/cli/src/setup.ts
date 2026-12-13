@@ -11,7 +11,7 @@ export const CLIENT_KEY_VAR = 'NEXT_PUBLIC_TOGGLE_CLIENT_KEY';
 export const VITE_CLIENT_KEY_VAR = 'VITE_TOGGLE_CLIENT_KEY';
 /** Variables `verify` looks for when none is named, in order. */
 export const SDK_KEY_VARS = [SERVER_KEY_VAR, CLIENT_KEY_VAR, VITE_CLIENT_KEY_VAR] as const;
-export const CLI_DOCS_URL = 'https://toggle.x1991labs.com/docs/cli';
+export const CLI_DOCS_URL = 'https://flags.x1991.app/docs/cli';
 
 export function displayPath(cwd: string, path: string): string {
   const rel = relative(cwd, path);

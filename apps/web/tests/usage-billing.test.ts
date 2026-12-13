@@ -43,14 +43,6 @@ async function addEvaluations(day: string, count: number, flag = 'new-onboarding
   );
 }
 
-async function localPlan(plan: 'pro' | 'team') {
-  const res = await checkout(
-    authedRequest('http://localhost/api/orgs/acme/billing/checkout', admin(), { method: 'POST', body: JSON.stringify({ plan }) }),
-    ctx({ org: 'acme' }),
-  );
-  expect(res.status).toBe(200);
-}
-
 function stripeEnv() {
   process.env.BILLING_PROVIDER = 'stripe';
   process.env.STRIPE_SECRET_KEY = 'sk_test_usage';
@@ -94,12 +86,15 @@ async function stripeTeamWorkspace() {
 const at = (iso: string) => Date.parse(iso);
 
 describe('usage billing: plans and maths', () => {
-  it('gives Team an allowance and a per-million rate, and leaves Free and Pro on soft limits', () => {
-    const plans = getPlanDefinitions();
-    expect(plans.team.overage).toEqual({ includedEvaluations: 5_000_000, centsPerMillion: 200 });
-    expect(plans.team.perSeat).toBe(true);
-    expect(plans.free.overage).toBeNull();
-    expect(plans.pro.overage).toBeNull();
+  it('makes every stored plan free without quotas, feature locks or overages', () => {
+    for (const plan of Object.values(getPlanDefinitions())) {
+      expect(plan.id).toBe('free');
+      expect(plan.priceMonthlyCents).toBe(0);
+      expect(plan.perSeat).toBe(false);
+      expect(plan.overage).toBeNull();
+      expect(Object.values(plan.capabilities).every(Boolean)).toBe(true);
+      expect(Object.values(plan.limits).every((v) => v === null)).toBe(true);
+    }
   });
 
   it('prices extra evaluations per million', () => {
@@ -126,32 +121,12 @@ describe('usage billing: plans and maths', () => {
 });
 
 describe('usage billing: what Settings shows', () => {
-  it('shows Team the billing period total and the extra cost, with no soft-limit warning', async () => {
-    await localPlan('team');
-    const today = new Date().toISOString().slice(0, 10);
-    await addEvaluations(today, 5_500_000);
+  it('shows all evaluations without warnings or charges, including for historical plans', async () => {
+    await stripeTeamWorkspace();
+    await addEvaluations(new Date().toISOString().slice(0, 10), 5_500_000);
     const res = await usageRoute(authedRequest('http://localhost/api/orgs/acme/usage', admin()), ctx({ org: 'acme' }));
     expect(res.status).toBe(200);
-    const body = (await res.json()) as {
-      softExceeded: boolean;
-      billing: { evaluations: number; includedEvaluations: number; overageEvaluations: number; overageCents: number };
-    };
-    expect(body.softExceeded).toBe(false);
-    expect(body.billing).toMatchObject({
-      evaluations: 5_500_000,
-      includedEvaluations: 5_000_000,
-      overageEvaluations: 500_000,
-      overageCents: 100,
-    });
-  });
-
-  it('keeps the soft limit, and no billing block, on Pro', async () => {
-    await localPlan('pro');
-    await addEvaluations(new Date().toISOString().slice(0, 10), 1_200_000);
-    const res = await usageRoute(authedRequest('http://localhost/api/orgs/acme/usage', admin()), ctx({ org: 'acme' }));
-    const body = (await res.json()) as { softExceeded: boolean; billing: unknown };
-    expect(body.softExceeded).toBe(true);
-    expect(body.billing).toBeNull();
+    expect(await res.json()).toMatchObject({ evaluations: 5_500_000, limit: null, softExceeded: false, billing: null });
   });
 });
 
@@ -161,58 +136,13 @@ describe('usage billing: reporting to Stripe', () => {
     expect(await reportUsageToStripe()).toMatchObject({ skipped: 'not_configured', events: 0 });
   });
 
-  it('sends each closed day once, starting from the last closed day, and catches up on missed days', async () => {
+  it('never sends metering events for an active legacy subscription, even with Stripe credentials', async () => {
     stripeEnv();
     const events = fakeStripe();
     await stripeTeamWorkspace();
-    await addEvaluations('2026-12-04', 111);
-    await addEvaluations('2026-12-05', 2_000);
-    await addEvaluations('2026-12-05', 500, 'other-flag');
-    await addEvaluations('2026-12-07', 7_000);
-
-    // First run: only the last closed day, never earlier history.
-    let res = await reportUsageToStripe(at('2026-12-06T03:00:00Z'));
-    expect(res).toMatchObject({ days: 1, events: 1, failed: 0 });
-    expect(events[0]).toEqual({
-      eventName: 'toggle_evaluations',
-      customer: 'cus_acme',
-      value: 2_500,
-      identifier: `toggle-${ORG}-2026-12-05`,
-      timestamp: at('2026-12-05T23:59:00Z') / 1000,
-    });
-
-    // Same time again: nothing new.
-    res = await reportUsageToStripe(at('2026-12-06T03:30:00Z'));
-    expect(res).toMatchObject({ days: 0, events: 0 });
-
-    // Two days later: 6 December (no evaluations, recorded but not sent) and 7 December.
-    res = await reportUsageToStripe(at('2026-12-08T03:00:00Z'));
-    expect(res).toMatchObject({ days: 2, events: 1 });
-    expect(events.map((e) => [e.identifier.slice(-10), e.value])).toEqual([
-      ['2026-12-05', 2_500],
-      ['2026-12-07', 7_000],
-    ]);
-    const rows = await query<{ day: string; evaluations: number }>(
-      'SELECT day, evaluations::int AS evaluations FROM toggle.usage_reports ORDER BY day',
-    );
-    expect(rows).toEqual([
-      { day: '2026-12-05', evaluations: 2_500 },
-      { day: '2026-12-06', evaluations: 0 },
-      { day: '2026-12-07', evaluations: 7_000 },
-    ]);
-  });
-
-  it('retries a day Stripe refused on the next run', async () => {
-    stripeEnv();
-    fakeStripe({ fail: true });
-    await stripeTeamWorkspace();
-    await addEvaluations('2026-12-05', 900);
-    expect(await reportUsageToStripe(at('2026-12-06T03:00:00Z'))).toMatchObject({ days: 0, events: 0, failed: 1 });
-    expect(await query('SELECT * FROM toggle.usage_reports')).toEqual([]);
-
-    const events = fakeStripe();
-    expect(await reportUsageToStripe(at('2026-12-06T03:15:00Z'))).toMatchObject({ days: 1, events: 1, failed: 0 });
-    expect(events[0]?.value).toBe(900);
+    await addEvaluations('2026-12-05', 9_000_000);
+    expect(await reportUsageToStripe(at('2026-12-06T03:00:00Z'))).toMatchObject({ skipped: 'not_configured', events: 0 });
+    expect(events).toEqual([]);
   });
 
   it('skips workspaces that are not on a paid Stripe Team plan', async () => {
@@ -245,8 +175,8 @@ describe('usage billing: Stripe requests', () => {
       meteredPrice: 'price_team_evals',
       orgId: ORG,
       product: 'toggle',
-      successUrl: 'https://toggle.x1991labs.com/ok',
-      cancelUrl: 'https://toggle.x1991labs.com/no',
+      successUrl: 'https://flags.x1991.app/ok',
+      cancelUrl: 'https://flags.x1991.app/no',
     });
     const body = calls[0]!.body;
     expect(body.get('line_items[0][price]')).toBe('price_team_seats');
@@ -270,24 +200,13 @@ describe('usage billing: Stripe requests', () => {
     expect(call.headers.get('idempotency-key')).toBe('toggle-o-2026-12-05');
   });
 
-  it('starts Team checkout with seats and metered evaluations', async () => {
+  it('rejects legacy subscription checkout even with credentials', async () => {
     stripeEnv();
-    let params: Parameters<BillingApi['createCheckoutSession']>[0] | null = null;
-    fakeStripe();
-    const { getStripe } = await import('../src/server/adapters/billing/index.ts');
-    setStripeApiForTests({
-      ...getStripe(),
-      createCheckoutSession: async (p) => {
-        params = p;
-        return { id: 'cs', url: 'https://checkout.example/cs' };
-      },
-    });
     const res = await checkout(
       authedRequest('http://localhost/api/orgs/acme/billing/checkout', admin(), { method: 'POST', body: JSON.stringify({ plan: 'team' }) }),
       ctx({ org: 'acme' }),
     );
-    expect(res.status).toBe(200);
-    expect(params).toMatchObject({ price: 'price_team_seats', meteredPrice: 'price_team_evals' });
+    expect(res.status).toBe(503);
   });
 
   it('reads the plan and seats from the seat item when the metered item comes first', async () => {

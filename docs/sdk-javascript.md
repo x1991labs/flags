@@ -40,7 +40,7 @@ default, you get the default back and `evaluate()` tells you why.
 | Option | Default | What it does |
 | --- | --- | --- |
 | `sdkKey` | none | `tgl_srv_...` for servers, `tgl_cli_...` for browsers. Optional if you only use `bootstrap`. |
-| `baseUrl` | `https://toggle.x1991labs.com` | Where to fetch rulesets from. |
+| `baseUrl` | `https://flags.x1991.app` | Where to fetch rulesets from. |
 | `context` | `{ key: 'anonymous' }` | Default evaluation context. Change it later with `setContext()`. |
 | `bootstrap` | none | A ruleset to start with (for example one rendered on the server). Usable immediately. |
 | `refreshIntervalMs` | `30000` | How often to poll for a new ruleset. `0` turns polling off. |
@@ -164,7 +164,7 @@ createToggleClient({ sdkKey, logger: { info: (m) => log.info(m), error: (m) => l
 
 ## Verifying rulesets
 
-Every ruleset Toggle serves is signed with an Ed25519 key that belongs to the environment. The
+Every ruleset x1991 Flags serves is signed with an Ed25519 key that belongs to the environment. The
 signature covers the canonical JSON of the ruleset and arrives in `X-Toggle-Signature: ed25519=<signature>`
 (and inside each streamed event). Copy the environment's public key from the Environments page, or read it
 from `GET /api/v1/sdk/verify` (`signingPublicKey`), and give it to the client:
@@ -187,7 +187,7 @@ You can also verify by hand with the engine:
 ```ts
 import { verifyRulesetEd25519 } from '@x1991/toggle-sdk';
 
-const res = await fetch('https://toggle.x1991labs.com/api/v1/sdk/ruleset', {
+const res = await fetch('https://flags.x1991.app/api/v1/sdk/ruleset', {
   headers: { Authorization: `Bearer ${key}` },
 });
 const ruleset = await res.json();

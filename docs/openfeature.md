@@ -1,6 +1,6 @@
 ---
 title: OpenFeature provider
-description: Use Toggle through the OpenFeature server SDK, so your server code checks flags through a standard interface. Server-only; browsers use the React hooks.
+description: Use x1991 Flags through the OpenFeature server SDK. For browser apps, use the React hooks.
 order: 5
 ---
 
@@ -29,7 +29,7 @@ const enabled = await client.getBooleanValue('checkout-v2', false, {
 });
 ```
 
-`targetingKey` becomes Toggle's `context.key`; every other attribute is passed to targeting rules. For setup choices and moving between providers, see [OpenFeature in Node.js with the Toggle provider](/guides/openfeature-provider-javascript).
+`targetingKey` becomes x1991 Flags's `context.key`; every other attribute is passed to targeting rules. For setup choices and moving between providers, see [OpenFeature in Node.js with the x1991 Flags provider](/guides/openfeature-provider-javascript).
 
 ## Initialization
 
@@ -38,7 +38,7 @@ a timeout), so OpenFeature marks the provider as errored instead of silently ser
 
 ## Reasons
 
-| Toggle result | OpenFeature reason |
+| x1991 Flags result | OpenFeature reason |
 | --- | --- |
 | Individual target matched | `TARGETING_MATCH` |
 | Rule matched, fixed variation | `TARGETING_MATCH` |
@@ -52,7 +52,7 @@ a timeout), so OpenFeature marks the provider as errored instead of silently ser
 
 ## Error codes
 
-| Toggle error | OpenFeature error code |
+| x1991 Flags error | OpenFeature error code |
 | --- | --- |
 | `RULESET_NOT_READY` | `PROVIDER_NOT_READY` |
 | `FLAG_NOT_FOUND` | `FLAG_NOT_FOUND` |
@@ -68,7 +68,7 @@ When the ruleset changes, the provider emits `PROVIDER_CONFIGURATION_CHANGED`. `
 flags that may now evaluate differently: flags that were added, removed or edited, and flags that use a
 changed segment or depend on a changed prerequisite. Listen for it with `OpenFeature.addHandler(ProviderEvents.ConfigurationChanged, ...)`.
 
-`onClose()` closes the Toggle client, which sends any remaining telemetry.
+`onClose()` closes the x1991 Flags client, which sends any remaining telemetry.
 
 ## Testing
 

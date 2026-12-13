@@ -17,30 +17,9 @@ describe('billing, entitlements & stripe webhook safety', () => {
     await closeDb();
   });
 
-  it('enforces Free plan limits and lifts them after upgrading to Pro via local checkout', async () => {
+  it('allows more projects and environments while checkout stays disabled', async () => {
     const adminCookie = cookieForIdentity('admin');
 
-    // Free plan allows 1 project (starter 'default' already exists) -> 2nd project returns 402
-    const blockedProj = await createProject(
-      authedRequest('http://localhost/api/orgs/acme/projects', adminCookie, {
-        method: 'POST',
-        body: JSON.stringify({ name: 'Second App' }),
-      }),
-      ctx({ org: 'acme' }),
-    );
-    expect(blockedProj.status).toBe(402);
-
-    // Free plan allows 2 environments -> 3rd env returns 402
-    const blockedEnv = await createEnv(
-      authedRequest('http://localhost/api/orgs/acme/projects/default/environments', adminCookie, {
-        method: 'POST',
-        body: JSON.stringify({ key: 'staging', name: 'Staging' }),
-      }),
-      ctx({ org: 'acme', project: 'default' }),
-    );
-    expect(blockedEnv.status).toBe(402);
-
-    // Upgrade to Pro via local checkout
     const upg = await checkout(
       authedRequest('http://localhost/api/orgs/acme/billing/checkout', adminCookie, {
         method: 'POST',
@@ -48,9 +27,8 @@ describe('billing, entitlements & stripe webhook safety', () => {
       }),
       ctx({ org: 'acme' }),
     );
-    expect(upg.status).toBe(200);
+    expect(upg.status).toBe(503);
 
-    // Now creating a 2nd project and 3rd environment succeeds
     const okProj = await createProject(
       authedRequest('http://localhost/api/orgs/acme/projects', adminCookie, {
         method: 'POST',
@@ -154,8 +132,8 @@ describe('billing, entitlements & stripe webhook safety', () => {
       quantity: 1,
       orgId: 'org_123',
       product: 'toggle',
-      successUrl: 'https://toggle.x1991labs.com/app/settings?billing=success',
-      cancelUrl: 'https://toggle.x1991labs.com/app/settings?billing=cancelled',
+      successUrl: 'https://flags.x1991.app/app/settings?billing=success',
+      cancelUrl: 'https://flags.x1991.app/app/settings?billing=cancelled',
     });
 
     expect(session.id).toBe('cs_test_1');

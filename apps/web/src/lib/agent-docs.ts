@@ -1,18 +1,18 @@
 import { managementOpenApi, withSdkErrorResponses } from './openapi-management';
 import { SITE } from './site';
 
-export const SETUP_MARKDOWN = `# Set up Toggle
+export const SETUP_MARKDOWN = `# Set up x1991 Flags
 
-You are a coding agent adding **Toggle** feature flags to this project. Toggle evaluates flags in-process from a ruleset the SDK downloads, so a flag check costs no network call and falls back to your default if anything goes wrong.
+You are a coding agent adding **x1991 Flags** feature flags to this project. x1991 Flags evaluates flags in-process from a ruleset the SDK downloads, so a flag check costs no network call and falls back to your default if anything goes wrong.
 
-Toggle URL for this setup: \`${SITE.url}\`. Work through the steps in order; each ends with a check you can run.
+x1991 Flags URL for this setup: \`${SITE.url}\`. Work through the steps in order; each ends with a check you can run.
 
 ## Rules
 
 1. **Never see, print or paste an SDK key.** Don't ask the user to paste one in chat; if they do, tell them to revoke it in Environments & keys and make a new one. Keys go straight into a gitignored env file (step 2). Never \`cat\`, \`echo\` or log the env file.
 2. **\`tgl_srv_\` server keys never reach a browser.** Browser code only ever gets a \`tgl_cli_\` client key, and only through a \`NEXT_PUBLIC_\` or \`VITE_\` variable.
 3. **Don't invent flag keys.** Use flags that exist (step 3 lists them), or create one only when the user asked for that feature.
-4. **The default is the current behaviour.** Every flag check passes a default that keeps today's behaviour, so the app works the same if Toggle is unreachable.
+4. **The default is the current behaviour.** Every flag check passes a default that keeps today's behaviour, so the app works the same if x1991 Flags is unreachable.
 5. Don't touch production flags or keys during setup. Use the \`development\` environment, or the project and environment the user named.
 
 ## 1. Detect the project
@@ -38,13 +38,13 @@ Use the package manager the lockfile shows (\`package-lock.json\` npm, \`pnpm-lo
 
 First make sure the env file is ignored by git: \`git check-ignore -q .env.local && echo ignored\`. If it prints nothing, add the file to \`.gitignore\` before writing any key.
 
-### With the Toggle CLI (preferred)
+### With the x1991 Flags CLI (preferred)
 
 \`\`\`bash
 npx -y @x1991/toggle-cli login --base-url ${SITE.url}
 \`\`\`
 
-\`login\` opens the browser and waits until the user approves (up to 10 minutes). Before running it, tell the user: "A browser tab will open; approve the Toggle CLI sign-in there." Run it in the background or with a long timeout. If several projects exist, add \`--project <slug>\` to the commands below (\`npx -y @x1991/toggle-cli projects list\` shows them).
+\`login\` opens the browser and waits until the user approves (up to 10 minutes). Before running it, tell the user: "A browser tab will open; approve the x1991 Flags CLI sign-in there." Run it in the background or with a long timeout. If several projects exist, add \`--project <slug>\` to the commands below (\`npx -y @x1991/toggle-cli projects list\` shows them).
 
 Then create the keys your recipe needs. \`--write\` puts the key in the file without printing it. Never run \`keys create\` without \`--write\`: that prints the secret.
 
@@ -86,7 +86,7 @@ node --env-file=.env.local -e "const n='TOGGLE_SDK_KEY',k=process.env[n];if(!k){
 The response has \`keyKind\`, \`environmentKey\` and \`flags\` (key, \`valueType\`, \`enabled\`, \`clientSideAvailable\`). If it fails:
 
 - \`401\`: the variable is empty, mistyped or the key was revoked. Ask the user to check the env file or create a new key. Don't ask for the key.
-- \`503 sdk_delivery_disabled\`: this Toggle deployment has SDK delivery turned off. Tell the user.
+- \`503 sdk_delivery_disabled\`: this x1991 Flags deployment has SDK delivery turned off. Tell the user.
 - Network error: check the URL above.
 
 **Choosing flags.** Wire only keys listed in \`flags\`, with the same value type. A client key lists only flags with \`clientSideAvailable: true\`; a flag missing there but present for the server key needs "Send to client-side keys" turned on. If the user asked for a feature that has no flag yet, create one (\`npx -y @x1991/toggle-cli flags create <key> --name "<name>"\`, add \`--client\` if browser code reads it; it starts off everywhere) or ask the user to create it. If the user named no feature, set up the SDK without adding any flag checks.
@@ -101,7 +101,7 @@ The code below works with every published version. Version 0.2.0 and later also 
 
 ## 5. Wire it up
 
-Always pass \`baseUrl\` as shown. Put context building next to your auth code: \`key\` is a stable user or account id (use a session or device id for signed-out visitors); \`attributes\` are what targeting rules match on. Context never leaves the process: Toggle evaluates locally and its telemetry carries only flag, variation and count.
+Always pass \`baseUrl\` as shown. Put context building next to your auth code: \`key\` is a stable user or account id (use a session or device id for signed-out visitors); \`attributes\` are what targeting rules match on. Context never leaves the process: x1991 Flags evaluates locally and its telemetry carries only flag, variation and count.
 
 ### A. Next.js App Router
 
@@ -279,7 +279,7 @@ export const toggle = createToggleClient({
 At startup, before listening, and on shutdown so the last counts are sent:
 
 \`\`\`ts
-await toggle.ready(); // resolves within 5 s even if Toggle is unreachable; flags then use defaults
+await toggle.ready(); // resolves within 5 s even if x1991 Flags is unreachable; flags then use defaults
 process.on('SIGTERM', async () => {
   await toggle.close();
   process.exit(0);
@@ -312,7 +312,7 @@ All of these must pass before you report back:
 
 Keep it short:
 
-- Files you added or changed, and where the Toggle client lives.
+- Files you added or changed, and where the x1991 Flags client lives.
 - Which env variables you set and in which file (not their values), and that production needs its own keys set in the hosting provider's secrets, not in a committed file.
 - The flags you wired, the default each one falls back to, and how to flip one: the dashboard at ${SITE.url}/app or \`npx -y @x1991/toggle-cli flags on <flag> --env development\`.
 - That they can paste the repo rules from ${SITE.url}/agents/toggle.md into \`AGENTS.md\`, \`CLAUDE.md\` or \`.cursor/rules/toggle.mdc\`, so future agent sessions add, roll out and remove flags the same way.
@@ -322,23 +322,23 @@ More: [agent skill](${SITE.url}/SKILL.md) for adding, rolling out and removing f
 
 export const SKILL_MARKDOWN = `---
 name: toggle
-description: Add, roll out, debug and remove Toggle feature flags (@x1991/toggle-sdk). Use when putting a change behind a flag, turning a flag on or off, doing a percentage rollout, adding a kill switch, finding out why a user sees a variation, or cleaning up a fully rolled-out flag. For first-time setup, follow ${SITE.url}/setup.md instead.
+description: Add, roll out, debug and remove x1991 Flags (@x1991/toggle-sdk). Use when putting a change behind a flag, turning a flag on or off, doing a percentage rollout, adding a kill switch, finding out why a user sees a variation, or cleaning up a fully rolled-out flag. For first-time setup, follow ${SITE.url}/setup.md instead.
 compatibility: Node.js 20+, Bun, Deno, Cloudflare Workers, React 18+, Next.js and modern browsers.
 metadata:
-  author: x1991 Labs
+  author: x1991
   url: ${SITE.url}
 ---
 
-# Toggle feature flags
+# x1991 Flags
 
-Toggle evaluates flags in-process from a ruleset the SDK keeps up to date (polling every 30 s, or seconds with streaming). Flag checks never throw: a missing flag, a type mismatch or an unreachable server returns the default you pass.
+x1991 Flags evaluates flags in-process from a ruleset the SDK keeps up to date (polling every 30 s, or seconds with streaming). Flag checks never throw: a missing flag, a type mismatch or an unreachable server returns the default you pass.
 
-If the project has no Toggle client yet, do the setup first: ${SITE.url}/setup.md.
+If the project has no x1991 Flags client yet, do the setup first: ${SITE.url}/setup.md.
 
 ## Rules
 
 - Never print, paste or commit an SDK key. Keys live in gitignored env files: \`TOGGLE_SDK_KEY\` (server, \`tgl_srv_\`), \`NEXT_PUBLIC_TOGGLE_CLIENT_KEY\` or \`VITE_TOGGLE_CLIENT_KEY\` (browser, \`tgl_cli_\`). A \`tgl_srv_\` key never goes in browser code.
-- The default you pass is today's behaviour, so the app is unchanged if Toggle is down or the flag is missing.
+- The default you pass is today's behaviour, so the app is unchanged if x1991 Flags is down or the flag is missing.
 - Don't invent flag keys. Look first; create only for a change the user asked for.
 - Treat production as protected. Turning a flag on, rolling out or targeting in production needs the user's go-ahead in this conversation; only then pass \`--yes\` (CLI) or \`confirm: true\` (MCP). Turning a flag off is allowed without confirmation as an emergency stop, but tell the user.
 
@@ -346,8 +346,8 @@ If the project has no Toggle client yet, do the setup first: ${SITE.url}/setup.m
 
 Use the first one available:
 
-1. **Toggle MCP server** (tools \`list_flags\`, \`get_flag\`, \`create_flag\`, \`set_flag_enabled\`, \`set_rollout\`, \`plan_gradual_rollout\`, \`schedule_flag_change\`, \`bulk_update_flags\`, \`add_targets\`, \`remove_targets\`, \`copy_flag_config\`, \`evaluate\`, \`flag_history\`, \`find_stale_flags\`, \`find_flag_references\`, \`archive_flag\`, \`restore_flag\`, \`create_sdk_key\`, \`verify_sdk_key\`). Setup: ${SITE.url}/docs/mcp.md.
-2. **Toggle CLI**: run \`npx -y @x1991/toggle-cli <command>\`; \`toggle <command>\` below is shorthand for that. Sign in once with \`toggle login --base-url ${SITE.url}\`; the user approves in the browser. Add \`--json\` for machine-readable output. Reference: ${SITE.url}/docs/cli.md.
+1. **x1991 Flags MCP server** (tools \`list_flags\`, \`get_flag\`, \`create_flag\`, \`set_flag_enabled\`, \`set_rollout\`, \`plan_gradual_rollout\`, \`schedule_flag_change\`, \`bulk_update_flags\`, \`add_targets\`, \`remove_targets\`, \`copy_flag_config\`, \`evaluate\`, \`flag_history\`, \`find_stale_flags\`, \`find_flag_references\`, \`archive_flag\`, \`restore_flag\`, \`create_sdk_key\`, \`verify_sdk_key\`). Setup: ${SITE.url}/docs/mcp.md.
+2. **x1991 Flags CLI**: run \`npx -y @x1991/toggle-cli <command>\`; \`toggle <command>\` below is shorthand for that. Sign in once with \`toggle login --base-url ${SITE.url}\`; the user approves in the browser. Add \`--json\` for machine-readable output. Reference: ${SITE.url}/docs/cli.md.
 3. **Dashboard** at ${SITE.url}/app: tell the user exactly what to click and wait.
 
 Find where this project's client lives before editing: \`git grep -n "createToggleClient\\|useFlag(" -- ':!node_modules'\`.
@@ -485,7 +485,7 @@ export function buildOpenApiSpec() {
   return {
     openapi: '3.1.0',
     info: {
-      title: 'Toggle API',
+      title: 'x1991 Flags API',
       version: '0.2.0',
       description:
         'SDK delivery (ruleset, REST evaluation, SSE streaming, verification, zero-PII telemetry) authenticated with SDK keys, ' +

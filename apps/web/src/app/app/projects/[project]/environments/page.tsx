@@ -85,7 +85,7 @@ export default function EnvironmentsPage() {
 
   const [snippetTab, setSnippetTab] = useState<'ts' | 'react' | 'openfeature' | 'curl'>('ts');
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://toggle.x1991labs.com';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://flags.x1991.app';
 
   const load = useCallback(async () => {
     if (!orgSlug) return;
@@ -128,7 +128,6 @@ export default function EnvironmentsPage() {
     }
   };
 
-  const hasApprovals = auth.org?.plan.id === 'team';
 
   const handleToggleReview = async (next: boolean) => {
     if (!orgSlug || !activeEnv) return;
@@ -414,24 +413,7 @@ await OpenFeature.setProviderAndWait(new ToggleOpenFeatureProvider(client));`
               </p>
               {activeEnv.requires_review && !activeEnv.reviewEnforced ? (
                 <p role="note" className="mt-2 max-w-prose rounded-[var(--x-radius)] border border-warn/40 bg-warn-soft px-2.5 py-1.5 text-xs text-fg">
-                  Not enforced right now: your plan doesn’t include change approvals, so changes in {activeEnv.name} go
-                  live without a review.{' '}
-                  <Link href="/app/settings" className="underline underline-offset-2">
-                    Move to Team
-                  </Link>{' '}
-                  to enforce it again.
-                </p>
-              ) : !hasApprovals ? (
-                <p className="mt-1 text-xs text-fg-3">
-                  Part of the Team plan.{' '}
-                  {isAdmin ? (
-                    <Link href="/app/settings" className="text-fg underline underline-offset-2">
-                      Upgrade to Team
-                    </Link>
-                  ) : (
-                    'Ask an admin to upgrade to Team'
-                  )}{' '}
-                  to require reviews.
+                  Reviews are currently unenforced. Check the environment settings before changing targeting.
                 </p>
               ) : !isAdmin ? (
                 <p className="mt-1 text-xs text-fg-3">Only admins can change this.</p>
@@ -448,7 +430,7 @@ await OpenFeature.setProviderAndWait(new ToggleOpenFeatureProvider(client));`
             <Switch
               checked={Boolean(activeEnv.requires_review)}
               // Turning it off stays possible after a downgrade, so the stored setting can be cleared.
-              disabled={!isAdmin || busy === 'review' || (!hasApprovals && !activeEnv.requires_review)}
+              disabled={!isAdmin || busy === 'review'}
               onCheckedChange={(next) => void handleToggleReview(next)}
               label={`Changes in ${activeEnv.name} need a review`}
             />

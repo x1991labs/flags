@@ -181,9 +181,9 @@ describe('platform, migrations, tenant isolation, roles & release gates', () => 
       'cdn-loop': 'cloudflare',
       'cf-connecting-ip': '203.0.113.5',
       cookie: '__session=secret',
-      host: 'toggle.x1991labs.com',
-      origin: 'https://toggle.x1991labs.com',
-      referer: 'https://toggle.x1991labs.com/',
+      host: 'flags.x1991.app',
+      origin: 'https://flags.x1991.app',
+      referer: 'https://flags.x1991.app/',
     });
     const sanitized = buildPostHogProxyHeaders(incoming);
     expect(sanitized.get('content-type')).toBe('application/json');

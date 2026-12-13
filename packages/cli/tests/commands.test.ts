@@ -564,12 +564,12 @@ describe('verify', () => {
     await writeFile(join(cwd, '.env'), 'A=1\n');
     expect((await cli(['verify', '--file', '.env'], { cwd })).stderr).toBe(
       'toggle: No SDK key found in .env. Looked for TOGGLE_SDK_KEY, NEXT_PUBLIC_TOGGLE_CLIENT_KEY or VITE_TOGGLE_CLIENT_KEY. ' +
-        'Create one with: toggle keys create --env development --write .env.local. See https://toggle.x1991labs.com/docs/cli',
+        'Create one with: toggle keys create --env development --write .env.local. See https://flags.x1991.app/docs/cli',
     );
     const none = await cli(['verify'], { cwd: await tempDir() });
     expect(none.code).toBe(1);
     expect(none.stderr).toMatch(
-      /^toggle: No SDK key found in the environment, \.env\.local or \.env\. Looked for TOGGLE_SDK_KEY, NEXT_PUBLIC_TOGGLE_CLIENT_KEY or VITE_TOGGLE_CLIENT_KEY\..* See https:\/\/toggle\.x1991labs\.com\/docs\/cli$/,
+      /^toggle: No SDK key found in the environment, \.env\.local or \.env\. Looked for TOGGLE_SDK_KEY, NEXT_PUBLIC_TOGGLE_CLIENT_KEY or VITE_TOGGLE_CLIENT_KEY\..* See https:\/\/flags\.x1991\.app\/docs\/cli$/,
     );
     const named = await cli(['verify', '--file', '.env', '--var', 'MY_KEY'], { cwd });
     expect(named.stderr).toMatch(/Looked for MY_KEY\./);

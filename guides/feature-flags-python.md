@@ -6,7 +6,7 @@ order: 6
 
 # Feature flags in Python, FastAPI and Django
 
-Install `toggle-sdk`, create one `Toggle()` client per process (it reads the server key from `TOGGLE_SDK_KEY`), and check flags with `toggle.bool("flag-key", False, {"key": user_id})`. The client downloads your environment's rules on a background thread and evaluates every flag in memory, so a check makes no network call and returns your default if Toggle can't be reached. It has no dependencies and gives the same answers as the JavaScript SDK for the same user, so a 10% rollout covers the same people in your Python API and your JavaScript front end.
+Install `toggle-sdk`, create one `Toggle()` client per process (it reads the server key from `TOGGLE_SDK_KEY`), and check flags with `toggle.bool("flag-key", False, {"key": user_id})`. The client downloads your environment's rules on a background thread and evaluates every flag in memory, so a check makes no network call and returns your default if x1991 Flags can't be reached. It has no dependencies and gives the same answers as the JavaScript SDK for the same user, so a 10% rollout covers the same people in your Python API and your JavaScript front end.
 
 ## Install and get a key
 
@@ -146,7 +146,7 @@ print(detail.value, detail.variation, detail.reason, detail.bucket)
 
 ## Tests
 
-`TestClient` has the same methods, serves fixed values and never touches the network. FastAPI also has a `TestClient`, so import Toggle's under another name:
+`TestClient` has the same methods, serves fixed values and never touches the network. FastAPI also has a `TestClient`, so import x1991 Flags's under another name:
 
 ```python
 from fastapi.testclient import TestClient
@@ -172,12 +172,12 @@ In Django, patch `myapp.flags.toggle` with a `ToggleTestClient` in the same way.
 
 - **A client per request.** It downloads the ruleset every time. Create one per process.
 - **A client key.** Python code runs on your servers; use a server key (`tgl_srv_...`).
-- **Calling `wait_for_initialization()` at startup without handling `ToggleError`.** It raises if Toggle can't be reached. Use `ready()` if you would rather start with defaults.
+- **Calling `wait_for_initialization()` at startup without handling `ToggleError`.** It raises if x1991 Flags can't be reached. Use `ready()` if you would rather start with defaults.
 - **Different user keys in Python and JavaScript** for the same person, which puts them in different rollout buckets.
 
-## When Toggle is the wrong tool
+## When x1991 Flags is the wrong tool
 
-If you need flags in a Python desktop or command-line app shipped to users, don't ship a server key with it: anyone can read it. Toggle's Python SDK is for servers. Toggle also doesn't compute experiment results; it serves variations and counts how often each was served.
+If you need flags in a Python desktop or command-line app shipped to users, don't ship a server key with it: anyone can read it. x1991 Flags's Python SDK is for servers. x1991 Flags also doesn't compute experiment results; it serves variations and counts how often each was served.
 
 ## Related
 
@@ -185,4 +185,4 @@ If you need flags in a Python desktop or command-line app shipped to users, don'
 - [Concepts](/docs/concepts): environments, keys, targeting and the evaluation order.
 - [Percentage rollouts](/guides/percentage-rollout): ramping a flag up safely.
 - [Kill switches](/guides/kill-switch): turning a risky path off fast.
-- [How Toggle compares](/compare) with LaunchDarkly, Unleash, Flagsmith and PostHog.
+- [How x1991 Flags compares](/compare) with LaunchDarkly, Unleash, Flagsmith and PostHog.

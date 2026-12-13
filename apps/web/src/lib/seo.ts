@@ -38,7 +38,7 @@ export function shareImagePath(path: string): string {
 }
 
 export function docTitle(title: string): string {
-  return `${title} — Toggle feature flag docs`;
+  return `${title} — x1991 Flags feature flag docs`;
 }
 
 export function listPublicPages(): PublicPage[] {
@@ -60,16 +60,16 @@ export function listPublicPages(): PublicPage[] {
     },
     {
       path: '/pricing',
-      title: 'Toggle pricing: Free, Pro and Team plans for feature flags',
+      title: 'Support x1991 Flags — Free feature flags',
       description: planFacts().shortPriceSentence,
-      heading: 'Free, Pro and Team plans',
-      eyebrow: 'Pricing',
+      heading: 'Free for everyone',
+      eyebrow: 'Support',
       kind: 'website',
       sources: ['src/app/(site)/pricing/page.tsx', 'src/components/landing/pricing-section.tsx', 'src/server/entitlements.ts'],
     },
     {
       path: '/demo',
-      title: 'Toggle sandbox: try feature flag rules and rollouts in your browser',
+      title: 'x1991 Flags sandbox: try feature flag rules and rollouts in your browser',
       description:
         'Change targeting rules, prerequisites and percentage rollouts for three example flags and see what a user gets. Runs in your browser, no account needed.',
       heading: 'Try flag rules and rollouts in your browser',
@@ -79,9 +79,9 @@ export function listPublicPages(): PublicPage[] {
     },
     {
       path: '/docs',
-      title: 'Toggle docs: feature flag guides, SDKs and API reference',
+      title: 'x1991 Flags docs: feature flag guides, SDKs and API reference',
       description:
-        'Guides and reference for Toggle feature flags: the quickstart, SDKs for JavaScript, React and Python, gradual rollouts, the REST API, CLI and agent setup.',
+        'Guides and reference for x1991 Flags: the quickstart, SDKs for JavaScript, React and Python, gradual rollouts, the REST API, CLI and agent setup.',
       heading: 'Documentation',
       eyebrow: 'Docs',
       kind: 'website',
@@ -100,7 +100,7 @@ export function listPublicPages(): PublicPage[] {
     ),
     {
       path: '/guides',
-      title: 'Feature flag guides with working code — Toggle',
+      title: 'Feature flag guides with working code — x1991 Flags',
       description:
         'Practical feature flag guides with working code: Cloudflare Workers, Next.js, React, Python, percentage rollouts, kill switches and cleaning up old flags.',
       heading: 'Feature flag guides',
@@ -121,9 +121,9 @@ export function listPublicPages(): PublicPage[] {
     ),
     {
       path: '/compare',
-      title: `Toggle compared with ${nameList}`,
-      description: `How Toggle compares with ${nameList} on pricing, rollouts, user data and the kind of team each tool suits.`,
-      heading: 'How Toggle compares with other feature flag tools',
+      title: `x1991 Flags compared with ${nameList}`,
+      description: `How x1991 Flags compares with ${nameList} on pricing, rollouts, user data and the kind of team each tool suits.`,
+      heading: 'How x1991 Flags compares with other feature flag tools',
       eyebrow: 'Compare',
       kind: 'website',
       sources: ['src/app/(site)/compare/page.tsx', 'src/lib/compare.ts'],
@@ -131,9 +131,9 @@ export function listPublicPages(): PublicPage[] {
     ...competitors.map(
       (c): PublicPage => ({
         path: `/compare/${c.slug}`,
-        title: `Toggle vs ${c.name}: feature flag tools compared`,
+        title: `x1991 Flags vs ${c.name}: feature flag tools compared`,
         description: c.summary,
-        heading: `Toggle and ${c.name} compared`,
+        heading: `x1991 Flags and ${c.name} compared`,
         eyebrow: 'Compare',
         kind: 'article',
         sources: ['src/app/(site)/compare/[slug]/page.tsx', 'src/lib/compare.ts', 'src/lib/plan-facts.ts'],

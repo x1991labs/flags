@@ -1,12 +1,12 @@
 ---
 title: API tokens and the CLI
-description: Use the management API from scripts, CI, the Toggle CLI and AI agents with personal and service tokens.
+description: Use the management API from scripts, CI, the x1991 Flags CLI and AI agents with personal and service tokens.
 order: 6.5
 ---
 
 # API tokens and the CLI
 
-API tokens let anything that is not a browser use Toggle's management API: shell scripts, CI jobs, the Toggle CLI, and AI coding agents. They are separate from SDK keys. SDK keys (`tgl_srv_`, `tgl_cli_`) only read flags for one environment; API tokens change things.
+API tokens let anything that is not a browser use x1991 Flags's management API: shell scripts, CI jobs, the x1991 Flags CLI, and AI coding agents. They are separate from SDK keys. SDK keys (`tgl_srv_`, `tgl_cli_`) only read flags for one environment; API tokens change things.
 
 ## Two kinds of token
 
@@ -30,13 +30,13 @@ Every token belongs to one workspace. Asking it about another workspace answers 
 **With the API**, using a token or session you already have:
 
 ```bash
-curl -X POST https://toggle.x1991labs.com/api/orgs/acme/tokens \
+curl -X POST https://flags.x1991.app/api/orgs/acme/tokens \
   -H "Authorization: Bearer $TOGGLE_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"kind":"service","name":"GitHub Actions deploy","role":"member","expiresInDays":90}'
 ```
 
-The response holds the token in `secret`. It is shown once: Toggle stores only a SHA-256 hash of it, so copy it straight into your secret store. If you lose it, revoke it and create another.
+The response holds the token in `secret`. It is shown once: x1991 Flags stores only a SHA-256 hash of it, so copy it straight into your secret store. If you lose it, revoke it and create another.
 
 **With the CLI:** see Sign in with the CLI, below.
 
@@ -45,7 +45,7 @@ The response holds the token in `secret`. It is shown once: Toggle stores only a
 Send it as a bearer token:
 
 ```bash
-curl https://toggle.x1991labs.com/api/v1/whoami \
+curl https://flags.x1991.app/api/v1/whoami \
   -H "Authorization: Bearer $TOGGLE_TOKEN"
 ```
 
@@ -64,7 +64,7 @@ curl https://toggle.x1991labs.com/api/v1/whoami \
 A few things to know:
 
 - **No browser rules apply.** Token requests do not need an `Origin` header. Requests authenticated with the dashboard's session cookie still do, so a stolen page cannot act for a signed-in user.
-- **The token wins.** If a request carries both a token and a session cookie, only the token counts. A bad token gets `401`; Toggle never falls back to the cookie.
+- **The token wins.** If a request carries both a token and a session cookie, only the token counts. A bad token gets `401`; x1991 Flags never falls back to the cookie.
 - **Rate limit:** 600 requests a minute per token. Past that you get `429` with a `Retry-After` header in seconds.
 - **Last used:** the dashboard shows when each token was last used, to the minute.
 - **Audit log:** creating and revoking tokens is recorded. Changes made with a service token show the token's id as the actor.
@@ -74,7 +74,7 @@ A few things to know:
 In **API tokens**, choose **Revoke** next to the token, or:
 
 ```bash
-curl -X DELETE https://toggle.x1991labs.com/api/orgs/acme/tokens/tok_... \
+curl -X DELETE https://flags.x1991.app/api/orgs/acme/tokens/tok_... \
   -H "Authorization: Bearer $TOGGLE_TOKEN"
 ```
 
@@ -100,7 +100,7 @@ For anyone building their own client, this is the whole protocol:
    {
      "deviceCode": "9f2c...",
      "userCode": "BCDF-GHJK",
-     "verificationUrl": "https://toggle.x1991labs.com/cli/authorize?code=BCDF-GHJK",
+     "verificationUrl": "https://flags.x1991.app/cli/authorize?code=BCDF-GHJK",
      "expiresIn": 600,
      "interval": 2
    }

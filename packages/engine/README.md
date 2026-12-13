@@ -1,6 +1,6 @@
 # @x1991/toggle-engine
 
-Deterministic, zero-dependency MurmurHash3 feature flag and segment evaluation engine for [Toggle](https://toggle.x1991labs.com). Runs identically in Node.js, Cloudflare Workers, and browsers.
+Deterministic, zero-dependency MurmurHash3 feature flag and segment evaluation engine for [Toggle](https://flags.x1991.app). Runs identically in Node.js, Cloudflare Workers, and browsers.
 
 Most applications should install [`@x1991/toggle-sdk`](https://www.npmjs.com/package/@x1991/toggle-sdk), which bundles ruleset fetching, caching, React hooks, and OpenFeature support on top of this engine.
 
@@ -47,4 +47,4 @@ Also exported: `generateSigningKeyPair`, `signRulesetEd25519`, `signingKeyId`, `
   attribute is outside the rollout: a rule with that rollout does not match, and a default rollout serves the
   off variation with `errorCode: 'BUCKET_BY_MISSING'`.
 
-See the [Toggle documentation](https://toggle.x1991labs.com/docs) for full ruleset and targeting specifications.
+See the [Toggle documentation](https://flags.x1991.app/docs) for full ruleset and targeting specifications.

@@ -107,7 +107,7 @@ describe('guides SEO plumbing', () => {
   it('gives every guide its own title, description, canonical URL and share image', async () => {
     for (const g of guides) {
       const m = await guideMetadata({ params: Promise.resolve({ slug: g.slug }) });
-      expect(titleOf(m), g.slug).toContain('Toggle');
+      expect(titleOf(m), g.slug).toContain('x1991 Flags');
       expect(titleOf(m), g.slug).toContain(g.title);
       expect(m.description, g.slug).toBe(g.description);
       expect(m.alternates?.canonical, g.slug).toBe(`/guides/${g.slug}`);

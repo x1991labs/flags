@@ -72,7 +72,7 @@ export function AuthorizeCli({ code, clerkEnabled }: { code: string; clerkEnable
   }, [code]);
 
   useEffect(() => {
-    void load().catch(() => setView({ kind: 'enter', error: 'Could not reach Toggle. Check your connection and reload.' }));
+    void load().catch(() => setView({ kind: 'enter', error: 'Could not reach x1991 Flags. Check your connection and reload.' }));
   }, [load]);
 
   const decide = async (decision: 'approve' | 'deny') => {
@@ -115,7 +115,7 @@ export function AuthorizeCli({ code, clerkEnabled }: { code: string; clerkEnable
         }}
       >
         <div>
-          <h1 className="text-lg font-semibold tracking-tight text-fg">Sign in to the Toggle CLI</h1>
+          <h1 className="text-lg font-semibold tracking-tight text-fg">Sign in to the x1991 Flags CLI</h1>
           <p className="mt-1 text-sm text-fg-2">Enter the code shown in your terminal after running <code className="font-mono text-xs">toggle login</code>.</p>
         </div>
         {view.error ? (
@@ -164,7 +164,7 @@ export function AuthorizeCli({ code, clerkEnabled }: { code: string; clerkEnable
     body = (
       <div className="space-y-5">
         <div>
-          <h1 className="text-lg font-semibold tracking-tight text-fg">Sign in to the Toggle CLI</h1>
+          <h1 className="text-lg font-semibold tracking-tight text-fg">Sign in to the x1991 Flags CLI</h1>
           <p className="mt-1 text-sm text-fg-2">Check that this code matches the one in your terminal.</p>
         </div>
         <div className="rounded-[var(--x-radius)] border border-line bg-surface px-4 py-3 text-center font-mono text-2xl tracking-[0.2em] text-fg">
@@ -221,7 +221,7 @@ export function AuthorizeCli({ code, clerkEnabled }: { code: string; clerkEnable
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-5 py-12">
-      <Link href="/" aria-label="Toggle home" className="mb-6 inline-block self-start text-md">
+      <Link href="/" aria-label="x1991 Flags home" className="mb-6 inline-block self-start text-md">
         <BrandMark />
       </Link>
       <Card className="p-6">{body}</Card>

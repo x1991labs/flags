@@ -7,7 +7,7 @@ howto: true
 
 # How to clean up old feature flags
 
-A flag is ready to remove when it has served the same value to everyone, in every environment, for a few weeks. List those with `toggle flags stale`, find every place the code reads one with `toggle flags refs <flag> --removal-plan --env production`, replace each check with the value production serves, deploy, and only then archive the flag in Toggle. Code first, flag second: that way no running version of your app ever reads a flag that no longer exists.
+A flag is ready to remove when it has served the same value to everyone, in every environment, for a few weeks. List those with `toggle flags stale`, find every place the code reads one with `toggle flags refs <flag> --removal-plan --env production`, replace each check with the value production serves, deploy, and only then archive the flag in x1991 Flags. Code first, flag second: that way no running version of your app ever reads a flag that no longer exists.
 
 ## Why it matters
 
@@ -62,7 +62,7 @@ It is on in production and serves "on" (true) to everyone.
   src/toggle-flags.d.ts:9  type definition  delete this line from the generated types
 ```
 
-The search needs no network and no sign-in; only the removal plan reads the flag from Toggle.
+The search needs no network and no sign-in; only the removal plan reads the flag from x1991 Flags.
 
 ## 4. Replace the check with the winning value
 
@@ -98,7 +98,7 @@ Archiving removes the flag from every environment's ruleset. Any code that still
 ## Make it routine
 
 - Create release flags as temporary (the default) and switches you keep as `--permanent`, so the list stays meaningful.
-- Let your coding agent do the edit. With Toggle's [MCP server](/docs/mcp), `find_stale_flags` and `find_flag_references` give it the same list and matches; see [feature flags with AI coding agents](/guides/feature-flags-for-ai-coding-agents).
+- Let your coding agent do the edit. With x1991 Flags's [MCP server](/docs/mcp), `find_stale_flags` and `find_flag_references` give it the same list and matches; see [feature flags with AI coding agents](/guides/feature-flags-for-ai-coding-agents).
 - Look at the stale list every week or two. A scheduled CI job can print it, with a [service token](/docs/api-tokens) that has the viewer role:
 
 ```yaml
@@ -124,11 +124,11 @@ jobs:
 
 ## When this isn't enough
 
-The stale report only knows about flags in Toggle. Switches kept in config files or environment variables need their own cleanup.
+The stale report only knows about flags in x1991 Flags. Switches kept in config files or environment variables need their own cleanup.
 
 ## Related
 
 - [Command-line tool](/docs/cli): `flags stale`, `flags refs` and `flags archive` in full.
 - [Concepts](/docs/concepts): temporary and permanent flags, and what archiving does.
 - [Percentage rollouts](/guides/percentage-rollout): getting a flag to 100% before you remove it.
-- [Toggle compared with Unleash](/compare/unleash) and other tools.
+- [x1991 Flags compared with Unleash](/compare/unleash) and other tools.

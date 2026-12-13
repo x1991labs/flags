@@ -1,6 +1,6 @@
-# Agents — Toggle
+# Agents — x1991 Flags
 
-Toggle is an x1991 Labs product (`toggle.x1991labs.com`), sharing only the `x1991` platform schema (identity mirror, organisations, billing customers, subscriptions, webhook idempotency, email outbox) and design tokens (`@x1991/ui`).
+x1991 Flags is an x1991 product (`flags.x1991.app`), sharing only the `x1991` platform schema (identity mirror, organisations, billing customers, subscriptions, webhook idempotency, email outbox) and design tokens (`@x1991/ui`).
 
 ## Non-negotiable rules
 

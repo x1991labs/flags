@@ -6,7 +6,7 @@ order: 7
 
 # Security and data handling
 
-Toggle is designed so runtime flag evaluation never exposes sensitive server flags or end-user data:
+x1991 Flags is designed so runtime flag evaluation never exposes sensitive server flags or end-user data:
 
 - **Server vs. Client key isolation**: SDK keys are stored exclusively as SHA-256 hashes. `tgl_cli_...` keys are filtered both at compile time and delivery time so flags marked server-only never reach browsers.
 - **Signed rulesets**: Every ruleset is signed with an Ed25519 key that belongs to its environment, and SDKs can verify it with the environment's public key. See below.
@@ -34,7 +34,7 @@ Each environment has its own Ed25519 key pair, created the first time its rulese
   deployment's `TOGGLE_SIGNING_SECRET` with a label used for nothing else. Each sealed key is bound to its
   environment and cannot be used for another. Keys never leave the server.
 
-Signatures prove that a ruleset came from Toggle for that environment and was not changed on the way, for
+Signatures prove that a ruleset came from x1991 Flags for that environment and was not changed on the way, for
 example by a proxy, a CDN or a tampered local cache. They do not hide flag contents: anyone with a valid SDK
 key can read the ruleset.
 

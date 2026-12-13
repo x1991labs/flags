@@ -98,7 +98,7 @@ def checkout(request):
 | Option | Default | What it does |
 | --- | --- | --- |
 | `sdk_key` | `TOGGLE_SDK_KEY` | Server key. Read from the environment when not passed. |
-| `base_url` | `https://toggle.x1991labs.com` | Where to fetch rulesets from. |
+| `base_url` | `https://flags.x1991.app` | Where to fetch rulesets from. |
 | `context` | `{"key": "anonymous"}` | Context used when a call passes none. |
 | `bootstrap` | none | A ruleset (dict or JSON string) to start with. Usable immediately. |
 | `offline` | `False` | Never use the network. Flags come from `bootstrap` only. |
@@ -149,7 +149,7 @@ Log messages go to the `toggle_sdk` logger, which is silent unless your applicat
 
 ## Verifying rulesets
 
-Every ruleset Toggle serves is signed with the environment's Ed25519 key (`X-Toggle-Signature:
+Every ruleset x1991 Flags serves is signed with the environment's Ed25519 key (`X-Toggle-Signature:
 ed25519=<signature>` and `X-Toggle-Key-Id`). Copy the public key from the Environments page, or read
 `signingPublicKey` from `GET /api/v1/sdk/verify`, and pass it in:
 

@@ -520,15 +520,13 @@ describe('outgoing URL guard', () => {
 });
 
 describe('projects', () => {
-  it('lists archived projects and restores them within plan limits', async () => {
-    // Free allows one active project, so the only project cannot be archived.
+  it('lets admins restore projects without an upgrade but keeps the last project active', async () => {
     const lone = await archiveProjectRoute(
       authedRequest(`${origin}/api/orgs/acme/projects/default`, admin(), { method: 'DELETE' }),
       projectCtx,
     );
     expect(lone.status).toBe(409);
 
-    await exec(`UPDATE x1991.subscriptions SET plan = 'pro' WHERE org_id = 'org_dev_acme' AND product = 'toggle'`);
     const mobile = await body<{ project: { id: string; slug: string } }>(
       createProjectRoute(
         authedRequest(`${origin}/api/orgs/acme/projects`, admin(), { method: 'POST', body: JSON.stringify({ name: 'Mobile' }) }),
@@ -568,16 +566,6 @@ describe('projects', () => {
     expect(archived.projects.map((p) => p.slug)).toEqual(['mobile']);
     expect(archived.projects[0]!.archived_at).toBeGreaterThan(0);
 
-    // Back on Free, restoring would make two active projects.
-    await exec(`UPDATE x1991.subscriptions SET plan = 'free' WHERE org_id = 'org_dev_acme' AND product = 'toggle'`);
-    const blocked = await restoreProjectRoute(
-      authedRequest(`${origin}/api/orgs/acme/projects/mobile/restore`, admin(), { method: 'POST' }),
-      ctx({ org: 'acme', project: 'mobile' }),
-    );
-    expect(blocked.status).toBe(402);
-    expect((await body<{ error: { message: string } }>(blocked)).error.message).toMatch(/Archive one or upgrade/);
-
-    await exec(`UPDATE x1991.subscriptions SET plan = 'pro' WHERE org_id = 'org_dev_acme' AND product = 'toggle'`);
     expect(
       (
         await restoreProjectRoute(

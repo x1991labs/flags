@@ -23,14 +23,6 @@ function choice<T extends string>(name: string, allowed: readonly T[]): T | null
   return raw as T;
 }
 
-function quota(name: string, fallback: number | null): number | null {
-  const raw = process.env[name]?.trim().toLowerCase();
-  if (!raw) return fallback;
-  if (raw === 'unlimited' || raw === 'none') return null;
-  const n = Number(raw);
-  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : fallback;
-}
-
 export const config = {
   get isProduction(): boolean {
     return process.env.NODE_ENV === 'production';
@@ -124,10 +116,7 @@ export const config = {
 
   // ---- billing ----
   get billingProvider(): 'stripe' | 'local' | 'none' {
-    const explicit = choice('BILLING_PROVIDER', ['stripe', 'local', 'none'] as const);
-    const mode = explicit ?? (str('STRIPE_SECRET_KEY') ? 'stripe' : this.isStrictProduction ? 'none' : 'local');
-    if (mode === 'local' && this.isStrictProduction) return 'none';
-    return mode;
+    return 'none';
   },
   stripe: {
     get secretKey(): string | null {
@@ -169,7 +158,7 @@ export const config = {
     return str('RESEND_API_KEY');
   },
   get emailFrom(): string {
-    return str('TOGGLE_EMAIL_FROM') ?? 'Toggle <notifications@mail.x1991labs.com>';
+    return str('TOGGLE_EMAIL_FROM') ?? 'x1991 Flags <notifications@mail.x1991labs.com>';
   },
   get posthogKey(): string | null {
     return str('POSTHOG_KEY');
@@ -183,30 +172,5 @@ export const config = {
     jsonBodyBytes: int('TOGGLE_JSON_BODY_BYTES', 1024 * 1024),
   },
 
-  // ---- plan quotas ----
-  quotas: {
-    free: {
-      projects: quota('TOGGLE_QUOTA_FREE_PROJECTS', 1),
-      environmentsPerProject: quota('TOGGLE_QUOTA_FREE_ENVS', 2),
-      activeFlags: quota('TOGGLE_QUOTA_FREE_FLAGS', 10),
-      monthlyEvaluations: quota('TOGGLE_QUOTA_FREE_EVALS', 100_000),
-      auditRetentionDays: quota('TOGGLE_QUOTA_FREE_RETENTION_DAYS', 7),
-    },
-    pro: {
-      projects: quota('TOGGLE_QUOTA_PRO_PROJECTS', null),
-      environmentsPerProject: quota('TOGGLE_QUOTA_PRO_ENVS', null),
-      activeFlags: quota('TOGGLE_QUOTA_PRO_FLAGS', null),
-      monthlyEvaluations: quota('TOGGLE_QUOTA_PRO_EVALS', 1_000_000),
-      auditRetentionDays: quota('TOGGLE_QUOTA_PRO_RETENTION_DAYS', 90),
-    },
-    team: {
-      projects: quota('TOGGLE_QUOTA_TEAM_PROJECTS', null),
-      environmentsPerProject: quota('TOGGLE_QUOTA_TEAM_ENVS', null),
-      activeFlags: quota('TOGGLE_QUOTA_TEAM_FLAGS', null),
-      monthlyEvaluations: quota('TOGGLE_QUOTA_TEAM_EVALS', 5_000_000),
-      auditRetentionDays: quota('TOGGLE_QUOTA_TEAM_RETENTION_DAYS', 365),
-    },
-    /** What Team pays per million evaluations above its monthly allowance, in cents. Must match the Stripe price. */
-    teamOverageCentsPerMillion: quota('TOGGLE_TEAM_OVERAGE_CENTS_PER_MILLION', 200) ?? 200,
-  },
+
 };

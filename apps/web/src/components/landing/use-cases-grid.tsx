@@ -171,7 +171,7 @@ function DataVisual() {
         <ArrowRight className="h-4 w-4 rotate-90 sm:rotate-0" aria-hidden="true" />
       </div>
       <div className="rounded-[var(--x-radius)] border border-dashed border-line-strong p-4">
-        <div className="text-xs font-medium text-fg-2">What Toggle receives</div>
+        <div className="text-xs font-medium text-fg-2">What x1991 Flags receives</div>
         <div className="mt-2 space-y-1 font-mono text-[13px] text-fg">
           <div className="flex justify-between gap-3">
             <span>new-checkout on</span>

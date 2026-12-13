@@ -31,7 +31,7 @@ export async function getBillingOverview(orgId: string) {
 
   return {
     status: billingStatus(),
-    plans: Object.values(getPlanDefinitions()),
+    plans: [getPlanDefinitions().free],
     subscription: {
       plan: normalizePlan(sub?.plan),
       status: sub?.status ?? 'active',

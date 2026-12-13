@@ -22,7 +22,7 @@ Returns the compiled `toggle.ruleset/v1` JSON document for the key's environment
 Evaluates a single flag or all flags on the server for lightweight edge/non-JS clients.
 
 ```bash
-curl -X POST https://toggle.x1991labs.com/api/v1/sdk/evaluate \
+curl -X POST https://flags.x1991.app/api/v1/sdk/evaluate \
   -H "Authorization: Bearer tgl_srv_..." \
   -H "Content-Type: application/json" \
   -d '{"flagKey":"new-onboarding","defaultValue":false,"context":{"key":"user_123"}}'
@@ -38,10 +38,10 @@ Accepts `{ environmentKey, rulesetVersion, counts: [{ flagKey, variationKey, cou
 
 ## Management API
 
-Everything you can do in the dashboard is also an HTTP endpoint under `/api/orgs/{org}/...`. Scripts, CI, the Toggle CLI and AI agents call it with an [API token](/docs/api-tokens):
+Everything you can do in the dashboard is also an HTTP endpoint under `/api/orgs/{org}/...`. Scripts, CI, the x1991 Flags CLI and AI agents call it with an [API token](/docs/api-tokens):
 
 ```bash
-curl https://toggle.x1991labs.com/api/orgs/acme/projects/default/flags?env=production \
+curl https://flags.x1991.app/api/orgs/acme/projects/default/flags?env=production \
   -H "Authorization: Bearer tgl_pat_..."
 ```
 
@@ -72,7 +72,6 @@ Every error has the same shape:
 | --- | --- | --- |
 | `400` | `bad_request` | The body or query is invalid. |
 | `401` | `unauthorized` | No token, or the token is invalid, expired or revoked. |
-| `402` | `quota_exceeded` | Your plan's limit (projects, flags) is reached. |
 | `403` | `forbidden`, `csrf_failed` | Your role is too low, or a cookie request came from another site. |
 | `404` | `not_found` | It does not exist, or not in your workspace. |
 | `409` | `conflict`, `organization_required` | It already exists, or no workspace is selected. |
@@ -103,12 +102,10 @@ Everything else returns the whole list.
 **Workspace**, under `/api/orgs/{org}`
 
 - `GET /members` (viewer): members and their roles.
-- `PATCH /members/{userId}` (admin): set or clear a Toggle role override `{ role: "admin" | "member" | "viewer" | null }` (Team plan).
+- `PATCH /members/{userId}` (admin): set or clear a x1991 Flags role override `{ role: "admin" | "member" | "viewer" | null }`.
 - `GET /audit` (viewer): audit log, newest first. Filters: `projectId`, `resourceType`, `resourceId`. Paginated.
-- `GET /usage` (viewer): evaluations this month against the plan limit.
-- `GET /billing` (viewer): plan, subscription and billing status.
-- `POST /billing/checkout` (admin): change plan `{ plan, seats? }`; returns a Checkout URL when Stripe is used.
-- `POST /billing/portal` (admin): Stripe customer portal URL.
+- `GET /usage` (viewer): evaluations this month.
+- `GET /billing` (viewer): free access and disabled billing status.
 - `GET /integrations` (admin): webhook and Slack integrations.
 - `POST /integrations` (admin): add one `{ kind: "webhook" | "slack", url, description?, events?, projectId? }`. Webhooks get a signing `secret`, shown once.
 - `GET /integrations/{integration}` (admin): one integration and its recent deliveries.
@@ -165,9 +162,9 @@ Everything else returns the whole list.
 - `DELETE /flags/{flag}/rollout-plans/{plan}` (member): cancel; the remaining steps won't run, applied ones stay.
 - `GET /flags/{flag}/targeting-hints` (viewer): attribute names and segments, for writing rules.
 
-**Change approvals** (Team plan; see [Change approvals](/docs/change-approvals)), under `/api/orgs/{org}`
+**Change approvals** (see [Change approvals](/docs/change-approvals)), under `/api/orgs/{org}`
 
-- `PATCH /projects/{project}/environments/{env}` (admin): `{ requiresReview }` turns "Changes need a review" on or off. Turning it on needs Team. Environments include `requires_review` and `reviewEnforced`.
+- `PATCH /projects/{project}/environments/{env}` (admin): `{ requiresReview }` turns "Changes need a review" on or off. Environments include `requires_review` and `reviewEnforced`.
 - `POST /projects/{project}/flags/{flag}/environments/{env}/change-requests` (member): submit `{ change, title?, description? }`, where `change` is the `PUT` body. Answers `201`. In an environment that needs a review, the `PUT`, copy and bulk "enable" answer `409` `review_required` instead of applying; turning a flag off and nothing else is always allowed.
 - `GET /change-requests` (viewer): newest first. Filters: `view` (`waiting`, `mine`, `all`), `status`, `project`, `flag`, `env`. Paginated with `before`. Includes `counts`.
 - `GET /change-requests/{id}` (viewer): one request, with `changes`, a plain-English diff of what is live and what is proposed.

@@ -13,7 +13,7 @@ export default function SignUpPage() {
     return (
       <ClerkProvider publishableKey={publishableKey} appearance={clerkAppearance}>
         <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-6 bg-bg px-5 py-12">
-          <Link href="/" aria-label="Toggle home" className="text-md">
+          <Link href="/" aria-label="x1991 Flags home" className="text-md">
             <BrandMark />
           </Link>
           <SignUp fallbackRedirectUrl="/app" signInUrl="/sign-in" />

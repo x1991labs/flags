@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { INDEXNOW_ENDPOINT, INDEXNOW_KEY, indexNowPayload, sitemapUrls, submitIndexNow } from '../scripts/indexnow.mjs';
 import { GET as keyFile } from '../src/app/303689c0cf2cbb38f0bbfff820c9a146.txt/route';
 
-const SITE = 'https://toggle.x1991labs.com';
+const SITE = 'https://flags.x1991.app';
 const XML = `<?xml version="1.0"?><urlset>
-  <url><loc>https://toggle.x1991labs.com</loc></url>
-  <url><loc> https://toggle.x1991labs.com/compare/posthog </loc></url>
+  <url><loc>https://flags.x1991.app</loc></url>
+  <url><loc> https://flags.x1991.app/compare/posthog </loc></url>
   <url><loc>https://elsewhere.example/page</loc></url>
 </urlset>`;
 
@@ -23,7 +23,7 @@ describe('IndexNow', () => {
 
   it('builds the payload with the key location on the same host', () => {
     expect(indexNowPayload([SITE], SITE)).toEqual({
-      host: 'toggle.x1991labs.com',
+      host: 'flags.x1991.app',
       key: INDEXNOW_KEY,
       keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`,
       urlList: [SITE],

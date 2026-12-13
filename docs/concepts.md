@@ -1,6 +1,6 @@
 ---
 title: Concepts and evaluation order
-description: Projects, environments, keys and flags, and how Toggle evaluates kill switches, prerequisites, targets, rules and deterministic percentage rollouts.
+description: Projects, environments, keys and flags, and how x1991 Flags evaluates kill switches, prerequisites, targets, rules and deterministic percentage rollouts.
 order: 2
 ---
 
@@ -26,9 +26,9 @@ Every evaluation takes a context: a `key` (a stable user, account or device id) 
 
 ## Evaluation pipeline
 
-Every Toggle client—TypeScript, React, OpenFeature, or the hosted REST evaluator—runs the exact same deterministic engine (`@x1991/toggle-engine`). For a given `(ruleset, flagKey, context, defaultValue)`:
+Every x1991 Flags client—TypeScript, React, OpenFeature, or the hosted REST evaluator—runs the exact same deterministic engine (`@x1991/toggle-engine`). For a given `(ruleset, flagKey, context, defaultValue)`:
 
-1. **Kill switch (`OFF`)**: If `flag.enabled === false`, Toggle immediately returns `flag.offVariation`.
+1. **Kill switch (`OFF`)**: If `flag.enabled === false`, x1991 Flags immediately returns `flag.offVariation`.
 2. **Prerequisites (`PREREQUISITE_FAILED`)**: Every prerequisite flag must be enabled and evaluate to its required variation. Cycles are rejected at save time and guarded at runtime.
 3. **Individual targets (`TARGET_MATCH`)**: Target lists are checked before rules. A plain entry (`user_42`) matches a context with that key of any kind; a kind-qualified entry (`organization:acme`) matches only contexts with `kind: 'organization'` (the kind defaults to `user`). Segment included and excluded lists work the same way.
 4. **Ordered rules (`RULE_MATCH`)**: Rules are evaluated top-to-bottom. All clauses in a rule must match (logical `AND`). Each clause may match context attributes, dotted paths (`org.plan`), semver ranges (`semver_gte`), or reusable **Segments**.
@@ -50,6 +50,6 @@ Percentage rollouts compute:
 bucket = murmur3_32("${flagKey}:${salt}:${bucketKey}", 0) % 100000
 ```
 
-`bucketKey` is the context key, or the rollout's `bucketBy` attribute. Toggle never falls back to the context key when that attribute is missing, because that would split an organisation's users across variations. A context without a usable value (missing, null, empty, an object or a list) is outside the rollout: a rule with that rollout does not match and evaluation moves to the next rule, and a default rollout serves the flag's off variation with `errorCode: 'BUCKET_BY_MISSING'`.
+`bucketKey` is the context key, or the rollout's `bucketBy` attribute. x1991 Flags never falls back to the context key when that attribute is missing, because that would split an organisation's users across variations. A context without a usable value (missing, null, empty, an object or a list) is outside the rollout: a rule with that rollout does not match and evaluation moves to the next rule, and a default rollout serves the flag's off variation with `errorCode: 'BUCKET_BY_MISSING'`.
 
 Because `murmur3_32` is pinned in `@x1991/toggle-engine`, Node.js, Cloudflare Workers, and browsers assign the exact same user key to the exact same bucket (`0..99999`, giving `0.001%` granularity). Raising a rollout percentage keeps everyone who already had the new variation; rotating the flag's salt reshuffles buckets. [How to do a percentage rollout](/guides/percentage-rollout) walks through a ramp from 1% to everyone.

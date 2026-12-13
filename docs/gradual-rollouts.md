@@ -1,12 +1,12 @@
 ---
 title: Gradual rollouts
-description: Plan a ramp like 1% now, 10% tomorrow, 50% Friday and 100% next Monday, and Toggle moves "everyone else" through it on schedule. Pause or cancel any time.
+description: Schedule a gradual rollout in x1991 Flags, from the first 1% to everyone. Pause or cancel it at any time.
 order: 2.5
 ---
 
 # Gradual rollouts
 
-A gradual rollout plan moves one flag's **everyone else** setting in one environment through a list of percentages on a schedule. You describe the ramp once, for example 1% now, 10% tomorrow at 09:00, 50% on Friday and 100% next Monday, and Toggle publishes each step when its time comes.
+A gradual rollout plan moves one flag's **everyone else** setting in one environment through a list of percentages on a schedule. You describe the ramp once, for example 1% now, 10% tomorrow at 09:00, 50% on Friday and 100% next Monday, and x1991 Flags publishes each step when its time comes.
 
 For how bucketing keeps users in as the percentage rises, and what to watch while you ramp, see [how to do a percentage rollout](/guides/percentage-rollout).
 
@@ -35,7 +35,7 @@ A plan only changes **everyone else**. Individual targets, rules and prerequisit
 
 Steps go live the same way [scheduled changes](/docs/rest-api) do: the first time your SDKs, the dashboard or the 15-minute cron ask after the step's time. With regular traffic that is within seconds; without any, within 15 minutes. Each step goes live exactly once, even when many servers ask at the same moment, and steps of one plan always go live in order.
 
-Toggle never takes two steps of one plan within 15 minutes of each other, and takes at most one step per check. If a step is late, the next one waits until 15 minutes after it.
+x1991 Flags never takes two steps of one plan within 15 minutes of each other, and takes at most one step per check. If a step is late, the next one waits until 15 minutes after it.
 
 ## Pause, resume and cancel
 
@@ -62,7 +62,7 @@ Every step is recorded in the audit log as one entry, for example `Rollout plan 
 ## From the API
 
 ```bash
-curl -X POST https://toggle.x1991labs.com/api/orgs/acme/projects/web/flags/new-checkout/rollout-plans \
+curl -X POST https://flags.x1991.app/api/orgs/acme/projects/web/flags/new-checkout/rollout-plans \
   -H "Authorization: Bearer $TOGGLE_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{

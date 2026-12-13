@@ -1,12 +1,12 @@
 ---
 title: Change approvals
-description: Require a second person to approve flag changes in Production before they go live. Team plan.
+description: Require a second person to approve flag changes in Production before they go live.
 order: 6.3
 ---
 
 # Change approvals
 
-On the Team plan, a workspace admin can mark an environment, usually Production, as **Changes need a review**. From then on nobody changes flag targeting in that environment directly, admins included. They submit a **change request**, someone else approves it, and approving it publishes the change.
+A workspace admin can mark an environment, usually Production, as **Changes need a review**. From then on nobody changes flag targeting in that environment directly, admins included. They submit a **change request**, someone else approves it, and approving it publishes the change.
 
 Turning a flag **off** is the exception: it always works straight away, so an incident is never waiting on a review.
 
@@ -15,9 +15,8 @@ Turning a flag **off** is the exception: it always works straight away, so an in
 1. Open **Environments & keys** and pick the environment.
 2. Switch on **Changes need a review**.
 
-Only admins can change the setting, and turning it on needs the Team plan. Environments that need a review show a **Needs review** badge.
+Only admins can change the setting. Environments that need a review show a **Needs review** badge.
 
-If the workspace moves off Team, the setting is kept but no longer enforced: changes go live without a review, and the environment shows **Review not enforced**. Moving back to Team enforces it again. Admins can switch it off at any time.
 
 ## What needs a review
 
@@ -82,7 +81,7 @@ All under `/api/orgs/{org}`. See the [REST API](/docs/rest-api) for authenticati
 - `POST /change-requests/{id}/approve` (member, admin in a protected environment): `{ comment? }`. Answers `409` with `change_request_stale` when the environment changed after the request was made.
 - `POST /change-requests/{id}/reject` (member, admin in a protected environment): `{ comment }`.
 - `POST /change-requests/{id}/cancel` (the author).
-- `PATCH /projects/{project}/environments/{env}` (admin): `{ requiresReview: true }` turns it on (Team plan). Environments include `requires_review` and `reviewEnforced`.
+- `PATCH /projects/{project}/environments/{env}` (admin): `{ requiresReview: true }` turns it on. Environments include `requires_review` and `reviewEnforced`.
 
 ```bash
 curl -X POST "$TOGGLE_URL/api/orgs/acme/projects/default/flags/new-checkout/environments/production/change-requests" \

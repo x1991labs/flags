@@ -102,7 +102,7 @@ export function normalizeBaseUrl(url: string): string {
   try {
     parsed = new URL(url);
   } catch {
-    throw new Error(`"${url}" is not a valid URL. Pass something like https://toggle.x1991labs.com.`);
+    throw new Error(`"${url}" is not a valid URL. Pass something like https://flags.x1991.app.`);
   }
   if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
     throw new Error(`"${url}" must start with https:// or http://.`);

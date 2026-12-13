@@ -28,13 +28,13 @@ function useOrigin(): string {
 
 export function buildAgentPrompt(origin: string, projectSlug?: string, envKey?: string, flagKey?: string): string {
   const target: string[] = [];
-  if (projectSlug) target.push(`Use the Toggle project "${projectSlug}"${envKey ? ` and its "${envKey}" environment` : ''}`);
+  if (projectSlug) target.push(`Use the x1991 Flags project "${projectSlug}"${envKey ? ` and its "${envKey}" environment` : ''}`);
   else if (envKey) target.push(`Use the "${envKey}" environment`);
   if (flagKey) target.push(`${target.length ? 'and wire' : 'Wire'} the flag "${flagKey}"`);
   return [
-    `Fetch and follow the instructions at ${origin}/setup.md to set up Toggle feature flags in this project.`,
+    `Fetch and follow the instructions at ${origin}/setup.md to set up x1991 Flags in this project.`,
     target.length ? `${target.join(' ')}.` : '',
-    'Use the Toggle CLI (npx -y @x1991/toggle-cli) to sign in and write SDK keys straight into the env file.',
+    'Use the x1991 Flags CLI (npx -y @x1991/toggle-cli) to sign in and write SDK keys straight into the env file.',
   ]
     .filter(Boolean)
     .join(' ');

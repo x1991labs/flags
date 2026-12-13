@@ -1,6 +1,6 @@
 # @x1991/toggle-sdk
 
-JavaScript and TypeScript SDK for [Toggle](https://toggle.x1991labs.com), with React hooks, Next.js helpers,
+JavaScript and TypeScript SDK for [Toggle](https://flags.x1991.app), with React hooks, Next.js helpers,
 a test client and an OpenFeature server provider.
 
 The client downloads your environment's ruleset and evaluates flags in memory. It keeps the ruleset fresh
@@ -54,7 +54,7 @@ Or register them once for every client and hook:
 | Option | Default | What it does |
 | --- | --- | --- |
 | `sdkKey` | none | `tgl_srv_...` on servers, `tgl_cli_...` in browsers. |
-| `baseUrl` | `https://toggle.x1991labs.com` | API base URL. |
+| `baseUrl` | `https://flags.x1991.app` | API base URL. |
 | `context` | `{ key: 'anonymous' }` | Default context; change it with `setContext()`. |
 | `bootstrap` | none | Ruleset to start with, for server rendering or offline use. |
 | `refreshIntervalMs` | `30000` | Polling interval; `0` turns polling off. |
@@ -171,4 +171,4 @@ process.
 
 ## Docs
 
-[https://toggle.x1991labs.com/docs](https://toggle.x1991labs.com/docs)
+[https://flags.x1991.app/docs](https://flags.x1991.app/docs)

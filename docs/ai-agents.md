@@ -1,22 +1,22 @@
 ---
 title: AI agent setup
-description: Have Claude Code, Cursor or Codex set up Toggle from one prompt, then add, roll out and remove flags with the skill, repo rules, CLI and MCP server.
+description: Have Claude Code, Cursor or Codex set up x1991 Flags from one prompt, then add, roll out and remove flags with the skill, repo rules, CLI and MCP server.
 order: 9
 ---
 
 # AI agent setup
 
-Toggle is built so a coding agent can do the whole job: set up the SDK, put keys in your env file without ever seeing them, wrap changes in flags, roll them out and clean them up afterwards. [Feature flags with AI coding agents](/guides/feature-flags-for-ai-coding-agents) shows a full session.
+x1991 Flags is built so a coding agent can do the whole job: set up the SDK, put keys in your env file without ever seeing them, wrap changes in flags, roll them out and clean them up afterwards. [Feature flags with AI coding agents](/guides/feature-flags-for-ai-coding-agents) shows a full session.
 
 ## Set up a project with one prompt
 
 Paste this into your agent (the setup card in the dashboard gives you the same prompt with your project and environment filled in):
 
 ```text
-Fetch and follow the instructions at https://toggle.x1991labs.com/setup.md to set up Toggle feature flags in this project.
+Fetch and follow the instructions at https://flags.x1991.app/setup.md to set up Toggle feature flags in this project.
 ```
 
-[`/setup.md`](https://toggle.x1991labs.com/setup.md) tells the agent to:
+[`/setup.md`](https://flags.x1991.app/setup.md) tells the agent to:
 
 1. Work out the framework from `package.json` (Next.js App Router or Pages Router, Vite + React, Cloudflare Workers, Node, Bun or Deno) and which keys it needs.
 2. Sign in with the [CLI](/docs/cli) (`npx -y @x1991/toggle-cli login`, which you approve in the browser) and write SDK keys straight into a gitignored env file with `keys create --write`. If the CLI is not available, it asks you to create the key in the dashboard and paste it into the file yourself.
@@ -29,7 +29,7 @@ The agent never asks you to paste a key into the chat. If you do, revoke it in *
 
 ## Day-to-day work: the skill
 
-[`/SKILL.md`](https://toggle.x1991labs.com/SKILL.md) is an agent skill (also at `/.well-known/skills/toggle/SKILL.md`) with playbooks for:
+[`/SKILL.md`](https://flags.x1991.app/SKILL.md) is an agent skill (also at `/.well-known/skills/toggle/SKILL.md`) with playbooks for:
 
 - adding a flag around a change, with a safe default and tests for both paths
 - rolling out by percentage, targeting specific users, and promoting targeting from one environment to another
@@ -40,25 +40,25 @@ The agent never asks you to paste a key into the chat. If you do, revoke it in *
 To install it for Claude Code, save it as `.claude/skills/toggle/SKILL.md` in your repo (or `~/.claude/skills/toggle/SKILL.md` for every project):
 
 ```bash
-mkdir -p .claude/skills/toggle && curl -fsSL https://toggle.x1991labs.com/SKILL.md -o .claude/skills/toggle/SKILL.md
+mkdir -p .claude/skills/toggle && curl -fsSL https://flags.x1991.app/SKILL.md -o .claude/skills/toggle/SKILL.md
 ```
 
 ## Repo rules
 
-[`/agents/toggle.md`](https://toggle.x1991labs.com/agents/toggle.md) is a short set of conventions for your repo: where the client lives, how keys are handled, how flags are named, created, tested and removed, and that production changes need your go-ahead. Add it so every agent session follows them, not just the one that did the setup:
+[`/agents/toggle.md`](https://flags.x1991.app/agents/toggle.md) is a short set of conventions for your repo: where the client lives, how keys are handled, how flags are named, created, tested and removed, and that production changes need your go-ahead. Add it so every agent session follows them, not just the one that did the setup:
 
 | Agent | Where it goes |
 | --- | --- |
 | Claude Code | Paste into `CLAUDE.md` |
 | Codex and other agents that read `AGENTS.md` | Paste into `AGENTS.md` |
-| Cursor | Save [`/agents/toggle.mdc`](https://toggle.x1991labs.com/agents/toggle.mdc) as `.cursor/rules/toggle.mdc` |
+| Cursor | Save [`/agents/toggle.mdc`](https://flags.x1991.app/agents/toggle.mdc) as `.cursor/rules/toggle.mdc` |
 
 ```bash
-curl -fsSL https://toggle.x1991labs.com/agents/toggle.md >> AGENTS.md
-curl -fsSL https://toggle.x1991labs.com/agents/toggle.mdc -o .cursor/rules/toggle.mdc
+curl -fsSL https://flags.x1991.app/agents/toggle.md >> AGENTS.md
+curl -fsSL https://flags.x1991.app/agents/toggle.mdc -o .cursor/rules/toggle.mdc
 ```
 
-Edit the paths in the first bullet to match where your Toggle client lives.
+Edit the paths in the first bullet to match where your x1991 Flags client lives.
 
 ## Tools agents use
 

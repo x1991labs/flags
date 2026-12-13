@@ -114,7 +114,7 @@ export function assertSameOrigin(req: Request): void {
       throw new HttpError(
         401,
         'unauthorized',
-        'Sign in, or send an API token: Authorization: Bearer tgl_pat_... See https://toggle.x1991labs.com/docs/api-tokens',
+        'Sign in, or send an API token: Authorization: Bearer tgl_pat_... See https://flags.x1991.app/docs/api-tokens',
       );
     }
     throw fail();

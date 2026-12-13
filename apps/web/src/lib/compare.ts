@@ -4,7 +4,7 @@
  * If you change a claim, check it again and update the source. Toggle's side is
  * built from the plan definitions and the docs in this repo.
  */
-import { formatCount, formatUsd, planFacts } from './plan-facts';
+import { planFacts } from './plan-facts';
 
 export const COMPARE_CHECKED = 'December 2026';
 
@@ -34,42 +34,36 @@ export interface Competitor {
 /** Toggle's side of every table, from this codebase. */
 export function toggleSide() {
   const f = planFacts();
-  const teamUsage = f.team.overage ? `, plus evaluations above ${formatCount(f.team.overage.includedEvaluations)} a month` : '';
   return {
     facts: f,
-    fromPrice: formatUsd(f.pro.priceMonthlyCents),
-    chargesFor: `${f.pro.name}: one monthly price. ${f.team.name}: per seat${teamUsage}.`,
-    pricing: [
-      f.priceSentence,
-      `The free plan covers ${f.freePlanLimits}. ${f.pro.name} is for one person; ${f.team.name} is billed per seat.`,
-      `On ${f.free.name} and ${f.pro.name} the evaluation limit is soft: if you go over, flags keep working and Settings tells you.`,
-    ],
+    fromPrice: '$0',
+    chargesFor: 'Nothing. Tips are optional.',
+    pricing: [f.priceSentence, 'Unlimited projects, flags, members and evaluations.'],
     localEvaluation: 'Yes. The SDK downloads the rules and checks flags in memory, in servers and in browsers.',
     userData: 'Never sent. SDKs send a count per flag and variation, nothing about your users.',
     rollouts: 'Yes, in steps as small as 0.001%.',
-    scheduling: 'Yes, on every plan: scheduled changes and gradual rollout plans that ramp up on their own.',
-    approvals: `${f.team.name} plan.`,
+    scheduling: 'Yes, scheduled changes and gradual rollout plans that ramp up on their own.',
+    approvals: 'Included for everyone.',
     audit: `${f.auditRetention}.`,
-    experiments: 'No experiment statistics. Toggle does flags and rollouts only.',
+    experiments: 'No experiment statistics. x1991 Flags does flags and rollouts only.',
     openFeature: 'Yes, a provider for the OpenFeature server SDK.',
     sdks: 'JavaScript and TypeScript (Node.js, Bun, Deno, Cloudflare Workers, browsers), React, Next.js and Python.',
-    hosting: 'Hosted by x1991 Labs, or run it yourself on Cloudflare Workers with Postgres and Clerk. The app is open source under the AGPL-3.0 licence; the SDKs are MIT.',
+    hosting: 'Hosted by x1991, or run it yourself on Cloudflare Workers with Postgres and Clerk. The app is open source under the AGPL-3.0 licence; the SDKs are MIT.',
   };
 }
 
 export function listCompetitors(): Competitor[] {
   const t = toggleSide();
-  const from = t.fromPrice;
 
   return [
     {
       slug: 'launchdarkly',
       name: 'LaunchDarkly',
-      summary: `LaunchDarkly covers flags, experiments, observability and enterprise controls. Toggle covers flags and rollouts, free or from ${from} a month.`,
+      summary: `LaunchDarkly covers flags, experiments, observability and enterprise controls. x1991 Flags covers flags and rollouts, free.`,
       suitsThem:
         'LaunchDarkly is a full release platform: flags, experiments with statistics, session replay, error and log tracking, and enterprise controls, with more than 30 SDKs.',
       suitsToggle:
-        'Toggle is for a small team that wants flags, percentage rollouts and a kill switch without a large bill, and without user data leaving its app.',
+        'x1991 Flags is for a small team that wants flags, percentage rollouts and a kill switch without a large bill, and without user data leaving its app.',
       rows: [
         { label: 'Free plan', toggle: `Yes: ${t.facts.freePlanLimits}.`, them: 'Yes, the Developer plan: 1 project, 3 environments, 5 service connections, 1,000 client-side monthly active users.' },
         { label: 'What paid plans charge for', toggle: t.chargesFor, them: 'Service connections (each server-side SDK in each environment, every replica counts) and client-side monthly active users. Seats and evaluations are not billed.' },
@@ -89,7 +83,7 @@ export function listCompetitors(): Competitor[] {
       ],
       pickThem: [
         'You want to run A/B tests with statistics in the same tool as your flags.',
-        'You need SDKs for languages Toggle does not cover, such as Go, Java, .NET, Ruby, iOS or Android.',
+        'You need SDKs for languages x1991 Flags does not cover, such as Go, Java, .NET, Ruby, iOS or Android.',
         'You want session replay, errors and logs next to your releases.',
         'Your company needs enterprise controls and a sales contract.',
       ],
@@ -106,11 +100,11 @@ export function listCompetitors(): Competitor[] {
     {
       slug: 'unleash',
       name: 'Unleash',
-      summary: `Unleash is open source and runs on your own servers, with paid plans per seat. Toggle is hosted for you, free or from ${from} a month.`,
+      summary: `Unleash is open source and runs on your own servers, with paid plans per seat. x1991 Flags is hosted for you, free.`,
       suitsThem:
         'Unleash is an open-source feature flag platform you can run yourself, with a paid hosted or self-hosted edition aimed at enterprises.',
       suitsToggle:
-        'Toggle is for a small team that would rather not run a flag server, and wants a free plan to start and simple prices after that.',
+        'x1991 Flags is for a small team that would rather not run a flag server, and wants to keep hosting free.',
       rows: [
         { label: 'Free option', toggle: `Hosted free plan: ${t.facts.freePlanLimits}.`, them: 'The open-source edition, which you host yourself: unlimited seats, 1 project, 2 environments, up to 5,000 flags.' },
         { label: 'What paid plans charge for', toggle: t.chargesFor, them: 'Seats. On their cloud, API requests above 53 million a month are billed too.' },
@@ -148,11 +142,11 @@ export function listCompetitors(): Competitor[] {
     {
       slug: 'flagsmith',
       name: 'Flagsmith',
-      summary: `Flagsmith is open source, with hosted plans priced by requests and team members. Toggle is free or from ${from} a month and keeps user data in your app.`,
+      summary: `Flagsmith is open source, with hosted plans priced by requests and team members. x1991 Flags is free and keeps user data in your app.`,
       suitsThem:
         'Flagsmith is an open-source feature flag and remote config service. You can use their cloud or run it yourself, and it has SDKs for many languages.',
       suitsToggle:
-        'Toggle is for a small team that wants flags and rollouts without sending user identities or traits to a flag service.',
+        'x1991 Flags is for a small team that wants flags and rollouts without sending user identities or traits to a flag service.',
       rows: [
         { label: 'Free plan', toggle: `Yes: ${t.facts.freePlanLimits}.`, them: 'Yes: 50,000 requests a month and 1 team member.' },
         { label: 'What paid plans charge for', toggle: t.chargesFor, them: 'A monthly request allowance and a number of team members, with charges for requests over the allowance.' },
@@ -190,11 +184,11 @@ export function listCompetitors(): Competitor[] {
     {
       slug: 'posthog',
       name: 'PostHog',
-      summary: `PostHog bundles flags with analytics, replay and experiments, billed per request. Toggle does flags and rollouts only, free or from ${from} a month.`,
+      summary: `PostHog bundles flags with analytics, replay and experiments, billed per request. x1991 Flags does flags and rollouts only, free.`,
       suitsThem:
         'PostHog is a product analytics suite. Feature flags sit next to analytics, session replay, experiments and surveys, and target people using the data PostHog already has about them.',
       suitsToggle:
-        'Toggle is for a team that already has its analytics elsewhere and wants flags that never see who its users are.',
+        'x1991 Flags is for a team that already has its analytics elsewhere and wants flags that never see who its users are.',
       rows: [
         { label: 'Free allowance', toggle: `Free plan: ${t.facts.freePlanLimits}.`, them: '1,000,000 flag requests a month.' },
         { label: 'What paid plans charge for', toggle: t.chargesFor, them: 'Requests to their flags endpoint, at a price per request that drops with volume. No seats.' },

@@ -66,7 +66,7 @@ export async function updateMemberRole(
     action: 'member.role_updated',
     resourceType: 'member',
     resourceId: targetUserId,
-    summary: role ? `Set Toggle role override for ${targetUserId} to ${role}` : `Cleared Toggle role override for ${targetUserId}`,
+    summary: role ? `Set x1991 Flags role override for ${targetUserId} to ${role}` : `Cleared x1991 Flags role override for ${targetUserId}`,
     after: { targetUserId, role },
   });
 }

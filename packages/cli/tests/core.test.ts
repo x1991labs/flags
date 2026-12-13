@@ -11,9 +11,9 @@ import { flag, mockFetch, tempDir } from './helpers.ts';
 
 describe('config', () => {
   it('prefers flags, then env, then the saved file', () => {
-    const stored = { baseUrl: 'https://toggle.x1991labs.com', token: 'tgl_pat_saved', org: 'saved-org', project: 'saved-proj' };
+    const stored = { baseUrl: 'https://flags.x1991.app', token: 'tgl_pat_saved', org: 'saved-org', project: 'saved-proj' };
     expect(resolveSettings({}, {}, stored)).toEqual({
-      baseUrl: 'https://toggle.x1991labs.com',
+      baseUrl: 'https://flags.x1991.app',
       token: 'tgl_pat_saved',
       tokenSource: 'config',
       org: 'saved-org',

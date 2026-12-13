@@ -71,7 +71,7 @@ export interface ToggleLogger {
 export interface ToggleClientOptions {
   /** SDK key (`tgl_srv_...` or `tgl_cli_...`). Optional when running strictly from `bootstrap`. */
   sdkKey?: string;
-  /** Base URL of the Toggle service (defaults to https://toggle.x1991labs.com). */
+  /** Base URL of the Toggle service (defaults to https://flags.x1991.app). */
   baseUrl?: string;
   /** Optional initial ruleset (for SSR hydration or zero-network offline fallback). */
   bootstrap?: RulesetV1 | null;
@@ -243,7 +243,7 @@ export type ToggleClient<F extends FlagShape<F> = RegisteredFlags> = ToggleClien
 /** Any client, typed or not, seen through its untyped runtime API. */
 export type AnyToggleClient = ToggleClientCore & UntypedFlagEvaluators;
 
-const DEFAULT_BASE_URL = 'https://toggle.x1991labs.com';
+const DEFAULT_BASE_URL = 'https://flags.x1991.app';
 const RULESET_SCHEMA = 'toggle.ruleset/v1';
 
 /** Server limit for one telemetry batch. */

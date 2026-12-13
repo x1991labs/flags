@@ -219,7 +219,7 @@ describe('toggle MCP server', () => {
     const missing = await empty.call('verify_sdk_key', {});
     expect(missing.isError).toBe(true);
     expect(missing.data.error.message).toMatch(
-      /^No SDK key found in the environment, \.env\.local or \.env\. Looked for TOGGLE_SDK_KEY, NEXT_PUBLIC_TOGGLE_CLIENT_KEY or VITE_TOGGLE_CLIENT_KEY\..* See https:\/\/toggle\.x1991labs\.com\/docs\/cli$/,
+      /^No SDK key found in the environment, \.env\.local or \.env\. Looked for TOGGLE_SDK_KEY, NEXT_PUBLIC_TOGGLE_CLIENT_KEY or VITE_TOGGLE_CLIENT_KEY\..* See https:\/\/flags\.x1991\.app\/docs\/cli$/,
     );
   });
 

@@ -10,7 +10,7 @@ export default function DocsIndexPage() {
   const first = pages[0];
   return (
     <div>
-      <h1 className="text-[28px] leading-[1.2] font-semibold tracking-[-0.02em] text-fg">Toggle documentation</h1>
+      <h1 className="text-[28px] leading-[1.2] font-semibold tracking-[-0.02em] text-fg">x1991 Flags documentation</h1>
       <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-fg-2">
         {first ? (
           <>

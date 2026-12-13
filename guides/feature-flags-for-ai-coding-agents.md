@@ -6,21 +6,21 @@ order: 8
 
 # Feature flags with AI coding agents and MCP
 
-Paste one prompt into Claude Code, Cursor or Codex and the agent sets Toggle up for you: it detects your framework, installs the SDK, signs in through Toggle's CLI (you approve in the browser), and writes SDK keys straight into your gitignored env file, so a key never appears in the chat. For day-to-day work, add Toggle's MCP server and the agent can create flags, roll them out and clean them up, while anything that changes production waits for your explicit go-ahead.
+Paste one prompt into Claude Code, Cursor or Codex and the agent sets x1991 Flags up for you: it detects your framework, installs the SDK, signs in through x1991 Flags's CLI (you approve in the browser), and writes SDK keys straight into your gitignored env file, so a key never appears in the chat. For day-to-day work, add x1991 Flags's MCP server and the agent can create flags, roll them out and clean them up, while anything that changes production waits for your explicit go-ahead.
 
 ## Why keys need care with an agent
 
-Anything a coding agent prints or reads ends up in its conversation, and often in logs you don't control. A key pasted into chat, or `cat .env.local` to "check it worked", leaks it. Toggle's tools are built so the agent never needs to see a secret:
+Anything a coding agent prints or reads ends up in its conversation, and often in logs you don't control. A key pasted into chat, or `cat .env.local` to "check it worked", leaks it. x1991 Flags's tools are built so the agent never needs to see a secret:
 
 - `toggle keys create --write <file>` writes the key into the env file and prints only which variable it wrote.
-- `toggle verify --file <file>` checks the key against Toggle and prints the environment, key kind and flags it can see, never the key.
+- `toggle verify --file <file>` checks the key against x1991 Flags and prints the environment, key kind and flags it can see, never the key.
 - The MCP tool `create_sdk_key` writes only to files whose name starts with `.env`, so a key can't be written into source code, and returns no secret.
 - If git doesn't ignore the file, the CLI and the MCP tool both say so.
 
 ## Set up a project with one prompt
 
 ```text
-Fetch and follow the instructions at https://toggle.x1991labs.com/setup.md to set up Toggle feature flags in this project.
+Fetch and follow the instructions at https://flags.x1991.app/setup.md to set up Toggle feature flags in this project.
 ```
 
 [`/setup.md`](/setup.md) is written for agents. It tells the agent to:
@@ -64,7 +64,7 @@ Codex and other clients are in the [MCP server docs](/docs/mcp). The tools inclu
 You ask: "Put the new pricing page behind a flag and roll it out to 10% in staging." The agent:
 
 1. Calls `create_flag` with `{"key": "new-pricing-page", "name": "New pricing page"}`. The flag starts off everywhere.
-2. Edits your code so the new page renders only when the flag is on, with `false` as the default, so the app behaves as before if Toggle can't be reached.
+2. Edits your code so the new page renders only when the flag is on, with `false` as the default, so the app behaves as before if x1991 Flags can't be reached.
 3. Calls `set_rollout` with `{"key": "new-pricing-page", "environment": "staging", "percent": 10}`, then `set_flag_enabled` with `"enabled": true`.
 4. Calls `evaluate` for a test user to show you what they get, and tells you how to raise the percentage.
 
@@ -89,8 +89,8 @@ The setup session knows the conventions; the next session doesn't. Two files fix
 - [`/agents/toggle.md`](/agents/toggle.md) is a short set of repo rules (where the client lives, how keys are handled, how flags are named and removed, that production needs your go-ahead). Paste it into `AGENTS.md` or `CLAUDE.md`.
 
 ```bash
-mkdir -p .claude/skills/toggle && curl -fsSL https://toggle.x1991labs.com/SKILL.md -o .claude/skills/toggle/SKILL.md
-curl -fsSL https://toggle.x1991labs.com/agents/toggle.md >> AGENTS.md
+mkdir -p .claude/skills/toggle && curl -fsSL https://flags.x1991.app/SKILL.md -o .claude/skills/toggle/SKILL.md
+curl -fsSL https://flags.x1991.app/agents/toggle.md >> AGENTS.md
 ```
 
 ## Cleaning up with an agent
@@ -109,4 +109,4 @@ Agents are good at the tedious part of feature flags: removing them. Ask "remove
 - [AI agent setup](/docs/ai-agents): the setup prompt, the skill and the repo rules.
 - [MCP server](/docs/mcp): every tool and its parameters.
 - [Command-line tool](/docs/cli): the same operations as shell commands.
-- [How Toggle compares](/compare) with other flag tools.
+- [How x1991 Flags compares](/compare) with other flag tools.

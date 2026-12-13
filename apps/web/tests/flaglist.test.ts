@@ -307,16 +307,13 @@ describe('bulk flag actions', () => {
     expect((await list('?archived=true')).body.flags.map((f) => f.key)).toEqual(['charlie']);
   });
 
-  it('restores only as many flags as the plan has room for', async () => {
+  it('restores every flag even past the former free allowance', async () => {
     await exec(`UPDATE x1991.subscriptions SET plan = 'free' WHERE org_id = 'org_dev_acme' AND product = 'toggle'`);
-    // 5 active now (4 + the starter flag); Free allows 10.
     for (const key of ['e1', 'e2', 'e3', 'e4', 'e5']) await create(key);
     await runBulk({ action: 'archive', keys: ['alpha', 'bravo', 'charlie'] });
     for (const key of ['f1', 'f2']) await create(key);
-    // 9 active, room for one.
     const res = await runBulk({ action: 'restore', keys: ['charlie', 'alpha', 'bravo'] });
-    expect(res.body.results.map((r) => r.status)).toEqual(['updated', 'quota_exceeded', 'quota_exceeded']);
-    expect(res.body.results[1]!.message).toMatch(/Free plan allows up to 10/);
+    expect(res.body.results.map((r) => r.status)).toEqual(['updated', 'updated', 'updated']);
   });
 });
 

@@ -1,8 +1,8 @@
-# Toggle
+# x1991 Flags
 
-Toggle is an open-source feature flag service for small teams and solo developers. You turn features on and off, roll them out to a percentage of users and kill them when they misbehave, without a redeploy. Your app downloads the flag rules once and checks every flag in memory, so a flag check makes no network call and user data stays in your process. SDKs for JavaScript and TypeScript (Node, Cloudflare Workers, browsers, React, Next.js, OpenFeature) and Python.
+x1991 Flags is an open-source feature flag service for small teams and solo developers. You turn features on and off, roll them out to a percentage of users and kill them when they misbehave, without a redeploy. Your app downloads the flag rules once and checks every flag in memory, so a flag check makes no network call and user data stays in your process. SDKs for JavaScript and TypeScript (Node, Cloudflare Workers, browsers, React, Next.js, OpenFeature) and Python.
 
-Hosted at [toggle.x1991labs.com](https://toggle.x1991labs.com), or [run it yourself](docs/self-hosting.md).
+Hosted at [flags.x1991.app](https://flags.x1991.app), or [run it yourself](docs/self-hosting.md).
 
 ## Quick start
 
@@ -24,14 +24,14 @@ if (toggle.bool('new-onboarding', false, { key: 'user_123' })) {
 }
 ```
 
-Turn it on with `npx -y @x1991/toggle-cli flags on new-onboarding --env development`. The full walkthrough is in the [quickstart](docs/quickstart.md). Using a coding agent? Point it at [toggle.x1991labs.com/setup.md](https://toggle.x1991labs.com/setup.md).
+Turn it on with `npx -y @x1991/toggle-cli flags on new-onboarding --env development`. The full walkthrough is in the [quickstart](docs/quickstart.md). Using a coding agent? Point it at [flags.x1991.app/setup.md](https://flags.x1991.app/setup.md).
 
 ## Learn more
 
-- [Documentation](https://toggle.x1991labs.com/docs): SDKs, CLI, REST API, MCP server, rollouts, approvals, webhooks.
-- [Guides](https://toggle.x1991labs.com/guides): worked examples for Next.js, Cloudflare Workers, React, Python, percentage rollouts, kill switches and removing old flags.
-- [Comparisons](https://toggle.x1991labs.com/compare): how Toggle differs from other flag services, and when another one fits better.
-- [Interactive sandbox](https://toggle.x1991labs.com/demo): try targeting and rollouts in the browser, no account needed.
+- [Documentation](https://flags.x1991.app/docs): SDKs, CLI, REST API, MCP server, rollouts, approvals, webhooks.
+- [Guides](https://flags.x1991.app/guides): worked examples for Next.js, Cloudflare Workers, React, Python, percentage rollouts, kill switches and removing old flags.
+- [Comparisons](https://flags.x1991.app/compare): how x1991 Flags differs from other flag services, and when another one fits better.
+- [Interactive sandbox](https://flags.x1991.app/demo): try targeting and rollouts in the browser, no account needed.
 
 ## What's in this repository
 

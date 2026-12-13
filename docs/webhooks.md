@@ -17,14 +17,14 @@ Each integration can send every change, or only flag changes, segment changes, o
 
 1. In Slack, create an app for your workspace, turn on **Incoming Webhooks** and add a webhook to the channel you want (Slack's guide: _Sending messages using incoming webhooks_).
 2. Copy the URL. It looks like `https://hooks.slack.com/services/T000/B000/XXXX`.
-3. In Toggle, open **Integrations → Add Slack channel**, paste the URL and choose which changes to post.
+3. In x1991 Flags, open **Integrations → Add Slack channel**, paste the URL and choose which changes to post.
 4. Use **Send test message** to check it arrives.
 
-Toggle stores the Slack URL encrypted and only shows its last characters afterwards.
+x1991 Flags stores the Slack URL encrypted and only shows its last characters afterwards.
 
 ## Webhooks
 
-Toggle sends `POST` requests with `Content-Type: application/json` and these headers:
+x1991 Flags sends `POST` requests with `Content-Type: application/json` and these headers:
 
 | Header | Value |
 | --- | --- |
@@ -57,9 +57,9 @@ Event types follow the audit log: `flag.created`, `flag.updated`, `flag.enabled`
 
 ### Verifying the signature
 
-When you add a webhook, Toggle shows its signing secret (`whsec_…`) once. Store it like a password. If it leaks, use **Roll secret** to replace it.
+When you add a webhook, x1991 Flags shows its signing secret (`whsec_…`) once. Store it like a password. If it leaks, use **Roll secret** to replace it.
 
-To check a request came from Toggle:
+To check a request came from x1991 Flags:
 
 1. Read the raw request body as text, before any JSON parsing.
 2. Split `X-Toggle-Signature` on `,` into `t` and `v1`.

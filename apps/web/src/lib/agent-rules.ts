@@ -1,9 +1,9 @@
 import { SITE } from './site';
 
 /** Repo rules users paste into AGENTS.md / CLAUDE.md so every agent session follows Toggle conventions. */
-export const AGENT_RULES_MARKDOWN = `# Feature flags (Toggle)
+export const AGENT_RULES_MARKDOWN = `# Feature flags (x1991 Flags)
 
-This project uses Toggle feature flags through \`@x1991/toggle-sdk\`. Full playbooks: ${SITE.url}/SKILL.md.
+This project uses x1991 Flags through \`@x1991/toggle-sdk\`. Full playbooks: ${SITE.url}/SKILL.md.
 
 - **Where things are.** Server code imports the client from \`src/lib/toggle.ts\`; React components use \`useFlag\` from \`@x1991/toggle-sdk/react\`. <!-- Edit these paths to match this repo. -->
 - **Keys.** \`TOGGLE_SDK_KEY\` (server, \`tgl_srv_\`) and \`NEXT_PUBLIC_TOGGLE_CLIENT_KEY\` / \`VITE_TOGGLE_CLIENT_KEY\` (browser, \`tgl_cli_\`) live in gitignored env files. Never print, paste, log or commit a key, and never ask for one in chat. A \`tgl_srv_\` key never goes in browser code.
@@ -18,7 +18,7 @@ This project uses Toggle feature flags through \`@x1991/toggle-sdk\`. Full playb
 
 /** The same rules as a Cursor project rule (.cursor/rules/toggle.mdc). */
 export const CURSOR_RULES_MDC = `---
-description: Toggle feature flag conventions (adding, rolling out, testing and removing flags)
+description: x1991 Flags feature flag conventions (adding, rolling out, testing and removing flags)
 alwaysApply: true
 ---
 

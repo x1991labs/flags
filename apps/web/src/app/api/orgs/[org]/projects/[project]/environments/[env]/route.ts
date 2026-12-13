@@ -6,7 +6,7 @@ import { parse, readJson, readOptionalJson, route } from '@/server/http.ts';
 const updateSchema = z.object({
   name: z.string().trim().min(1).max(80).optional(),
   isProtected: z.boolean().optional(),
-  /** "Changes need a review" (Team plan to turn on). */
+  /** "Changes need a review". */
   requiresReview: z.boolean().optional(),
 });
 

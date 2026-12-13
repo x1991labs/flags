@@ -139,7 +139,7 @@ function pickString(source: unknown, field: string): string | undefined {
 }
 
 export function appBaseUrl(): string {
-  return config.appUrl ?? (config.isStrictProduction ? 'https://toggle.x1991labs.com' : 'http://localhost:3000');
+  return config.appUrl ?? (config.isStrictProduction ? 'https://flags.x1991.app' : 'http://localhost:3000');
 }
 
 async function buildEvent(record: AuditRecordForNotify): Promise<EventContext> {
@@ -299,7 +299,7 @@ export function formatSlackMessage(
       text = `${who} revoked an SDK key${env}`;
       break;
     case 'integration.test':
-      text = `Test message from Toggle. Changes in *${slackEscape(event.org.name || 'your workspace')}* will be posted here.`;
+      text = `Test message from x1991 Flags. Changes in *${slackEscape(event.org.name || 'your workspace')}* will be posted here.`;
       break;
     default:
       text = `${who}: ${slackEscape(event.summary)}`;
@@ -814,7 +814,7 @@ export async function sendTestEvent(auth: AuthContext, access: OrgAccess, id: st
       org: { id: access.org.id, slug: access.org.slug, name: access.org.name },
       project: null,
       actor: { email: auth.user.email },
-      summary: 'Test event sent from the Toggle dashboard',
+      summary: 'Test event sent from the x1991 Flags dashboard',
       resource: { type: 'integration', id: row.id },
     },
   };

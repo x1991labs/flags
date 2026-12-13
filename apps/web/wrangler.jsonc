@@ -177,16 +177,11 @@
         "TOGGLE_AUTH": "clerk",
         "RULESET_STORE": "kv",
         "EMAIL_PROVIDER": "resend",
-        "TOGGLE_EMAIL_FROM": "Toggle <notifications@mail.x1991labs.com>",
-        "BILLING_PROVIDER": "stripe",
-        "TOGGLE_ALLOW_LIVE_BILLING": "1",
-        "STRIPE_PRICE_PRO": "price_1UjReFQp9HllFZ9NfAz9R4tJ",
-        "STRIPE_PRICE_TEAM": "price_1UjReFQp9HllFZ9Nh85BNKin",
-        // Metered Team evaluations on meter mtr_61Vt6WwVRJkiNBD9241Qp9HllFZ9NXIW (event toggle_evaluations):
-        // first 5,000,000 a period free, then $0.000002 each ($2 per million). See docs/billing.md.
-        "STRIPE_PRICE_TEAM_EVALUATIONS": "price_1UjiZgQp9HllFZ9Nh2M3q1T7",
-        "TOGGLE_APP_URL": "https://toggle.x1991labs.com",
-        "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_live_Y2xlcmsudG9nZ2xlLngxOTkxbGFicy5jb20k",
+        "TOGGLE_EMAIL_FROM": "x1991 Flags <notifications@mail.x1991labs.com>",
+        "BILLING_PROVIDER": "none",
+        "TOGGLE_ALLOW_LIVE_BILLING": "0",
+        "TOGGLE_APP_URL": "https://flags.x1991.app",
+        "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_live_Y2xlcmsuZmxhZ3MueDE5OTEuYXBwJA",
         "TOGGLE_PUBLIC_REGISTRATION": "1",
         "TOGGLE_SDK_DELIVERY": "1",
         "POSTHOG_HOST": "https://us.i.posthog.com",
@@ -243,6 +238,14 @@
       "routes": [
         {
           "pattern": "toggle.x1991labs.com",
+          "custom_domain": true
+        },
+        {
+          "pattern": "flags.x1991.app",
+          "custom_domain": true
+        },
+        {
+          "pattern": "toggle.x1991.app",
           "custom_domain": true
         }
       ]

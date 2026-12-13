@@ -53,7 +53,7 @@ export function LocalSignIn() {
         <BrandMark />
       </Link>
       <Card className="p-6">
-        <h1 className="text-lg font-semibold tracking-tight text-fg">Sign in to Toggle</h1>
+        <h1 className="text-lg font-semibold tracking-tight text-fg">Sign in to x1991 Flags</h1>
         <p className="mt-1 text-sm text-fg-2">
           Choose a local development identity to enter the self-serve workspace.
         </p>

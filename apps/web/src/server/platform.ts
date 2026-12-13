@@ -259,7 +259,7 @@ export async function ensureStarterWorkspace(orgId: string, actorUserId: string)
     ];
     await q.exec(
       `INSERT INTO toggle.flags (id, org_id, project_id, key, name, description, value_type, variations, client_side_available, tags, temporary, created_by, created_at, updated_at)
-       VALUES ($1, $2, $3, 'new-onboarding', 'New onboarding flow', 'Starter boolean flag to verify your Toggle SDK connection.', 'boolean', $4::jsonb, true, $5::jsonb, true, $6, $7, $7)`,
+       VALUES ($1, $2, $3, 'new-onboarding', 'New onboarding flow', 'Starter boolean flag to verify your x1991 Flags SDK connection.', 'boolean', $4::jsonb, true, $5::jsonb, true, $6, $7, $7)`,
       [flagId, orgId, projectId, jsonb(variations), jsonb(['starter']), actorUserId, now],
     );
 

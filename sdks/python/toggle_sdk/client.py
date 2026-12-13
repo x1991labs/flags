@@ -28,7 +28,7 @@ __all__ = ["DEFAULT_BASE_URL", "ReadyResult", "Toggle", "ToggleError"]
 
 logger = logging.getLogger("toggle_sdk")
 
-DEFAULT_BASE_URL = "https://toggle.x1991labs.com"
+DEFAULT_BASE_URL = "https://flags.x1991.app"
 SDK_KEY_ENV = "TOGGLE_SDK_KEY"
 
 TELEMETRY_MAX_BATCH = 500

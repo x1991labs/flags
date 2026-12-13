@@ -1,6 +1,6 @@
 # @x1991/toggle-cli
 
-The `toggle` command for [Toggle](https://toggle.x1991labs.com) feature flags. Sign in, create and roll out flags, schedule changes and gradual rollouts, find where a flag is used in your code, write SDK keys straight into your env file without printing them, and generate TypeScript types for your flags. Every command takes `--json`, so coding agents can drive it too.
+The `toggle` command for [Toggle](https://flags.x1991.app) feature flags. Sign in, create and roll out flags, schedule changes and gradual rollouts, find where a flag is used in your code, write SDK keys straight into your env file without printing them, and generate TypeScript types for your flags. Every command takes `--json`, so coding agents can drive it too.
 
 Requires Node.js 20 or later.
 
@@ -30,6 +30,6 @@ Turning a flag on, rolling it out, scheduling either, or copying targeting into 
 
 `verify` reads `--file`. The old `--env-file` name was removed in 0.2.0.
 
-Full reference: [toggle.x1991labs.com/docs/cli](https://toggle.x1991labs.com/docs/cli)
+Full reference: [flags.x1991.app/docs/cli](https://flags.x1991.app/docs/cli)
 
 MIT licensed.

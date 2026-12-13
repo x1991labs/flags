@@ -191,7 +191,7 @@ export default function FlagDetailPage() {
 
   // Live evaluation debugger
   const [evalKey, setEvalKey] = useState('user_123');
-  const [evalAttrsJson, setEvalAttrsJson] = useState('{\n  "plan": "pro",\n  "email": "ada@x1991labs.com",\n  "appVersion": "2.4.0"\n}');
+  const [evalAttrsJson, setEvalAttrsJson] = useState('{\n  "plan": "pro",\n  "email": "ada@x1991.app",\n  "appVersion": "2.4.0"\n}');
   const [evalResult, setEvalResult] = useState<{
     rulesetVersion: number;
     draft?: boolean;
@@ -985,7 +985,7 @@ export default function FlagDetailPage() {
               <Card className="p-5">
                 <h2 className="text-sm font-medium text-fg">Use it in code</h2>
                 <p className="mt-0.5 text-xs text-fg-2">
-                  The second argument is what your code gets if Toggle can’t answer.
+                  The second argument is what your code gets if x1991 Flags can’t answer.
                   {snippets.react ? null : ' Browser keys can’t read this flag; turn on client-side availability to use it in React.'}
                 </p>
                 <div className="mt-3 space-y-2">

@@ -4,7 +4,7 @@
  */
 import type { DocPage } from './docs';
 import { guideSteps, type GuidePage } from './guides';
-import { formatCount, offerPrice, planFacts } from './plan-facts';
+import { offerPrice, planFacts } from './plan-facts';
 import { absoluteUrl } from './seo';
 import { SITE } from './site';
 
@@ -35,26 +35,8 @@ export function websiteJsonLd(): JsonLd {
 }
 
 export function softwareApplicationJsonLd(): JsonLd {
-  const { free, pro, team } = planFacts();
+  const { free } = planFacts();
   const pricingUrl = absoluteUrl('/pricing');
-  const monthly = (cents: number, unitText: string) => ({
-    '@type': 'UnitPriceSpecification',
-    price: offerPrice(cents),
-    priceCurrency: 'USD',
-    billingDuration: 'P1M',
-    unitText,
-  });
-
-  const teamSpecs: JsonLd[] = [monthly(team.priceMonthlyCents, 'seat per month')];
-  if (team.overage) {
-    teamSpecs.push({
-      '@type': 'UnitPriceSpecification',
-      price: offerPrice(team.overage.centsPerMillion),
-      priceCurrency: 'USD',
-      unitText: `per million evaluations above ${formatCount(team.overage.includedEvaluations)} a month`,
-    });
-  }
-
   return {
     '@type': 'SoftwareApplication',
     '@id': SOFTWARE_ID,
@@ -66,22 +48,6 @@ export function softwareApplicationJsonLd(): JsonLd {
     publisher: { '@id': ORGANIZATION_ID },
     offers: [
       { '@type': 'Offer', name: free.name, price: offerPrice(free.priceMonthlyCents), priceCurrency: 'USD', url: pricingUrl },
-      {
-        '@type': 'Offer',
-        name: pro.name,
-        price: offerPrice(pro.priceMonthlyCents),
-        priceCurrency: 'USD',
-        url: pricingUrl,
-        priceSpecification: monthly(pro.priceMonthlyCents, 'month'),
-      },
-      {
-        '@type': 'Offer',
-        name: team.name,
-        price: offerPrice(team.priceMonthlyCents),
-        priceCurrency: 'USD',
-        url: pricingUrl,
-        priceSpecification: teamSpecs,
-      },
     ],
   };
 }
@@ -164,7 +130,7 @@ export function pricingJsonLd(): JsonLd {
     softwareApplicationJsonLd(),
     breadcrumbJsonLd([
       { name: SITE.name, path: '/' },
-      { name: 'Pricing', path: '/pricing' },
+      { name: 'Support', path: '/pricing' },
     ]),
   ]);
 }

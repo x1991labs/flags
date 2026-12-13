@@ -48,16 +48,16 @@ const enabled = await OpenFeature.getClient().getBooleanValue('new-checkout', fa
 
 const AGENT_PROMPTS = [
   {
-    label: 'Install Toggle in this repo',
-    prompt: `Fetch and follow the instructions at ${SITE.url}/setup.md to install Toggle feature flags and wire my SDK key.`,
+    label: 'Install x1991 Flags in this repo',
+    prompt: `Fetch and follow the instructions at ${SITE.url}/setup.md to install x1991 Flags and wire my SDK key.`,
   },
   {
     label: 'Wrap checkout in a 25% flag',
-    prompt: `Using Toggle (${SITE.url}/setup.md), wrap our new checkout component in the "new-checkout" flag defaulting to false.`,
+    prompt: `Using x1991 Flags (${SITE.url}/setup.md), wrap our new checkout component in the "new-checkout" flag defaulting to false.`,
   },
   {
     label: 'Verify my SDK key works',
-    prompt: `Follow ${SITE.url}/setup.md and call /api/v1/sdk/verify to confirm my Toggle SDK key and compiled ruleset work.`,
+    prompt: `Follow ${SITE.url}/setup.md and call /api/v1/sdk/verify to confirm my x1991 Flags SDK key and compiled ruleset work.`,
   },
 ] as const;
 
@@ -166,7 +166,7 @@ export function EditorAndSdk() {
             /openapi.json
           </a>
           <Link href="/docs/ai-agents" className="x-link font-sans font-medium text-fg">
-            How agents use Toggle
+            How agents use x1991 Flags
           </Link>
         </div>
       </div>

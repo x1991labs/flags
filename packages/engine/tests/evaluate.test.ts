@@ -71,7 +71,7 @@ function sampleRuleset(): RulesetV1 {
             id: 'rule-semver',
             clauses: [
               { attribute: 'appVersion', operator: 'semver_gte', values: ['2.4.0'] },
-              { attribute: 'email', operator: 'ends_with', values: ['@x1991labs.com'] },
+              { attribute: 'email', operator: 'ends_with', values: ['@x1991.app'] },
             ],
             serve: { kind: 'variation', variation: 'on' },
           },
@@ -172,7 +172,7 @@ describe('evaluateFlag', () => {
       evaluateFlag(
         rs,
         'checkout-v2',
-        { key: 'u1', attributes: { appVersion: '2.4.0-rc.1', email: 'ada@x1991labs.com' } },
+        { key: 'u1', attributes: { appVersion: '2.4.0-rc.1', email: 'ada@x1991.app' } },
         false,
       ).reason,
     ).toBe('FALLTHROUGH'); // 2.4.0-rc.1 < 2.4.0
@@ -181,7 +181,7 @@ describe('evaluateFlag', () => {
       evaluateFlag(
         rs,
         'checkout-v2',
-        { key: 'u1', attributes: { appVersion: '2.10.0', email: 'ada@x1991labs.com' } },
+        { key: 'u1', attributes: { appVersion: '2.10.0', email: 'ada@x1991.app' } },
         false,
       ),
     ).toMatchObject({ value: true, reason: 'RULE_MATCH', ruleId: 'rule-semver' });

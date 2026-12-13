@@ -451,7 +451,7 @@ export default function IntegrationsPage() {
         description={
           form?.kind === 'slack'
             ? 'In Slack, create an app, turn on Incoming Webhooks and add one for the channel. Paste its URL here.'
-            : 'Toggle sends a signed POST request with a JSON body for each change.'
+            : 'x1991 Flags sends a signed POST request with a JSON body for each change.'
         }
         footer={
           <>

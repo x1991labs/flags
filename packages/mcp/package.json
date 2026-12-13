@@ -15,10 +15,10 @@
     "rollout"
   ],
   "license": "MIT",
-  "homepage": "https://toggle.x1991labs.com/docs/mcp",
+  "homepage": "https://flags.x1991.app/docs/mcp",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/x1991labs/toggle.git",
+    "url": "git+https://github.com/x1991labs/flags.git",
     "directory": "packages/mcp"
   },
   "type": "module",

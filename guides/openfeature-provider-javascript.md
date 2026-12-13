@@ -1,12 +1,12 @@
 ---
-title: OpenFeature in Node.js with the Toggle provider
-description: Set up OpenFeature in Node.js with Toggle as the provider: install, how evaluation context maps to targeting, events, and switching providers later.
+title: OpenFeature in Node.js with the x1991 Flags provider
+description: Set up OpenFeature in Node.js with x1991 Flags as the provider: install, how evaluation context maps to targeting, events, and switching providers later.
 order: 7
 ---
 
-# OpenFeature in Node.js with the Toggle provider
+# OpenFeature in Node.js with the x1991 Flags provider
 
-Install `@openfeature/server-sdk` and `@x1991/toggle-sdk`, create a Toggle client, register `new ToggleOpenFeatureProvider(client)` with `OpenFeature.setProviderAndWait`, and check flags with `OpenFeature.getClient().getBooleanValue(...)`. `targetingKey` becomes the user key Toggle buckets on, and every other context field becomes an attribute your rules can match. Evaluation still runs in your process, and your flag checks depend only on the OpenFeature API, so moving to another provider later changes the setup code, not the checks.
+Install `@openfeature/server-sdk` and `@x1991/toggle-sdk`, create a x1991 Flags client, register `new ToggleOpenFeatureProvider(client)` with `OpenFeature.setProviderAndWait`, and check flags with `OpenFeature.getClient().getBooleanValue(...)`. `targetingKey` becomes the user key x1991 Flags buckets on, and every other context field becomes an attribute your rules can match. Evaluation still runs in your process, and your flag checks depend only on the OpenFeature API, so moving to another provider later changes the setup code, not the checks.
 
 This guide is about getting it running and the decisions around it. The [OpenFeature provider reference](/docs/openfeature) has the full mapping of reasons and error codes.
 
@@ -17,7 +17,7 @@ npm install @openfeature/server-sdk @x1991/toggle-sdk
 npx -y @x1991/toggle-cli keys create --env development --kind server --write .env.local
 ```
 
-The provider is for server code (Node.js, Bun, Deno). It declares `runsOn: 'server'`. In a browser, use [Toggle's React hooks](/guides/feature-flags-react) or the client directly.
+The provider is for server code (Node.js, Bun, Deno). It declares `runsOn: 'server'`. In a browser, use [x1991 Flags's React hooks](/guides/feature-flags-react) or the client directly.
 
 ## Register the provider at startup
 
@@ -72,7 +72,7 @@ const detail = await flags.getBooleanDetails('new-checkout', false, { targetingK
 
 ## How the evaluation context maps
 
-| OpenFeature context | Toggle context |
+| OpenFeature context | x1991 Flags context |
 | --- | --- |
 | `targetingKey` | `key`: what rollouts bucket on and targets match |
 | `kind` | `kind` (default `user`), for targets like `organization:acme` |
@@ -100,7 +100,7 @@ OpenFeature.addHandler(ProviderEvents.ConfigurationChanged, (details) => {
 });
 ```
 
-On shutdown, close OpenFeature. That closes the Toggle client, which sends the last usage counts:
+On shutdown, close OpenFeature. That closes the x1991 Flags client, which sends the last usage counts:
 
 ```ts
 process.on('SIGTERM', async () => {
@@ -113,9 +113,9 @@ process.on('SIGTERM', async () => {
 
 What OpenFeature keeps stable is your code: flag keys, defaults and the context you pass. What doesn't move by itself is the flag configuration: rules, targets and percentages live in each tool, and you recreate them in the new one.
 
-**Moving to Toggle from another provider:**
+**Moving to x1991 Flags from another provider:**
 
-1. Create the flags in Toggle with the same keys: `toggle flags create new-checkout --name "New checkout"`.
+1. Create the flags in x1991 Flags with the same keys: `toggle flags create new-checkout --name "New checkout"`.
 2. Recreate the targeting and percentages for each environment.
 3. Replace the `setProviderAndWait` call. The flag checks stay as they are.
 
@@ -126,21 +126,21 @@ await OpenFeature.setProviderAndWait('checkout', new ToggleOpenFeatureProvider(t
 const checkoutFlags = OpenFeature.getClient('checkout');
 ```
 
-Code using `OpenFeature.getClient('checkout')` then reads from Toggle, while the rest keeps the old provider.
+Code using `OpenFeature.getClient('checkout')` then reads from x1991 Flags, while the rest keeps the old provider.
 
-**Moving away from Toggle** is the same in reverse. Two things to check: reasons in `detail.reason` may differ between providers, and a percentage rollout in another tool uses its own hashing, so the users in your 10% will be different people. Finish rollouts at 0% or 100% before you move them.
+**Moving away from x1991 Flags** is the same in reverse. Two things to check: reasons in `detail.reason` may differ between providers, and a percentage rollout in another tool uses its own hashing, so the users in your 10% will be different people. Finish rollouts at 0% or 100% before you move them.
 
 ## Tests
 
-The provider accepts Toggle's test client, so OpenFeature code can be tested with fixed values and no network. See [testing](/docs/openfeature#testing) in the provider reference.
+The provider accepts x1991 Flags's test client, so OpenFeature code can be tested with fixed values and no network. See [testing](/docs/openfeature#testing) in the provider reference.
 
-## When Toggle is the wrong tool
+## When x1991 Flags is the wrong tool
 
-Toggle's OpenFeature provider is for JavaScript and TypeScript on the server. If your services are written in Go, Java, .NET or Ruby and you want OpenFeature in all of them, you need a tool with providers for those languages; the [comparisons](/compare) list which ones do.
+x1991 Flags's OpenFeature provider is for JavaScript and TypeScript on the server. If your services are written in Go, Java, .NET or Ruby and you want OpenFeature in all of them, you need a tool with providers for those languages; the [comparisons](/compare) list which ones do.
 
 ## Related
 
 - [OpenFeature provider reference](/docs/openfeature): reasons, error codes and events.
 - [JavaScript SDK](/docs/sdk-javascript): options for the client you pass to the provider.
 - [Percentage rollouts](/guides/percentage-rollout): why `targetingKey` matters.
-- [Toggle compared with Unleash](/compare/unleash), which also has OpenFeature providers.
+- [x1991 Flags compared with Unleash](/compare/unleash), which also has OpenFeature providers.

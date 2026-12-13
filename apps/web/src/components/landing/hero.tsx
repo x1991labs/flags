@@ -8,7 +8,7 @@ import { DEFAULT_DEMO_STATE, HeroLiveApp, type DemoState } from '@/components/la
 import { SITE } from '@/lib/site';
 
 const INSTALL = 'npm i @x1991/toggle-sdk';
-const AGENT_PROMPT = `Fetch and follow the instructions at ${SITE.url}/setup.md to set up Toggle feature flags in this project.`;
+const AGENT_PROMPT = `Fetch and follow the instructions at ${SITE.url}/setup.md to set up x1991 Flags in this project.`;
 
 function useCopy() {
   const toast = useToast();
@@ -245,7 +245,7 @@ export function Hero() {
         className="group inline-flex max-w-full items-center gap-2.5 rounded-full border border-line bg-raised py-1 pr-3 pl-1 text-sm text-fg-2 shadow-[var(--x-shadow-sheet)] transition-colors hover:border-line-strong hover:text-fg"
       >
         <span className="shrink-0 rounded-full bg-fg px-2 py-0.5 text-xs font-medium whitespace-nowrap text-bg">Coding agent?</span>
-        <span className="truncate">Copy one prompt and your agent sets up Toggle</span>
+        <span className="truncate">Copy one prompt and your agent sets up x1991 Flags</span>
         {copied === 'prompt' ? (
           <Check className="h-3.5 w-3.5 shrink-0 text-ok" aria-hidden="true" />
         ) : (
@@ -271,7 +271,7 @@ export function Hero() {
 
       <div className="mx-auto mt-12 flex max-w-2xl flex-col items-center gap-7">
         <p className="max-w-[56ch] text-lg leading-[1.55] text-pretty text-fg-2">
-          Toggle is feature flags for changes you’re not sure about yet. Merge with the flag off, try it on your team,
+          Use x1991 Flags to roll out changes gradually. Merge with the flag off, try it on your team,
           then drag it up. If something breaks, drag it back to zero and finish your coffee.
         </p>
         <div>
@@ -297,7 +297,7 @@ export function Hero() {
             </button>
           </div>
           <p className="mt-3 text-sm text-fg-3">
-            Free for one project and up to 10 flags. Open source,{' '}
+            Free for everyone. Open source,{' '}
             <a href={SITE.github} target="_blank" rel="noreferrer" className="x-link text-fg-2">
               code on GitHub
             </a>

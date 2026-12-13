@@ -6,7 +6,7 @@ order: 9.5
 
 # MCP server for agents
 
-`@x1991/toggle-mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server that gives a coding agent tools to manage Toggle flags: list and inspect flags, create them, turn them on, roll them out (now, on a schedule, or step by step), target users, copy targeting between environments, change many at once, find stale flags, find where a flag is used in code, and archive them. It runs locally over stdio and talks to Toggle with your API token.
+`@x1991/toggle-mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server that gives a coding agent tools to manage x1991 Flags flags: list and inspect flags, create them, turn them on, roll them out (now, on a schedule, or step by step), target users, copy targeting between environments, change many at once, find stale flags, find where a flag is used in code, and archive them. It runs locally over stdio and talks to x1991 Flags with your API token.
 
 SDK secrets never pass through the agent: `create_sdk_key` writes the key into an env file and returns only where it wrote it, and `verify_sdk_key` reads the key from the file and returns only what the key can see.
 
@@ -27,7 +27,7 @@ Or give it a token through the environment instead:
 | `TOGGLE_TOKEN` | A [personal or service API token](/docs/api-tokens). Overrides the saved login. |
 | `TOGGLE_PROJECT` | Default project slug. Otherwise: the CLI's `toggle use` default, then the only project. |
 | `TOGGLE_ORG` | Workspace slug. Defaults to the token's workspace. |
-| `TOGGLE_BASE_URL` | Server, default `https://toggle.x1991labs.com`. |
+| `TOGGLE_BASE_URL` | Server, default `https://flags.x1991.app`. |
 
 Use a personal token when the agent works on your behalf, so it can never do more than you can. For an agent that should only look, use a service token with the viewer role.
 

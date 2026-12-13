@@ -40,7 +40,7 @@ from toggle_sdk.testing import TestClient
 toggle = TestClient(flags={"new-checkout": True})
 ```
 
-Full documentation: https://toggle.x1991labs.com/docs/sdk-python
+Full documentation: https://flags.x1991.app/docs/sdk-python
 
 ## Development
 

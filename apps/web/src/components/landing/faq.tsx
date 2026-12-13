@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 const QUESTIONS: { q: string; a: ReactNode }[] = [
   {
-    q: 'What happens to my app if Toggle goes down?',
+    q: 'What happens to my app if x1991 Flags goes down?',
     a: 'Nothing you’d notice. Flags are checked in your process against the last rules the SDK downloaded, and it keeps using them until it can reach us again. Give it a storage adapter and those rules survive restarts too. If it has never downloaded anything, every check returns the default you wrote in code.',
   },
   {

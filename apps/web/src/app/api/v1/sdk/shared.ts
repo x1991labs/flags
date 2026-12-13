@@ -19,7 +19,7 @@ export async function authenticateSdkRequest(req: Request): Promise<ResolvedSdkK
   const rawKey = bearer(req) ?? req.headers.get('x-toggle-key');
   if (!rawKey) {
     throw unauthorized(
-      'Missing SDK key: send Authorization: Bearer <key> or X-Toggle-Key. See https://toggle.x1991labs.com/setup.md',
+      'Missing SDK key: send Authorization: Bearer <key> or X-Toggle-Key. See https://flags.x1991.app/setup.md',
     );
   }
 
@@ -35,7 +35,7 @@ export async function authenticateSdkRequest(req: Request): Promise<ResolvedSdkK
   const resolved = await resolveSdkKey(rawKey);
   if (!resolved) {
     throw unauthorized(
-      'SDK key not recognised: it is mistyped, revoked, or belongs to another Toggle server. Check the variable in your env file, or create a key with: npx -y @x1991/toggle-cli keys create --write .env.local. Docs: https://toggle.x1991labs.com/docs/sdk-javascript#errors',
+      'SDK key not recognised: it is mistyped, revoked, or belongs to another x1991 Flags server. Check the variable in your env file, or create a key with: npx -y @x1991/toggle-cli keys create --write .env.local. Docs: https://flags.x1991.app/docs/sdk-javascript#errors',
     );
   }
   // Scheduled changes have no process of their own on Workers: SDK polling publishes due ones,

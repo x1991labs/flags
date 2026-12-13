@@ -18,7 +18,7 @@ export const DEMO_RULESET: RulesetV1 = {
       rules: [
         {
           id: 'seg-staff',
-          clauses: [{ attribute: 'email', operator: 'ends_with', values: ['@x1991labs.com'] }],
+          clauses: [{ attribute: 'email', operator: 'ends_with', values: ['@x1991.app'] }],
         },
       ],
       version: 3,

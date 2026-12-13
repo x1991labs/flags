@@ -125,7 +125,7 @@ export function ApiTokensSection({ org, role, userId }: { org: string; role: Rol
         <div className="min-w-0 max-w-xl">
           <h2 className="text-base font-medium text-fg">API tokens</h2>
           <p className="text-xs text-fg-2">
-            Let scripts, CI, the Toggle CLI and AI agents use the management API without a browser.{' '}
+            Let scripts, CI, the x1991 Flags CLI and AI agents use the management API without a browser.{' '}
             <Link href="/docs/api-tokens" className="underline underline-offset-2 hover:text-fg">
               How tokens work
             </Link>
@@ -290,7 +290,7 @@ export function ApiTokensSection({ org, role, userId }: { org: string; role: Rol
         open={revealed !== null}
         onClose={() => setRevealed(null)}
         title={`Copy "${revealed?.name ?? ''}" now`}
-        description="Toggle keeps only a hash of this token, so you won't see it again. Put it in your secret store or CI secrets; anyone who has it can act with its role."
+        description="x1991 Flags keeps only a hash of this token, so you won't see it again. Put it in your secret store or CI secrets; anyone who has it can act with its role."
         footer={
           <>
             <Button variant="secondary" onClick={copy}>

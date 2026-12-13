@@ -7,7 +7,7 @@ import { clerkEnabled } from './clerk-enabled';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Sign in to the Toggle CLI',
+  title: 'Sign in to the x1991 Flags CLI',
   robots: { index: false, follow: false },
 };
 

@@ -1,7 +1,7 @@
 /**
  * Tell search engines that use IndexNow (Bing, Yandex, Seznam, Naver) about every page in the
  * live sitemap. Runs after a production deploy; a failure only logs, it never fails the deploy.
- *   node scripts/indexnow.mjs https://toggle.x1991labs.com
+ *   node scripts/indexnow.mjs https://flags.x1991.app
  *
  * The key is public by design: search engines check it at /<key>.txt on the same host.
  */
@@ -49,7 +49,7 @@ export async function submitIndexNow(site, fetchImpl = fetch) {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const site = process.argv[2];
   if (!site) {
-    console.error('indexnow: pass the site URL, e.g. https://toggle.x1991labs.com');
+    console.error('indexnow: pass the site URL, e.g. https://flags.x1991.app');
     process.exit(2);
   }
   console.log(`indexnow: ${await submitIndexNow(site)}`);
