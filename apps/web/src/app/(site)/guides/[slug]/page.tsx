@@ -63,7 +63,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
       <section className="mt-12 flex max-w-[760px] flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-md text-base leading-relaxed text-fg-2">
-          Try it on the free plan, or change rules and rollouts in the sandbox first. The sandbox needs no account.
+          Try it for free, or change rules and rollouts in the sandbox first. The sandbox needs no account.
         </p>
         <div className="flex shrink-0 gap-2">
           <Link href="/sign-up" className="site-btn site-btn-lg site-btn-primary">

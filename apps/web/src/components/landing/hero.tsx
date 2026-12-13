@@ -64,7 +64,7 @@ function phraseFor(s: DemoState): string {
   if (s.killed) return 'nobody right now.';
   if (!s.on) return 'nobody yet.';
   if (s.audience === 'internal') return 'your team.';
-  if (s.audience === 'pro') return 'Pro accounts.';
+  if (s.audience === 'beta') return 'Beta testers.';
   if (s.pct <= 0) return 'nobody yet.';
   if (s.pct >= 100) return 'everyone.';
   if (s.pct === 50) return 'half your users.';
@@ -75,7 +75,7 @@ function detailFor(s: DemoState): string {
   if (s.killed) return 'The kill switch is on, so everyone gets the old checkout.';
   if (!s.on) return 'Merged and deployed, switched off. Nobody sees it.';
   if (s.audience === 'internal') return 'Only people on your team get the new checkout.';
-  if (s.audience === 'pro') return 'Accounts on the Pro plan get it; everyone else keeps the old one.';
+  if (s.audience === 'beta') return 'Beta testers get the new checkout. Everyone else keeps the old one.';
   if (s.pct >= 100) return 'Everyone gets the new checkout. Time to delete the flag.';
   return `${s.pct} in every 100 people get the new checkout, and nobody flips back when they refresh.`;
 }
@@ -96,7 +96,7 @@ function positionOf(s: DemoState): number {
 function stateAt(f: number, current: DemoState): DemoState {
   const base = { ...current, killed: false };
   if (f < STEP / 2) return { ...base, on: false };
-  if (f < STEP * 1.5) return { ...base, on: true, audience: current.audience === 'pro' ? 'pro' : 'internal' };
+  if (f < STEP * 1.5) return { ...base, on: true, audience: current.audience === 'beta' ? 'beta' : 'internal' };
   const seg = Math.min(PCT_STOPS.length - 2, Math.max(0, Math.floor(f / STEP) - 2));
   const lo = PCT_STOPS[seg]!;
   const hi = PCT_STOPS[seg + 1]!;
@@ -155,7 +155,7 @@ function RolloutTrack({ state, onChange }: { state: DemoState; onChange: (next: 
     onChange(stateForStop(next, state));
   };
 
-  const labels = ['Off', state.audience === 'pro' ? 'Pro' : 'Team', '1%', '10%', '25%', '50%', 'All'];
+  const labels = ['Off', state.audience === 'beta' ? 'Beta' : 'Team', '1%', '10%', '25%', '50%', 'All'];
   const ease = dragging ? 'transition-none' : 'transition-[left,width,background-color] duration-[var(--x-base)] ease-[cubic-bezier(0.3,1.2,0.5,1)]';
 
   return (

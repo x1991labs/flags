@@ -7,7 +7,6 @@ import { internalToken } from '@/server/queue-protocol.ts';
 import { runDueSchedules } from '@/server/schedules.ts';
 import { query } from '@/server/db.ts';
 import { retryDueDeliveries } from '@/server/integrations.ts';
-import { reportUsageToStripe } from '@/server/usage-billing.ts';
 
 export const POST = route(
   async (req) => {
@@ -29,11 +28,8 @@ export const POST = route(
     );
     let webhookRetries = 0;
     for (const { org_id } of orgs) webhookRetries += await retryDueDeliveries(org_id, 20);
-    // Team usage billing: send each closed day's evaluations to Stripe once.
-    const usageReports = await reportUsageToStripe().catch((err: unknown) => {
-      console.error('[toggle] usage reporting failed:', err instanceof Error ? err.message : err);
-      return { error: true };
-    });
+    // Keep the response shape for existing monitors without running a billing job.
+    const usageReports = { skipped: 'not_configured', days: 0, events: 0, failed: 0 };
     return { ok: true, emails, schedules, webhookRetries, usageReports };
   },
   { csrf: false },

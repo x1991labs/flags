@@ -7,7 +7,7 @@ import { rateLimited, serviceUnavailable, unauthorized } from '@/server/errors.t
 import { bearer, clientIp, corsPreflight, parse, readJson, route } from '@/server/http.ts';
 import { runDueSchedulesForSdk } from '@/server/schedules.ts';
 import { resolveSdkKey, type ResolvedSdkKey } from '@/server/sdk-keys.ts';
-import { getMonthlyEvaluationUsage, recordTelemetryBatch } from '@/server/telemetry.ts';
+import { recordTelemetryBatch } from '@/server/telemetry.ts';
 
 export async function authenticateSdkRequest(req: Request): Promise<ResolvedSdkKey> {
   if (!config.sdkDeliveryEnabled) {
@@ -42,14 +42,6 @@ export async function authenticateSdkRequest(req: Request): Promise<ResolvedSdkK
   // throttled per environment and isolate, before the ruleset is read. Never fails the request.
   await runDueSchedulesForSdk(resolved.environmentId);
   return resolved;
-}
-
-export async function buildQuotaHeaders(resolved: ResolvedSdkKey): Promise<Record<string, string>> {
-  const usage = await getMonthlyEvaluationUsage(resolved.orgId, resolved.plan).catch(() => null);
-  if (usage?.softExceeded) {
-    return { 'X-Toggle-Quota-Warning': 'monthly-evaluation-soft-limit-exceeded' };
-  }
-  return {};
 }
 
 export { corsPreflight, evaluateAll, evaluateFlag, getPublishedRuleset, parse, readJson, recordTelemetryBatch, route, z, type JsonValue };

@@ -13,7 +13,7 @@ Every external provider sits behind an adapter with a credential-free local subs
 | Database | Supabase PostgreSQL (via Hyperdrive) | In-process PGlite |
 | Identity | Clerk Organizations | Signed local dev session cookie |
 | Ruleset cache | Cloudflare Workers KV + R2 | In-memory store |
-| Billing | Stripe (test mode unless gated) | Instant local plan switcher |
+| Access | All features free | All features free |
 | Email | Resend | `x1991.email_outbox` table |
 
 ## Running locally
@@ -25,7 +25,7 @@ npm run seed
 npm run dev
 ```
 
-Release gates (`TOGGLE_PUBLIC_REGISTRATION`, `TOGGLE_SDK_DELIVERY`, `TOGGLE_ALLOW_LIVE_BILLING`) all require the exact value `1` to open in production.
+Registration and SDK delivery require `TOGGLE_PUBLIC_REGISTRATION=1` and `TOGGLE_SDK_DELIVERY=1` respectively in production. Billing is disabled. No Stripe keys are needed.
 
 ## Deploying to Cloudflare
 

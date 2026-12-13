@@ -1,7 +1,6 @@
 import {
   authenticateSdkRequest,
   corsPreflight,
-  buildQuotaHeaders,
   evaluateAll,
   evaluateFlag,
   getPublishedRuleset,
@@ -31,7 +30,6 @@ export const POST = route(
     const sdk = await authenticateSdkRequest(req);
     const body = parse(evaluateSchema, await readJson(req));
     const snapshot = await getPublishedRuleset(sdk.environmentId, sdk.kind);
-    const quotaHeaders = await buildQuotaHeaders(sdk);
     const ctx = {
       key: body.context.key,
       kind: body.context.kind,
@@ -53,7 +51,6 @@ export const POST = route(
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
           'Cache-Control': 'no-store',
-          ...quotaHeaders,
         },
       });
     }
@@ -71,7 +68,6 @@ export const POST = route(
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'no-store',
-        ...quotaHeaders,
       },
     });
   },

@@ -7,25 +7,25 @@ import { ArrowLeftRight, CheckCircle2, CreditCard, Lock, ShieldAlert, Zap } from
 import { AnimatePresence, motion } from 'motion/react';
 import { StatusDot, Switch } from '@x1991/ui';
 
-type AudienceRule = 'everyone' | 'pro' | 'internal';
+type AudienceRule = 'everyone' | 'beta' | 'internal';
 
 interface DemoViewer {
   id: string;
   name: string;
-  plan: 'Pro' | 'Free';
+  group: 'Beta' | 'Standard';
   isInternal: boolean;
 }
 
 const VIEWERS: DemoViewer[] = [
-  { id: 'maya_pro', name: 'Maya', plan: 'Pro', isInternal: true },
-  { id: 'liam_free', name: 'Liam', plan: 'Free', isInternal: false },
+  { id: 'maya_pro', name: 'Maya', group: 'Beta', isInternal: true },
+  { id: 'liam_free', name: 'Liam', group: 'Standard', isInternal: false },
 ];
 
 const QUICK_ROLLOUTS = [10, 25, 50, 100] as const;
 
 const SAMPLE_USERS = Array.from({ length: 100 }, (_, i) => ({
   id: `user_${String(i + 1).padStart(3, '0')}`,
-  plan: i % 3 === 0 ? ('Pro' as const) : ('Free' as const),
+  group: i % 3 === 0 ? ('Beta' as const) : ('Standard' as const),
   isInternal: i < 4,
 }));
 
@@ -81,11 +81,11 @@ export function HeroLiveApp({
         reason: viewer.isInternal ? `${viewer.name} is on the QA team.` : `${viewer.name} isn’t on the QA team.`,
       };
     }
-    if (audience === 'pro') {
+    if (audience === 'beta') {
       return {
-        showV2: viewer.plan === 'Pro',
+        showV2: viewer.group === 'Beta',
         bucketPct,
-        reason: viewer.plan === 'Pro' ? `${viewer.name} is on the Pro plan.` : `${viewer.name} is on the free plan.`,
+        reason: viewer.group === 'Beta' ? `${viewer.name} is in the beta.` : `${viewer.name} is outside the beta.`,
       };
     }
     const inPct = rawBucket < rolloutPct * 1000;
@@ -102,7 +102,7 @@ export function HeroLiveApp({
       SAMPLE_USERS.map((u) => {
         if (killSwitch || !flagOn) return false;
         if (audience === 'internal') return u.isInternal;
-        if (audience === 'pro') return u.plan === 'Pro';
+        if (audience === 'beta') return u.group === 'Beta';
         return computeBucket('new-checkout', 'prod-2026', u.id) < rolloutPct * 1000;
       }),
     [audience, flagOn, killSwitch, rolloutPct],
@@ -147,7 +147,7 @@ export function HeroLiveApp({
               {(
                 [
                   { id: 'everyone', label: 'Everyone' },
-                  { id: 'pro', label: 'Pro users' },
+                  { id: 'beta', label: 'Beta users' },
                   { id: 'internal', label: 'Just QA' },
                 ] as const
               ).map((item) => {
@@ -284,7 +284,7 @@ export function HeroLiveApp({
           {/* Viewer switcher bar */}
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-medium" style={{ color: 'var(--x-fg)' }}>
-              Viewing as {viewer.name}, {viewer.plan === 'Pro' ? 'on the Pro plan' : 'on the free plan'}
+              Viewing as {viewer.name}, {viewer.group === 'Beta' ? 'in the beta' : 'outside the beta'}
             </span>
 
             <button
@@ -349,7 +349,7 @@ export function HeroLiveApp({
             <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
               <div className="mb-5 flex items-baseline justify-between border-b pb-4" style={{ borderColor: 'var(--x-line)' }}>
                 <div className="text-md font-medium" style={{ color: 'var(--x-fg)' }}>
-                  Acme Cloud, Pro plan
+                  Acme Cloud, sample order
                 </div>
                 <div className="font-mono text-lg font-medium tabular" style={{ color: 'var(--x-fg)' }}>
                   $49.00

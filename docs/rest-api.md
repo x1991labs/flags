@@ -56,7 +56,7 @@ The machine-readable description of every route, with request and response schem
 
 ### Roles
 
-Each route needs a minimum role: **viewer** reads, **member** creates projects and changes flags, segments and schedules, **admin** changes project settings, environments, SDK keys, members, integrations, billing and service tokens. In a protected environment, changing flags and segments needs admin. A token below the required role gets `403 forbidden`.
+Each route needs a minimum role: **viewer** reads, **member** creates projects and changes flags, segments and schedules, **admin** changes project settings, environments, SDK keys, members, integrations and service tokens. In a protected environment, changing flags and segments needs admin. A token below the required role gets `403 forbidden`.
 
 ### Errors
 

@@ -157,7 +157,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
 
       <section className="flex flex-col gap-4 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xl text-md leading-relaxed text-fg-2">
-          Start on the free plan, or try flag rules and rollouts in the sandbox first. The sandbox needs no account.
+          Start for free, or try flag rules and rollouts in the sandbox first. The sandbox needs no account.
         </p>
         <div className="flex gap-2">
           <Link href="/sign-up" className="site-btn site-btn-primary site-btn-lg">
