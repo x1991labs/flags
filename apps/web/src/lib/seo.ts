@@ -62,7 +62,7 @@ export function listPublicPages(): PublicPage[] {
       path: '/pricing',
       title: 'Support x1991 Flags — Free feature flags',
       description: planFacts().shortPriceSentence,
-      heading: 'Free for everyone',
+      heading: 'They’re feature flags… for free… forever*',
       eyebrow: 'Support',
       kind: 'website',
       sources: ['src/app/(site)/pricing/page.tsx', 'src/components/landing/pricing-section.tsx', 'src/server/entitlements.ts'],

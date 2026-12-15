@@ -37,7 +37,7 @@ export function toggleSide() {
   return {
     facts: f,
     fromPrice: '$0',
-    chargesFor: 'Nothing. Tips are optional.',
+    chargesFor: 'Nothing, for as long as startup grants cover hosting (at least two years). Tips are optional.',
     pricing: [f.priceSentence, 'Unlimited projects, flags, members and evaluations.'],
     localEvaluation: 'Yes. The SDK downloads the rules and checks flags in memory, in servers and in browsers.',
     userData: 'Never sent. SDKs send a count per flag and variation, nothing about your users.',

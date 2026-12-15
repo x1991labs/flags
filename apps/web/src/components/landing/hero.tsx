@@ -297,7 +297,11 @@ export function Hero() {
             </button>
           </div>
           <p className="mt-3 text-sm text-fg-3">
-            Free for everyone. Open source,{' '}
+            Free forever
+            <a href="#pricing" className="x-link text-fg-2" aria-label="Free forever: see the fine print">
+              *
+            </a>
+            . Open source,{' '}
             <a href={SITE.github} target="_blank" rel="noreferrer" className="x-link text-fg-2">
               code on GitHub
             </a>

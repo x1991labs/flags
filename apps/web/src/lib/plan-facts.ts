@@ -41,8 +41,8 @@ export function planFacts(): PlanFacts {
   const plans = getPlanDefinitions();
   return {
     plans, ...plans,
-    priceSentence: 'Every feature is free. Optional tips help cover hosting.',
-    shortPriceSentence: 'Use x1991 Flags for free with unlimited projects, flags, teammates and evaluations. Support hosting with an optional one-time tip.',
+    priceSentence: 'Every feature is free, forever*. *As long as startup grants cover hosting, which should be at least two years.',
+    shortPriceSentence: 'Feature flags, free forever*: unlimited projects, flags, teammates and evaluations. *For as long as startup grants last, at least two years.',
     freePlanLimits: 'unlimited projects, environments, flags, teammates and evaluations',
     auditRetention: 'No plan-based expiry',
   };

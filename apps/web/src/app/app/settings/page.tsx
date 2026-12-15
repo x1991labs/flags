@@ -92,7 +92,7 @@ export default function SettingsPage() {
             <h2 className="text-base font-medium text-fg">Evaluations this month</h2>
             <p className="text-2xl tabular">{usage.evaluations.toLocaleString()}</p>
             <p className="text-sm text-fg-2">
-              Every feature is free. If you’d like to help cover hosting,{' '}
+              Every feature is free, forever* (*as long as startup grants cover hosting, at least two years). To make forever last longer,{' '}
               <a className="underline underline-offset-2" href="https://buy.stripe.com/dRm7sN3IK3NOfJUgTPgIo01" target="_blank" rel="noopener noreferrer">leave a one-time tip</a>.
             </p>
           </Card>
