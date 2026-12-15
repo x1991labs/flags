@@ -72,12 +72,12 @@ function phraseFor(s: DemoState): string {
 }
 
 function detailFor(s: DemoState): string {
-  if (s.killed) return 'The kill switch is on, so everyone gets the old checkout.';
-  if (!s.on) return 'Merged and deployed, switched off. Nobody sees it.';
-  if (s.audience === 'internal') return 'Only people on your team get the new checkout.';
-  if (s.audience === 'beta') return 'Beta testers get the new checkout. Everyone else keeps the old one.';
-  if (s.pct >= 100) return 'Everyone gets the new checkout. Time to delete the flag.';
-  return `${s.pct} in every 100 people get the new checkout, and nobody flips back when they refresh.`;
+  if (s.killed) return 'Kill switch is on, so everyone gets the old checkout. Crisis averted. You’re welcome.';
+  if (!s.on) return 'Merged, deployed, switched off. Nobody sees it. Shocking, we know.';
+  if (s.audience === 'internal') return 'Only your team gets the new checkout. Let them find the bugs first, obviously.';
+  if (s.audience === 'beta') return 'Beta testers get the new checkout. They signed up for this. Everyone else keeps the old one.';
+  if (s.pct >= 100) return 'Everyone gets the new checkout. Now delete the flag. Yes, actually delete it.';
+  return `${s.pct} in every 100 people get the new checkout, and nobody flips back when they refresh. Because that would be weird.`;
 }
 
 function positionOf(s: DemoState): number {
@@ -271,8 +271,8 @@ export function Hero() {
 
       <div className="mx-auto mt-12 flex max-w-2xl flex-col items-center gap-7">
         <p className="max-w-[56ch] text-lg leading-[1.55] text-pretty text-fg-2">
-          Use x1991 Flags to roll out changes gradually. Merge with the flag off, try it on your team,
-          then drag it up. If something breaks, drag it back to zero and finish your coffee.
+          Roll changes out gradually, like a responsible adult. Merge with the flag off, try it on your team,
+          then drag it up. If something breaks, drag it back to zero and finish your coffee. Revolutionary, we know.
         </p>
         <div>
           <div className="flex flex-wrap items-center justify-center gap-3">
@@ -313,7 +313,7 @@ export function Hero() {
       <div className="mt-14 text-left">
         <HeroLiveApp state={demo} onStateChange={setDemo} />
         <p className="mx-auto mt-3 max-w-[70ch] text-center text-sm text-fg-2">
-          The track above and this panel are the same flag, running the SDK’s bucketing code in your browser.
+          The track above and this panel are the same flag, running the SDK’s real bucketing code in your browser. Not a video. Go on, poke it.
         </p>
       </div>
     </section>

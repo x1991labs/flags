@@ -48,7 +48,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
         </h1>
         <p className="mt-4 text-md leading-relaxed text-fg-2">
           Both give you feature flags you can flip without a deploy. They are built for different teams, so here is what
-          each one does, what it costs, and when you would be better off with {them.name}.
+          each one does, what it costs, and when you would be better off with {them.name}. Yes, we really tell you that.
         </p>
       </header>
 
@@ -157,7 +157,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
 
       <section className="flex flex-col gap-4 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xl text-md leading-relaxed text-fg-2">
-          Start for free, or try flag rules and rollouts in the sandbox first. The sandbox needs no account.
+          Start for free (it’s all free), or play with flag rules and rollouts in the sandbox first. The sandbox doesn’t even want an account.
         </p>
         <div className="flex gap-2">
           <Link href="/sign-up" className="site-btn site-btn-primary site-btn-lg">

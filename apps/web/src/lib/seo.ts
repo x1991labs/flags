@@ -53,7 +53,7 @@ export function listPublicPages(): PublicPage[] {
       path: '/',
       title: HOME_TITLE,
       description:
-        'Feature flags for small teams: roll a change out to 1% of users, then everyone, or turn it off without a deploy. Flags evaluate in your app. Free to start.',
+        'Feature flags for small teams: roll a change out to 1% of users, then everyone, or turn it off without a deploy. Free forever*, obviously.',
       heading: 'Feature flags and gradual rollouts for small teams',
       kind: 'website',
       sources: ['src/app/(site)/page.tsx', 'src/components/landing'],

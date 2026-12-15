@@ -15,11 +15,11 @@ export function ClosingCta() {
         </span>
       </div>
       <h2 className="mx-auto mt-8 max-w-[16ch] text-4xl leading-[1.05] font-semibold tracking-[-0.035em] text-fg sm:text-5xl">
-        Try it on one change
+        Try it on one change. Just one.
       </h2>
       <p className="mx-auto mt-4 max-w-[48ch] text-md leading-relaxed text-fg-2">
-        Pick something you’ve been putting off shipping and put it behind a flag. If x1991 Flags doesn’t earn its place,
-        taking it out again is a few lines of code.
+        Pick the thing you’ve been putting off shipping and put it behind a flag. If x1991 Flags doesn’t earn its place,
+        taking it out again is a few lines of code. No hard feelings. Some feelings.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Link href="/sign-up" className="site-btn site-btn-primary site-btn-lg">

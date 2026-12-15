@@ -123,11 +123,11 @@ export function EditorAndSdk() {
       {/* Left 5 cols: Human pitch + AI agent prompt chips */}
       <div className="space-y-5 lg:col-span-5">
         <h2 className="text-3xl font-semibold leading-[1.12] tracking-[-0.025em] text-fg">
-          Adding it to your app. <span className="text-fg-3">Install the SDK and ask for a flag. That’s it.</span>
+          Adding it to your app. <span className="text-fg-3">Install the SDK and ask for a flag. That’s it. That’s the whole thing.</span>
         </h2>
         <p className="max-w-[46ch] text-md leading-relaxed text-fg-2">
-          If you work with a coding agent, pick a task below and paste the prompt. It reads our setup guide and does
-          the wiring, and it won’t ask you to paste keys into the chat.
+          Got a coding agent? Of course you do. Pick a task below and paste the prompt. It reads our setup guide, does
+          the wiring, and won’t ask you to paste keys into the chat.
         </p>
 
         <div className="flex flex-wrap gap-2 pt-1">

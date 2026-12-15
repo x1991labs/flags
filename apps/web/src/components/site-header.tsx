@@ -226,7 +226,7 @@ export function SiteFooter() {
         <div className="max-w-[28ch] space-y-3 sm:col-span-2 md:col-span-3 lg:col-span-1">
           <BrandMark />
           <p className="text-sm leading-relaxed text-fg-2">
-            Feature flags for small teams. Made by{' '}
+            Feature flags for small teams. Free, obviously. Made by{' '}
             <a href="https://x1991.app" target="_blank" rel="noreferrer" className="x-link text-fg">
               x1991
             </a>

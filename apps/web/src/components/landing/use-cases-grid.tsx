@@ -258,40 +258,40 @@ export function UseCasesGrid() {
       <h2 className="max-w-[34ch] text-3xl leading-[1.12] font-semibold tracking-[-0.025em] text-fg">
         What you’ll use it for.{' '}
         <span className="text-fg-3">
-          The unglamorous parts of shipping: going slowly, backing out fast and knowing who changed what.
+          The unglamorous stuff you swore you’d do properly this time.
         </span>
       </h2>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Tile title="Rolling out slowly" visual={<RolloutVisual />} className="md:col-span-2">
-          Start with your own team, then a few percent of users, then everyone. Each user keeps the same bucket, so
-          nobody flips between versions when they refresh.
+          Your own team first, then a few percent of users, then everyone. Wild concept. Each user keeps the same bucket,
+          so nobody flips between versions when they refresh.
         </Tile>
 
         <Tile title="Turning things off" visual={<KillSwitchVisual />}>
-          When the new thing misbehaves, switch it off. No revert, no waiting on CI, no redeploy at the worst possible
-          moment.
+          When the new thing misbehaves (it will), switch it off. No revert, no waiting on CI, no redeploy at the worst
+          possible moment.
         </Tile>
 
         <Tile title="Choosing who sees it" visual={<TargetingVisual />}>
-          Pro accounts first, or anyone on app version 2.4.0 and up. Rules read the attributes you already send.
+          Pro accounts first, or anyone on app version 2.4.0 and up. Rules read the attributes you already send, because why would we make you send more.
         </Tile>
 
         <Tile title="Keeping user data at home" visual={<DataVisual />} className="md:col-span-2">
           The SDK downloads your rules and checks flags in memory, inside your app. Emails and user IDs stay on your
-          servers; we only see how many times each variation was served.
+          servers; we only see how many times each variation was served. We don’t want your users’ data. Genuinely.
         </Tile>
 
         <Tile title="Locking production" visual={<LockedVisual />}>
-          Anyone can try things in development. Only admins can change what real users see.
+          Anyone can mess around in development. Only admins can change what real users see. As it should be.
         </Tile>
 
         <Tile title="More than on and off" visual={<TypedVisual />}>
-          Flags can hand back text, numbers or JSON, so copy and limits can change without a deploy.
+          Flags can hand back text, numbers or JSON, so copy and limits can change without a deploy. Booleans are so last year.
         </Tile>
 
         <Tile title="Knowing who changed what" visual={<HistoryVisual />} className="md:col-span-2 lg:col-span-1">
-          Every change is in the audit log with who made it and when, so the 2 a.m. question has an answer.
+          Every change is in the audit log with who made it and when, so the 2 a.m. “who did this?” has an answer. Spoiler: it was Sam.
         </Tile>
       </div>
     </section>

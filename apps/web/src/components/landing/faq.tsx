@@ -4,21 +4,21 @@ import type { ReactNode } from 'react';
 const QUESTIONS: { q: string; a: ReactNode }[] = [
   {
     q: 'What happens to my app if x1991 Flags goes down?',
-    a: 'Nothing you’d notice. Flags are checked in your process against the last rules the SDK downloaded, and it keeps using them until it can reach us again. Give it a storage adapter and those rules survive restarts too. If it has never downloaded anything, every check returns the default you wrote in code.',
+    a: 'Nothing you’d notice. That’s kind of the point. Flags are checked in your process against the last rules the SDK downloaded, and it keeps using them until it can reach us again. Give it a storage adapter and those rules survive restarts too. If it has never downloaded anything, every check returns the default you wrote in code.',
   },
   {
     q: 'Do you see my users’ data?',
-    a: 'No. User IDs, emails and attributes are evaluated inside your app and never sent to us. Telemetry is a count per flag and variation, and you can turn it off.',
+    a: 'No. What would we even do with it? User IDs, emails and attributes are evaluated inside your app and never sent to us. Telemetry is a count per flag and variation, and you can turn it off.',
   },
   {
     q: 'Does checking a flag slow anything down?',
-    a: 'A check is a function call against rules already in memory. There is no network request per check, so you can call it in a hot path.',
+    a: 'No. A check is a function call against rules already in memory. There is no network request per check, so call it in a hot path. We won’t tell.',
   },
   {
     q: 'Will it work with my stack?',
     a: (
       <>
-        The SDK runs in Node.js 22+, Bun, Deno, Cloudflare Workers and the browser, with React hooks and an
+        Probably, yes. The SDK runs in Node.js 22+, Bun, Deno, Cloudflare Workers and the browser, with React hooks and an
         OpenFeature provider. Anything else can use the{' '}
         <Link href="/docs/rest-api" className="x-link text-fg">
           REST API
@@ -31,7 +31,7 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
     q: 'Can my coding agent set it up?',
     a: (
       <>
-        Yes. Paste one prompt into Claude Code, Cursor or Codex and it follows our setup guide, keeps your SDK key in a
+        Yes, obviously. Paste one prompt into Claude Code, Cursor or Codex and it follows our setup guide, keeps your SDK key in a
         gitignored env file and checks the key works.{' '}
         <Link href="/docs/ai-agents" className="x-link text-fg">
           How it works
@@ -41,7 +41,7 @@ const QUESTIONS: { q: string; a: ReactNode }[] = [
   },
   {
     q: 'What if I want to leave?',
-    a: 'Use the OpenFeature provider and your code talks to a standard interface, so moving to another provider means swapping one line. When a flag has done its job, archive it in the dashboard and delete the check from your code.',
+    a: 'Rude, but fine. Use the OpenFeature provider and your code talks to a standard interface, so moving to another provider means swapping one line. When a flag has done its job, archive it in the dashboard and delete the check from your code.',
   },
 ];
 
@@ -49,7 +49,7 @@ export function Faq() {
   return (
     <section className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
       <h2 className="max-w-[18ch] text-3xl leading-[1.12] font-semibold tracking-[-0.025em] text-fg">
-        Questions people ask before they switch it on
+        Questions people ask before they switch it on (fair)
       </h2>
       <div className="divide-y divide-line border-y border-line">
         {QUESTIONS.map((item) => (
